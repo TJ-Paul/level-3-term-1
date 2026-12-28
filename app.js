@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WEEK = { Sat: 'Saturday', Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday' };
-const PAGE = 30;
+const PREVIEW = 10;
 const ICONS = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
   routine: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -50,15 +50,14 @@ const kind = r => {
   if (r.set !== OURS) { const g = el('span', 'gift', icon('gift'), el('span', 'sr', SENIORS)); g.title = SENIORS; k.append(g); }
   return k;
 };
-const meta = r => el('p', 'soft sm', [r.course, r.type, r.note].filter(Boolean).join(', '));
-function thumb(r) {
+function thumb(r, about) {
   const box = el('div', 'preview', kind(r)), id = (r.link || '').match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
   if (id) {
     const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
     img.onload = () => box.classList.add('loaded'); img.onerror = () => img.remove();
     img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w480`; box.prepend(img);
   }
-  const body = [box, el('div', 'about', el('strong', '', r.title), meta(r))];
+  const body = [box, el('div', 'about', el('strong', '', r.title), about)];
   return el('li', r.set === OURS ? 'thumb ours' : 'thumb', safe(r.link) ? out(r.link, '', '', ...body) : el('div', '', ...body));
 }
 const button = (text, pressed, fn) => { const b = el('button', '', text); b.type = 'button'; b.setAttribute('aria-pressed', pressed); b.onclick = fn; return b; };
@@ -128,7 +127,7 @@ function heroes() {
   const next = el('section', 'hero next', el('div', 'say', el('p', 'soft', 'Next deadline'),
     el('h2', 'big', u ? [u.course, u.title].filter(Boolean).join(' ') : 'Nothing is due'),
     el('p', 'soft', u ? [until(gap(today, u.date)), u.time && time(u.time), u.group !== 'All' && u.group].filter(Boolean).join(', ') : 'New CTs and offlines will show up here.'),
-    go('#updates', 'btn yellow', 'All deadlines')),
+    go('#updates', 'btn accent', 'All deadlines')),
     u ? el('div', 'leaf', el('b', '', fmt(u.date, { month: 'long' })), el('strong', '', fmt(u.date, { day: 'numeric' })), el('span', '', fmt(u.date, { weekday: 'long' }))) : null);
   return el('div', 'heroes', now, next);
 }
@@ -219,23 +218,36 @@ const pages = {
     const none = !ours || D.resources.some(r => r.set === OURS) ? 'No files match. Try fewer words or another course.'
       : 'No 2027 files yet. Slides, notes and questions from our own term will be added here.';
     const drive = ours ? OURS_DRIVE : D.courses.find(c => c.code === course)?.drive, any = D.resources.some(r => safe(r.link));
-    const ul = el('ul', layout === 'grid' ? 'thumbs' : ''), more = el('button', 'btn more', 'Show more'); more.type = 'button';
-    let shown = 0;
-    const add = () => {
-      ul.append(...hits.slice(shown, shown + PAGE).map(r => layout === 'grid' ? thumb(r)
-        : el('li', r.set === OURS ? 'row ours' : 'row', kind(r), el('div', '', el('strong', '', r.title), meta(r)),
-          safe(r.link) ? out(r.link, 'round', `Open ${r.title}`, icon('arrow')) : any ? el('span', 'soft sm', 'No link yet') : null)));
-      shown += PAGE; more.hidden = shown >= hits.length;
-      more.style.display = more.hidden ? 'none' : '';
+    // One course is split into its sections; everything together is split by course.
+    const groups = new Map();
+    for (const r of hits) {
+      const key = course ? r.section || r.type : r.course;
+      groups.has(key) ? groups.get(key).push(r) : groups.set(key, [r]);
+    }
+    const about = r => {
+      const text = course ? r.detail ?? r.note : [r.type, r.note].filter(Boolean).join(', ');
+      return text ? el('p', 'soft sm', text) : null;
     };
-    more.onclick = () => { const at = shown; add(); ul.children[at]?.querySelector('a')?.focus(); };
-    add();
+    const item = r => layout === 'grid' ? thumb(r, about(r))
+      : el('li', r.set === OURS ? 'row ours' : 'row', kind(r), el('div', '', el('strong', '', r.title), about(r)),
+        safe(r.link) ? out(r.link, 'round', `Open ${r.title}`, icon('arrow')) : any ? el('span', 'soft sm', 'No link yet') : null);
+    const sections = [...groups].map(([key, files]) => {
+      const label = course ? key : key ? `${key} ${names[key] || ''}` : 'All courses';
+      const ul = el('ul', layout === 'grid' ? 'thumbs' : ''), head = el('div', 'top', el('h2', '', label), el('span', 'soft sm', `${files.length} ${files.length === 1 ? 'file' : 'files'}`));
+      ul.append(...files.slice(0, course ? files.length : PREVIEW).map(item));
+      if (!course && files.length > PREVIEW) {
+        const more = el('button', 'btn more', `Show all ${files.length}`); more.type = 'button';
+        more.onclick = () => { ul.append(...files.slice(PREVIEW).map(item)); more.remove(); ul.children[PREVIEW].querySelector('a')?.focus(); };
+        return el('section', layout === 'grid' ? 'group' : 'card group', head, ul, more);
+      }
+      return el('section', layout === 'grid' ? 'group' : 'card group', head, ul);
+    });
     return [el('div', 'heading', el('h1', 'title', course ? names[course] || 'Files' : 'Files'),
         el('div', 'segments', segment(SENIORS, seniors.length, !ours, ''), segment(OURS, mine.length, ours, OURS))),
       el('div', 'filters', el('div', 'chips', button('All', !course, () => set('course', '')), D.courses.map(c => button(c.code, c.code === course, () => set('course', c.code)))),
         el('div', 'line', pick, safe(drive) ? out(drive, 'btn', '', 'Open Drive folder') : null,
           el('div', 'looks', look('list', 'List view'), look('grid', 'Thumbnail view')), el('p', 'soft sm', any || ours ? `${hits.length} ${hits.length === 1 ? 'file' : 'files'}` : `${hits.length} files. Drive links are being added.`))),
-      el('section', layout === 'grid' && hits.length ? 'gridwrap' : 'card', hits.length ? [ul, more] : el('p', 'empty', none))];
+      ...(hits.length ? sections : [el('section', 'card', el('p', 'empty', none))])];
   }
 };
 

@@ -2,8 +2,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Slides, IRK sir",
     "title": "Point estimation and confidence intervals",
     "note": "IRK sir",
+    "detail": "",
     "folder": "Slides / IRK",
     "file": "Point Estimation and Confidence Intervals.pdf",
     "link": "https://drive.google.com/file/d/1Z46WZzSTv2h13UP1TTuJ8Nt8rsoHBYFy/view"
@@ -11,8 +13,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Slides, IRK sir",
     "title": "Maximum likelihood estimators (MLE)",
     "note": "IRK sir",
+    "detail": "",
     "folder": "Slides / IRK",
     "file": "CSE301_Maximum_Likelihood_Estimators__MLE_.pdf",
     "link": "https://drive.google.com/file/d/1MP60UtdBEXaXaDHN4ONd4VYmxnSf-NEL/view"
@@ -20,8 +24,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Slides, IRK sir",
     "title": "MLE of common distributions",
     "note": "IRK sir",
+    "detail": "",
     "folder": "Slides / IRK",
     "file": "MLE.pdf",
     "link": "https://drive.google.com/file/d/1htp4XZLncX5O0wcCUp26w-n8z3K3mSPw/view"
@@ -29,8 +35,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Slides, IRK sir",
     "title": "Hypothesis testing",
     "note": "IRK sir",
+    "detail": "",
     "folder": "Slides / IRK",
     "file": "CSE301_Hypothesis_Test.pdf",
     "link": "https://drive.google.com/file/d/1O1NeRXIuMDoHxMwJEz7ZvMhDxoXDh96u/view"
@@ -38,8 +46,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Slides, IRK sir",
     "title": "Bayesian inference",
     "note": "IRK sir",
+    "detail": "",
     "folder": "Slides / IRK",
     "file": "Bayesian_Inference.pdf",
     "link": "https://drive.google.com/file/d/1IytEB5jL4w7XCM9T4W0m-YtaU_YzsAR5/view"
@@ -47,8 +57,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Slides, IRK sir",
     "title": "Markov chains",
     "note": "IRK sir",
+    "detail": "",
     "folder": "Slides / IRK",
     "file": "Markov_Chain.pdf",
     "link": "https://drive.google.com/file/d/1nk7hOdA5ob7H2a0xeYiiVUfJtckHFKNV/view"
@@ -56,8 +68,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Slides, IRK sir",
     "title": "Queueing theory",
     "note": "IRK sir",
+    "detail": "",
     "folder": "Slides / IRK",
     "file": "CSE301_Queueing_Theory.pdf",
     "link": "https://drive.google.com/file/d/1UEIveHt7nRe0OioGAEOZ6_5j0FRWPHrU/view"
@@ -65,8 +79,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Annotated slides, IRK sir",
     "title": "Point estimation and confidence intervals",
     "note": "IRK sir, annotated in class",
+    "detail": "",
     "folder": "Slides / IRK Dagano Slides",
     "file": "Point Estimation and Confidence Intervals.pdf",
     "link": "https://drive.google.com/file/d/1tlp1nrsEh61ocynbnZd9k8iCgcKj9kOt/view"
@@ -74,8 +90,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Annotated slides, IRK sir",
     "title": "Maximum likelihood estimators (MLE)",
     "note": "IRK sir, annotated in class",
+    "detail": "",
     "folder": "Slides / IRK Dagano Slides",
     "file": "MLE-note.pdf",
     "link": "https://drive.google.com/file/d/13sbTZ3Y8nyj_BC6IA5_3bY2ZXgpqlUeY/view"
@@ -83,8 +101,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Annotated slides, IRK sir",
     "title": "Hypothesis testing",
     "note": "IRK sir, annotated in class",
+    "detail": "",
     "folder": "Slides / IRK Dagano Slides",
     "file": "Hypothesis_Test_Combined.pdf",
     "link": "https://drive.google.com/file/d/1TDaUW_Xo1W-iDoLpbNwC2Mo1Aa6gaw5L/view"
@@ -92,8 +112,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Annotated slides, IRK sir",
     "title": "Bayesian inference",
     "note": "IRK sir, annotated in class",
+    "detail": "",
     "folder": "Slides / IRK Dagano Slides",
     "file": "Bayesian_Inference-note.pdf",
     "link": "https://drive.google.com/file/d/1wlsfx78XIEPe8QCrMEmfnbhrLt5FuO0V/view"
@@ -101,8 +123,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Annotated slides, IRK sir",
     "title": "Markov chains",
     "note": "IRK sir, annotated in class",
+    "detail": "",
     "folder": "Slides / IRK Dagano Slides",
     "file": "Markov_Chain.pdf",
     "link": "https://drive.google.com/file/d/1HQn0PLkcZQLPRRL1k2iMTFk6Hbjpodsk/view"
@@ -110,8 +134,10 @@
   {
     "course": "CSE301",
     "type": "Slides",
+    "section": "Annotated slides, IRK sir",
     "title": "Queueing theory",
     "note": "IRK sir, annotated in class",
+    "detail": "",
     "folder": "Slides / IRK Dagano Slides",
     "file": "Queueing_Theory-clsnote.pdf",
     "link": "https://drive.google.com/file/d/12W2rTp2A8EkopShGhntKfIQcDTbp6Xh8/view"
@@ -119,8 +145,10 @@
   {
     "course": "CSE301",
     "type": "Notes",
+    "section": "Notes",
     "title": "Full course notes",
     "note": "Typed, 126 pages",
+    "detail": "Typed, 126 pages",
     "folder": "Notes",
     "file": "CSE301_Math_for_Computing_and_Data_Science_Notes.pdf",
     "link": "https://drive.google.com/file/d/1G7hbKEp1bR17rglSOCFx82myf4PWndoe/view"
@@ -128,8 +156,10 @@
   {
     "course": "CSE301",
     "type": "Notes",
+    "section": "Notes",
     "title": "HT sir's own notes",
     "note": "Handwritten, probability",
+    "detail": "Handwritten, probability",
     "folder": "Sir's Note and Practice Problems",
     "file": "CSE_301_HT_Sir_Notes.pdf",
     "link": "https://drive.google.com/file/d/11DnQQvStIyKj4zOq2Wqav4F_VeWItGiQ/view"
@@ -137,8 +167,10 @@
   {
     "course": "CSE301",
     "type": "Notes",
+    "section": "Notes",
     "title": "IRK sir's part, class notes",
     "note": "Typed",
+    "detail": "Typed",
     "folder": "Sir's Note and Practice Problems",
     "file": "CSE_301_IRK_Sir_Notes.pdf",
     "link": "https://drive.google.com/file/d/1mMaxTdRzcbMyYQWpmaCtg9XZqMeqz0jm/view"
@@ -146,8 +178,10 @@
   {
     "course": "CSE301",
     "type": "Notes",
+    "section": "Notes",
     "title": "HT sir's part, class notes",
     "note": "By Aurpi",
+    "detail": "By Aurpi",
     "folder": "Notes / Aurpi Notes",
     "file": "HT_NOTE_v2.pdf",
     "link": "https://drive.google.com/file/d/1E4bwF6sMiv-89DvWZCzlwpk3aHRWDKiu/view"
@@ -155,8 +189,10 @@
   {
     "course": "CSE301",
     "type": "Notes",
+    "section": "Notes",
     "title": "IRK sir's part, class notes",
     "note": "By Aurpi",
+    "detail": "By Aurpi",
     "folder": "Notes / Aurpi Notes",
     "file": "IRK_NOTE_v1.pdf",
     "link": "https://drive.google.com/file/d/1gGguJVQ_39Qg8FntG2AWt777cvXPQMii/view"
@@ -164,8 +200,10 @@
   {
     "course": "CSE301",
     "type": "Notes",
+    "section": "Notes",
     "title": "Handwritten notes with solved problems",
     "note": "By Sami, 213 pages",
+    "detail": "By Sami, 213 pages",
     "folder": "Notes",
     "file": "Concrete Spoonfeed by Sami.pdf",
     "link": "https://drive.google.com/file/d/1ICvmeg5-p9eTZls15gTdKF_zxOrZdA8M/view"
@@ -173,8 +211,10 @@
   {
     "course": "CSE301",
     "type": "Notes",
+    "section": "Notes",
     "title": "Class notes from lecture 1",
     "note": "Handwritten, 9 pages",
+    "detail": "Handwritten, 9 pages",
     "folder": "Notes",
     "file": "Class note.pdf",
     "link": "https://drive.google.com/file/d/1Gz_YgtQ_E1ZFrGRDxvMNIO4slp4V--67/view"
@@ -182,8 +222,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 1",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_1.pdf",
     "link": "https://drive.google.com/file/d/1O2xs4_gZyhbk9tZ5DkwN2o8h-w3bucv0/view"
@@ -191,8 +233,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 2",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_2.pdf",
     "link": "https://drive.google.com/file/d/1fqWXH1WfqKww-bCZxsA5NziK8X1f7zt9/view"
@@ -200,8 +244,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 3",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_3.pdf",
     "link": "https://drive.google.com/file/d/1FmHk7M6R4rnWUVWDaU5fvUIOKxXvOs3b/view"
@@ -209,8 +255,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 4",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_4.pdf",
     "link": "https://drive.google.com/file/d/1sOZrgbf26d40OZQH4oL0n7kOQiuw76tw/view"
@@ -218,8 +266,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 5",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_5.pdf",
     "link": "https://drive.google.com/file/d/1ytLoHQESYeph9bSp1w7N6hvOUxrTCNVB/view"
@@ -227,8 +277,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 6",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_6.pdf",
     "link": "https://drive.google.com/file/d/1M2KcWTungJOf2_bKbE_PtOKPTNfynUAa/view"
@@ -236,8 +288,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 7",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_7.pdf",
     "link": "https://drive.google.com/file/d/1tbsbqUK23AhxOFAggvY9Qim1iYTGTadu/view"
@@ -245,8 +299,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 8",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_8.pdf",
     "link": "https://drive.google.com/file/d/12-0wBNmjH9W2mou4dlCgAaJYgePUSuLu/view"
@@ -254,8 +310,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 9",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_9.pdf",
     "link": "https://drive.google.com/file/d/1ynguIb6MtiaIVtG5CdgqhwQGY4WcH_J5/view"
@@ -263,8 +321,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 10",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_10.pdf",
     "link": "https://drive.google.com/file/d/1tMj8Y5J9vRN4SlFyu2OSBKLPzlRnnRQF/view"
@@ -272,8 +332,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Probability practice and homework 11",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "strategic_practice_and_homework_11.pdf",
     "link": "https://drive.google.com/file/d/1uT5u_Kb5efMVhLLh1qqmulfx5ny4po0u/view"
@@ -281,8 +343,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Selected solutions, Blitzstein and Hwang",
     "note": "HT sir",
+    "detail": "HT sir",
     "folder": "Sir's Note and Practice Problems / CSE 301 HT Sir Problems",
     "file": "selected_solutions_blitzstein_hwang_probability.pdf",
     "link": "https://drive.google.com/file/d/14oA42W6eRtEH2g5Nazw0-wXaDsqTZl5y/view"
@@ -290,8 +354,10 @@
   {
     "course": "CSE301",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Practice problems from queueing theory onward",
     "note": "IRK sir",
+    "detail": "IRK sir",
     "folder": "Sir's Note and Practice Problems",
     "file": "CSE_301_IRK_Sir_Problems.pdf",
     "link": "https://drive.google.com/file/d/1HO-GnQ_y2KFkc12VhGDLfbpVDPEGWJqs/view"
@@ -299,8 +365,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 1: counting and conditional probability",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CSE_301_CT - 1.pdf",
     "link": "https://drive.google.com/file/d/1Y5Ta8Xa_zcMIimDuZT1cFo7buciivRGZ/view"
@@ -308,8 +376,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 2: expectation and normal distribution",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CSE_301_CT - 2.pdf",
     "link": "https://drive.google.com/file/d/1hm9AXoEG_tvxDX2YNeW-Qm5ELRcYev25/view"
@@ -317,8 +387,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3: estimators, confidence intervals and MLE",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CSE_301_CT_3.pdf",
     "link": "https://drive.google.com/file/d/1SuZzlDA-Z9V0LQsMPxCu1epnSV4AydQa/view"
@@ -326,8 +398,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3 solution",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "sol3.pdf",
     "link": "https://drive.google.com/file/d/1oUnuprgT54AmgQcE7KKoWFm--VVRGxvw/view"
@@ -335,8 +409,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3 makeup",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CSE_301_CT_3_Makeup.pdf",
     "link": "https://drive.google.com/file/d/1XjS3gSau8M3P2dOPzL-HoFAYVJzDVm_n/view"
@@ -344,8 +420,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3 makeup solution",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "sol3_makeup.pdf",
     "link": "https://drive.google.com/file/d/14zI7eltT4vWCJvLLFCGuZdWBrVxm2Fx4/view"
@@ -353,8 +431,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 4: Markov chains",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CSE_301_CT_4.pdf",
     "link": "https://drive.google.com/file/d/1sAfODAVQ1lSowCaGlrjRNb3uYk_JndKw/view"
@@ -362,8 +442,10 @@
   {
     "course": "CSE301",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 4 solution",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "sol4.pdf",
     "link": "https://drive.google.com/file/d/1lG8pnWGv2_2r76HqHfsUCcwf_7yISQ4F/view"
@@ -371,8 +453,10 @@
   {
     "course": "CSE301",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Final question, 2024-25",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "301.pdf",
     "link": "https://drive.google.com/file/d/1ECoadbttFo0coQSYB3l4-ri94GNTbj8Z/view"
@@ -380,8 +464,10 @@
   {
     "course": "CSE301",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Past finals, earlier years in one file",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "CSE 301 merged.pdf",
     "link": "https://drive.google.com/file/d/1MfLNoOZjOwREN7gjuoouXuV1fP26mJ8b/view"
@@ -389,8 +475,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, AMR sir",
     "title": "Course information",
     "note": "AMR sir",
+    "detail": "",
     "folder": "",
     "file": "1. Preliminary info.pdf",
     "link": "https://drive.google.com/file/d/1ZT3GFNMUBzE3_BRRc-_OuzaIKuckkhnr/view"
@@ -398,8 +486,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, AMR sir",
     "title": "Introduction to compilers",
     "note": "AMR sir",
+    "detail": "",
     "folder": "",
     "file": "2. intro.pdf",
     "link": "https://drive.google.com/file/d/1C1rcoXB4tuQetCPhdCXgwXGz_DnW5xha/view"
@@ -407,8 +497,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, AMR sir",
     "title": "Lexical analysis",
     "note": "AMR sir",
+    "detail": "",
     "folder": "",
     "file": "3. lex.pdf",
     "link": "https://drive.google.com/file/d/1WxzyVNgRV3LOAXWZwmhMZxqp5uV6NZXl/view"
@@ -416,8 +508,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, AMR sir",
     "title": "Basic concepts of parsing",
     "note": "AMR sir",
+    "detail": "",
     "folder": "",
     "file": "4. basicconceptsofparsing.pdf",
     "link": "https://drive.google.com/file/d/19TeTID3p9kPhJgvsU4t5jQKYA_ZFTTIf/view"
@@ -425,8 +519,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, AMR sir",
     "title": "Syntax analysis",
     "note": "AMR sir",
+    "detail": "",
     "folder": "",
     "file": "5. syntaxanalysis-1-387.pdf",
     "link": "https://drive.google.com/file/d/1XTV7UYlV-1426GwchNCDG16E4n9Jb5Qj/view"
@@ -434,8 +530,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, AMR sir",
     "title": "All AMR sir slides in one file",
     "note": "AMR sir",
+    "detail": "",
     "folder": "",
     "file": "Rumi Sir Merged.pdf",
     "link": "https://drive.google.com/file/d/1ZLu1deaCk57vfslYlW3hF6B1BV5Qh6vz/view"
@@ -443,8 +541,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "Syntax-directed translation",
     "note": "KMS sir, chapter 5",
+    "detail": "Chapter 5",
     "folder": "",
     "file": "6. Chapter 5 (Syntax-Directed Translation).pptx",
     "link": "https://drive.google.com/file/d/10KaSrlDCo_0Z7DMoBSNc7XUbxaD2YivX/view"
@@ -452,8 +552,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "Intermediate code generation",
     "note": "KMS sir, chapter 6",
+    "detail": "Chapter 6",
     "folder": "",
     "file": "7. Chapter 6 (Intermediate-Code Generation).pptx",
     "link": "https://drive.google.com/file/d/1khU_apNEgz5twEVRGHyc7_PWyvaQep4D/view"
@@ -461,8 +563,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "Run-time environments",
     "note": "KMS sir, chapter 7",
+    "detail": "Chapter 7",
     "folder": "",
     "file": "8. Chapter 7 (Runtime-Environments).pptx",
     "link": "https://drive.google.com/file/d/1oWxaVpHcMaNougXhabv7uaPu9HN9o8Lm/view"
@@ -470,8 +574,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "Code generation",
     "note": "KMS sir, chapter 8",
+    "detail": "Chapter 8",
     "folder": "",
     "file": "9. Chapter 8 (Code Generation).pptx",
     "link": "https://drive.google.com/file/d/1UMAxiDnPzIsKBHoLRbkl5_uVWTC6e3Cy/view"
@@ -479,8 +585,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "Global register allocation",
     "note": "KMS sir",
+    "detail": "",
     "folder": "",
     "file": "10. Global Register Allocation.pdf",
     "link": "https://drive.google.com/file/d/1n5HyRaYn2R3IwdtBmDswi-z0FBhmUfGH/view"
@@ -488,8 +596,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "Machine-independent optimization",
     "note": "KMS sir, chapter 9",
+    "detail": "Chapter 9",
     "folder": "",
     "file": "11. Chapter 9 (Machine-Independent Optimizations).pptx",
     "link": "https://drive.google.com/file/d/11y_MJlFYj19rgDWD4KAuaDF_s16K2L7Z/view"
@@ -497,8 +607,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "All KMS sir slides in one file",
     "note": "KMS sir",
+    "detail": "",
     "folder": "",
     "file": "KMS Merged.pdf",
     "link": "https://drive.google.com/file/d/1ipxYl1L6YwqX31icziy3O69U-CFx3YRo/view"
@@ -506,8 +618,10 @@
   {
     "course": "CSE309",
     "type": "Slides",
+    "section": "Slides, KMS sir",
     "title": "All KMS sir slides, animation version",
     "note": "KMS sir",
+    "detail": "",
     "folder": "",
     "file": "KMS Merged Animation.pdf",
     "link": "https://drive.google.com/file/d/1EJ2YWWEmB_O4Sgywl9qRBj-evCGhnhEa/view"
@@ -515,8 +629,10 @@
   {
     "course": "CSE309",
     "type": "Notes",
+    "section": "Notes",
     "title": "Full course notes",
     "note": "Typed, 149 pages",
+    "detail": "Typed, 149 pages",
     "folder": "Notes",
     "file": "compiler_course_notes_v2.pdf",
     "link": "https://drive.google.com/file/d/1-K3NPITKJZkdyzjSv49y3a_zrTiNAePZ/view"
@@ -524,8 +640,10 @@
   {
     "course": "CSE309",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 1: compiler basics and lexical analysis",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CT1 question.pdf",
     "link": "https://drive.google.com/file/d/15C1Pas2iwpMEWrsgXvEVs0XDnq1X-z_B/view"
@@ -533,8 +651,10 @@
   {
     "course": "CSE309",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 2: grammars and top-down parsing",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CT2 question.pdf",
     "link": "https://drive.google.com/file/d/1RigqQt41go2-oF4RrdAzynQF-7mPXR-S/view"
@@ -542,8 +662,10 @@
   {
     "course": "CSE309",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3: syntax-directed translation",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CT-3.pdf",
     "link": "https://drive.google.com/file/d/1r5vhhdXIDXaXqr0BAmZXqi-M_Eas4Q4B/view"
@@ -551,8 +673,10 @@
   {
     "course": "CSE309",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 4: three-address code",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CT-4.pdf",
     "link": "https://drive.google.com/file/d/1WvNidMI39z9tBRISXL0BCVEf745JlsN-/view"
@@ -560,8 +684,10 @@
   {
     "course": "CSE309",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 1 to 4 solutions",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions and Solutions",
     "file": "CT SOLVE.pdf",
     "link": "https://drive.google.com/file/d/12S6ttUJtFmVtus23ZE2squQZ1S7GggKi/view"
@@ -569,8 +695,10 @@
   {
     "course": "CSE309",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Final question, 2024-25",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "309.pdf",
     "link": "https://drive.google.com/file/d/10vMihYmluDSv-_LcHBNdrUjj2dBlLe3j/view"
@@ -578,8 +706,10 @@
   {
     "course": "CSE309",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Past finals, earlier years in one file",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "CSE 309 merged.pdf",
     "link": "https://drive.google.com/file/d/1gI1F1d3YLJOMn-OlZex36h5SzmElyQfh/view"
@@ -587,8 +717,10 @@
   {
     "course": "CSE309",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, part 1",
     "note": "By Ashfaq",
+    "detail": "By Ashfaq",
     "folder": "TF Solutions",
     "file": "CSE_309_Part_1_TF_Analysis_by_Ashfaq.pdf",
     "link": "https://drive.google.com/file/d/1ZTKXC1Wf3yiXA0vb6hNlkBNA3ndUqIP1/view"
@@ -596,8 +728,10 @@
   {
     "course": "CSE309",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, part 2",
     "note": "By Ashfaq",
+    "detail": "By Ashfaq",
     "folder": "TF Solutions",
     "file": "CSE_309_Part_2_TF_Analysis_by_Ashfaq.pdf",
     "link": "https://drive.google.com/file/d/1-FHvTOpk-msW6ObsBH_yD2tbbES6qo2C/view"
@@ -605,8 +739,10 @@
   {
     "course": "CSE310",
     "type": "Slides",
+    "section": "Slides",
     "title": "Symbol table lecture",
     "note": "For offline 1",
+    "detail": "For offline 1",
     "folder": "Offlines / SymbolTableSpec",
     "file": "January 2026 CSE310 Symbol Table.pptx",
     "link": "https://drive.google.com/file/d/1GAhQNcdk-bm8vRWrjjZiQrGoZaIrgxAV/view"
@@ -614,8 +750,10 @@
   {
     "course": "CSE310",
     "type": "Slides",
+    "section": "Slides",
     "title": "Lexical analysis lecture",
     "note": "For offline 2",
+    "detail": "For offline 2",
     "folder": "Onlines / Online 2",
     "file": "Lexical Analysis Lecture.pdf",
     "link": "https://drive.google.com/file/d/1ix1Pg0c3hVTR4OwBL_s8PEZpm70ZM7n5/view"
@@ -623,8 +761,10 @@
   {
     "course": "CSE310",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 1: symbol table",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / SymbolTableSpec",
     "file": "SymbolTableSpec.pdf",
     "link": "https://drive.google.com/file/d/1kPwX5ml5CYZwc6bG7atyylX8ADoo0Hln/view"
@@ -632,8 +772,10 @@
   {
     "course": "CSE310",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 2: lexical analyzer",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / Lexical Analysis",
     "file": "Assignment on Lexical Analysis.pdf",
     "link": "https://drive.google.com/file/d/1rbyP85P2PdNECiR5Vsd8FPmqMUAh1thX/view"
@@ -641,8 +783,10 @@
   {
     "course": "CSE310",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 3: syntax and semantic analysis with ANTLR",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / Syntax Analysis",
     "file": "AntlrSpec.pdf",
     "link": "https://drive.google.com/file/d/1KLKg81GUY3fN1UaK1DloO_sbD2voYXOP/view"
@@ -650,8 +794,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 1, symbol table",
     "title": "Hierarchical scope tables",
     "note": "Online 1, symbol table, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Online 1",
     "file": "A1.pdf",
     "link": "https://drive.google.com/file/d/1N6vO9dSTMFFE_1Nt2dGT6fXdYWwM3zBP/view"
@@ -659,8 +805,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 1, symbol table",
     "title": "Assignment command and optimization",
     "note": "Online 1, symbol table, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Online 1",
     "file": "A2.pdf",
     "link": "https://drive.google.com/file/d/1YfDh2hrFsbcB3QwCwqYcrO4gdgoOdpaq/view"
@@ -668,8 +816,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 1, symbol table",
     "title": "Symbol table for a small language",
     "note": "Online 1, symbol table, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Online 1",
     "file": "B1.pdf",
     "link": "https://drive.google.com/file/d/19qGzqwwWhmRmO6TgPogAJbXZWIoM6ndT/view"
@@ -677,8 +827,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 1, symbol table",
     "title": "Delete by type and scope-local symbols",
     "note": "Online 1, symbol table, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Online 1",
     "file": "C1.pdf",
     "link": "https://drive.google.com/file/d/11NDvuBnwo1kUpMIVOznjErdkAvdoXO5Y/view"
@@ -686,8 +838,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 1, symbol table",
     "title": "Checkpoint and restore",
     "note": "Online 1, symbol table",
+    "detail": "",
     "folder": "Onlines / Online 1",
     "file": "Symbol_Table_Online__Checkpointing.pdf",
     "link": "https://drive.google.com/file/d/1N6s9wYRcwFah6aI38kb6Hv3xEXDLov6N/view"
@@ -695,8 +849,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 1, symbol table",
     "title": "Namespaces and shadowing",
     "note": "Online 1, symbol table",
+    "detail": "",
     "folder": "Onlines / Online 1",
     "file": "Symbol_Table_Online__Namespaces_and_Shadowing.pdf",
     "link": "https://drive.google.com/file/d/1b_mRrDOE_k48Ffg9rjXiYpSQip9ssvEP/view"
@@ -704,8 +860,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 2, lexical analysis",
     "title": "Tag matching",
     "note": "Online 2, lexical analysis, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Online 2",
     "file": "online_A1_unlocked.pdf",
     "link": "https://drive.google.com/file/d/18cLt_Pp9cIwhw6M4ZLu5Ub8cl3oUk6i3/view"
@@ -713,8 +871,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 2, lexical analysis",
     "title": "String and numeric suffixes",
     "note": "Online 2, lexical analysis, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Online 2",
     "file": "online2_A2.pdf",
     "link": "https://drive.google.com/file/d/1qfn-76dWVLHAGpb3LCRZDBM-OCfhapkE/view"
@@ -722,8 +882,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 2, lexical analysis",
     "title": "Octal, hex and Lua syntax",
     "note": "Online 2, lexical analysis, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Online 2",
     "file": "online_B1.pdf",
     "link": "https://drive.google.com/file/d/1FOxIazywO6nGvKEDQna1TlQEIHLrzz-0/view"
@@ -731,8 +893,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 2, lexical analysis",
     "title": "Python-style indentation",
     "note": "Online 2, lexical analysis, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / Online 2",
     "file": "online2_B2_protected.pdf",
     "link": "https://drive.google.com/file/d/16xttjLLuv1ckfztW396-btKujZOaV2QA/view"
@@ -740,8 +904,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 2, lexical analysis",
     "title": "Python dictionary checker",
     "note": "Online 2, lexical analysis, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Online 2",
     "file": "online C1.pdf",
     "link": "https://drive.google.com/file/d/1kuMhx4_qG9vckUdjykDHeSHh6XLI7-ZD/view"
@@ -749,8 +915,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 3, intermediate code",
     "title": "Initialization during declaration",
     "note": "Online 3, intermediate code, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Online 3",
     "file": "ICG_A1.pdf",
     "link": "https://drive.google.com/file/d/1BXQf3tzIZP_WU8Z59JQnamDG9KpH6kaB/view"
@@ -758,8 +926,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 3, intermediate code",
     "title": "Chained assignment",
     "note": "Online 3, intermediate code, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Online 3",
     "file": "ICG-A2.pdf",
     "link": "https://drive.google.com/file/d/1gInx3nhITd_C6iqFqHy1b9QRUuzoIMvp/view"
@@ -767,8 +937,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 3, intermediate code",
     "title": "Printing multiple expressions",
     "note": "Online 3, intermediate code, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Online 3",
     "file": "ICG_Online_B1.pdf",
     "link": "https://drive.google.com/file/d/1ejrSAo8lX6K7orWrJ3sfoWrSSfrNR9EQ/view"
@@ -776,8 +948,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 3, intermediate code",
     "title": "Compound assignment operators",
     "note": "Online 3, intermediate code, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / Online 3",
     "file": "ICG_B2.pdf",
     "link": "https://drive.google.com/file/d/1hpVHKAmF96gXvRun09Az4GwmaYrygbDP/view"
@@ -785,8 +959,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 3, intermediate code",
     "title": "The goto statement",
     "note": "Online 3, intermediate code, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Online 3",
     "file": "C1.pdf",
     "link": "https://drive.google.com/file/d/1jmxmQ8jYeAzWp1w-CVQvg-T6hLZEwNtV/view"
@@ -794,8 +970,10 @@
   {
     "course": "CSE310",
     "type": "Onlines",
+    "section": "Online 3, intermediate code",
     "title": "Bitwise operators",
     "note": "Online 3, intermediate code, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / Online 3",
     "file": "ICG_C2.pdf",
     "link": "https://drive.google.com/file/d/1e38LLS0QaJ_WoY6rCDBpz-tpiKyZ6Syo/view"
@@ -803,26 +981,21 @@
   {
     "course": "CSE310",
     "type": "Quiz",
+    "section": "Quiz",
     "title": "Lab quiz questions",
     "note": "Written from memory",
+    "detail": "Written from memory",
     "folder": "Quiz",
     "file": "Compiler lab quiz question.pdf",
     "link": "https://drive.google.com/file/d/1DMXagolxvKSLVnTxOXBdYeqGczlId57b/view"
   },
   {
     "course": "CSE313",
-    "type": "Outline",
-    "title": "Course outline",
-    "note": "January 2026",
-    "folder": "",
-    "file": "CSE 313 Course Outline-January 2026.pdf",
-    "link": "https://drive.google.com/file/d/1s1VnpoGTwmVdySFBBeB9k4WnplFoWr-E/view"
-  },
-  {
-    "course": "CSE313",
     "type": "Slides",
+    "section": "Slides, RRR ma'am",
     "title": "Introduction to operating systems",
     "note": "RRR ma'am, week 1",
+    "detail": "Week 1",
     "folder": "Slides / RRR ma'am",
     "file": "1. Introduction-week1-RRR-2026.pdf",
     "link": "https://drive.google.com/file/d/1WLIE9G-W-RYjvMwU0BY_0GdTsYapGqqx/view"
@@ -830,8 +1003,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Slides, RRR ma'am",
     "title": "Processes and threads",
     "note": "RRR ma'am, week 2",
+    "detail": "Week 2",
     "folder": "Slides / RRR ma'am",
     "file": "2. ProcessAndThread-week2-RRR.pdf",
     "link": "https://drive.google.com/file/d/1gTJk2JRYMk_jNC8se6g5EvusxtUM5x5M/view"
@@ -839,8 +1014,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Slides, RRR ma'am",
     "title": "CPU scheduling",
     "note": "RRR ma'am, week 3",
+    "detail": "Week 3",
     "folder": "Slides / RRR ma'am",
     "file": "3. Scheduling-week-3-RRR.pdf",
     "link": "https://drive.google.com/file/d/1J3JGk25sIlNMajF1w5EiRj_O_8xiGG0C/view"
@@ -848,8 +1025,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Slides, RRR ma'am",
     "title": "Inter-process communication (IPC)",
     "note": "RRR ma'am, weeks 4 and 5",
+    "detail": "Weeks 4 and 5",
     "folder": "Slides / RRR ma'am",
     "file": "4. IPC-week-4-5-RRR.pptx",
     "link": "https://drive.google.com/file/d/1vyuRi0s3_JneSU-5f0uFdCJMbREndMhN/view"
@@ -857,8 +1036,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Slides, RRR ma'am",
     "title": "Deadlocks",
     "note": "RRR ma'am, weeks 6 and 7",
+    "detail": "Weeks 6 and 7",
     "folder": "Slides / RRR ma'am",
     "file": "5. Deadlocks-week6-7-RRR.pdf",
     "link": "https://drive.google.com/file/d/1hVs4fjHARH398UziWXYuYDFmSpXHrqpG/view"
@@ -866,8 +1047,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Slides, RRR ma'am",
     "title": "Notes on simulating the algorithms",
     "note": "RRR ma'am",
+    "detail": "",
     "folder": "Slides / RRR ma'am",
     "file": "Notes on algorithm simulation.pdf",
     "link": "https://drive.google.com/file/d/1cB8ecsiXIaQXZoByth5IHxSoFzjj-6ZO/view"
@@ -875,8 +1058,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Slides, KRV sir",
     "title": "All KRV sir slides in one file",
     "note": "KRV sir",
+    "detail": "",
     "folder": "Slides / KRV",
     "file": "CSE313_KRV_Merged.pdf",
     "link": "https://drive.google.com/file/d/1BBQtyPV0pSf20iji-SRO5CfqCg3B2_OJ/view"
@@ -884,8 +1069,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Annotated slides",
     "title": "Introduction to operating systems",
     "note": "Annotated, RRR ma'am's part",
+    "detail": "RRR ma'am's part",
     "folder": "Slides / Dagano Slides",
     "file": "Introduction_SelfNote.pdf",
     "link": "https://drive.google.com/file/d/1ine8P-DjIhYdrB8UAqTwIUFF8nnmomOM/view"
@@ -893,8 +1080,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Annotated slides",
     "title": "Processes and threads",
     "note": "Annotated, RRR ma'am's part",
+    "detail": "RRR ma'am's part",
     "folder": "Slides / Dagano Slides",
     "file": "ProcessAndThread_ClsNote.pdf",
     "link": "https://drive.google.com/file/d/1f7J3unu_yZa83qDPke8qFmGWoQB-uoa7/view"
@@ -902,8 +1091,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Annotated slides",
     "title": "CPU scheduling",
     "note": "Annotated, RRR ma'am's part",
+    "detail": "RRR ma'am's part",
     "folder": "Slides / Dagano Slides",
     "file": "Scheduling_Note_v1.pdf",
     "link": "https://drive.google.com/file/d/1V4OO2y1r3848DMOQ9X72WZ-lLWHz_0E1/view"
@@ -911,8 +1102,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Annotated slides",
     "title": "Inter-process communication (IPC)",
     "note": "Annotated, RRR ma'am's part",
+    "detail": "RRR ma'am's part",
     "folder": "Slides / Dagano Slides",
     "file": "IPC_ClsNote.pdf",
     "link": "https://drive.google.com/file/d/1G7On2Eo_2JNItciYdy-KA66uKNC_fdlx/view"
@@ -920,8 +1113,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Annotated slides",
     "title": "Deadlocks",
     "note": "Annotated, RRR ma'am's part",
+    "detail": "RRR ma'am's part",
     "folder": "Slides / Dagano Slides",
     "file": "Deadlocks_ClsNote.pdf",
     "link": "https://drive.google.com/file/d/1ZZoO_hVLXVQ7iABqkYP6DTqnrlkHU6r_/view"
@@ -929,8 +1124,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Annotated slides",
     "title": "All KRV sir slides in one file",
     "note": "Annotated, 462 pages",
+    "detail": "462 pages",
     "folder": "Slides / Dagano Slides",
     "file": "KRV.pdf",
     "link": "https://drive.google.com/file/d/1cs7NCNfKYd83i9p8u_kCVoQCi8pSS1gT/view"
@@ -938,8 +1135,10 @@
   {
     "course": "CSE313",
     "type": "Slides",
+    "section": "Annotated slides",
     "title": "I/O devices, slides for CT 4",
     "note": "Annotated",
+    "detail": "Annotated",
     "folder": "Slides / Dagano Slides",
     "file": "CSE313_CT4.pdf",
     "link": "https://drive.google.com/file/d/1o2LEnz0lziWIZ6isMZT-o9gK0dH5yBoT/view"
@@ -947,8 +1146,10 @@
   {
     "course": "CSE313",
     "type": "Notes",
+    "section": "Notes",
     "title": "Full course notes",
     "note": "Typed, 134 pages",
+    "detail": "Typed, 134 pages",
     "folder": "Notes",
     "file": "CSE313_OS_Course_Notes_v2.pdf",
     "link": "https://drive.google.com/file/d/1eMfQ265mV1xyR7tvKEqUGf2KgS9onncd/view"
@@ -956,8 +1157,10 @@
   {
     "course": "CSE313",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3: segmentation and paging",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions",
     "file": "OS_CT_3.pdf",
     "link": "https://drive.google.com/file/d/1a1e04SESljOXpikjUu3Ookw03MHV8Xmk/view"
@@ -965,8 +1168,10 @@
   {
     "course": "CSE313",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 4: disk performance and RAID",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions",
     "file": "Os_ct4.pdf",
     "link": "https://drive.google.com/file/d/1ABkrei6afN3zowadss2V42IOjbjUFWVL/view"
@@ -974,8 +1179,10 @@
   {
     "course": "CSE313",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Final question, 2024-25",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "313.pdf",
     "link": "https://drive.google.com/file/d/1MLBpgXCg_BZDQ1YxLWm-kaf6nvsGs6EP/view"
@@ -983,8 +1190,10 @@
   {
     "course": "CSE313",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Past finals, earlier years in one file",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "CSE 313 merged.pdf",
     "link": "https://drive.google.com/file/d/1a5nI7qi6AFGhQ47J2VIb7tDcq4UqHBNY/view"
@@ -992,8 +1201,10 @@
   {
     "course": "CSE313",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, part 1",
     "note": "By Ashfaq",
+    "detail": "By Ashfaq",
     "folder": "TF Solutions",
     "file": "CSE_313_Part_1_TF_Analysis_by_Ashfaq.pdf",
     "link": "https://drive.google.com/file/d/1uOe2DtWC7EgeFyv0a1AMcpuSW_7cQUFy/view"
@@ -1001,26 +1212,32 @@
   {
     "course": "CSE313",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, part 2",
     "note": "By Ashfaq",
+    "detail": "By Ashfaq",
     "folder": "TF Solutions",
     "file": "CSE_313_Part_2_TF_Analysis_by_Ashfaq.pdf",
     "link": "https://drive.google.com/file/d/1Hkt-Vyc5-iYnmFCw1Rw744rfcY3kwat-/view"
   },
   {
-    "course": "CSE314",
+    "course": "CSE313",
     "type": "Outline",
+    "section": "Course outline",
     "title": "Course outline",
     "note": "January 2026",
+    "detail": "January 2026",
     "folder": "",
-    "file": "CSE 314 Course Outline - January 2026.docx",
-    "link": "https://drive.google.com/file/d/1Q9zThDU2tPjVS5Ngw_Xnp8IcY7ql-_C6/view"
+    "file": "CSE 313 Course Outline-January 2026.pdf",
+    "link": "https://drive.google.com/file/d/1s1VnpoGTwmVdySFBBeB9k4WnplFoWr-E/view"
   },
   {
     "course": "CSE314",
     "type": "Slides",
+    "section": "Slides",
     "title": "Introduction to the shell",
     "note": "Bash",
+    "detail": "Bash",
     "folder": "Slides",
     "file": "CSE314_Intro_Shell.pdf",
     "link": "https://drive.google.com/file/d/1CpDXumk72wgL_ol__aj9gMNdoT0FqS79/view"
@@ -1028,8 +1245,10 @@
   {
     "course": "CSE314",
     "type": "Slides",
+    "section": "Slides",
     "title": "Introduction to xv6",
     "note": "xv6",
+    "detail": "xv6",
     "folder": "Offlines / XV6 Resources",
     "file": "xv6_intro_lecture.pdf",
     "link": "https://drive.google.com/file/d/1ZoID4cc9TnXjnsSOQcuBZG8AUcFbCNsU/view"
@@ -1037,8 +1256,10 @@
   {
     "course": "CSE314",
     "type": "Slides",
+    "section": "Slides",
     "title": "xv6 video lecture link",
     "note": "xv6",
+    "detail": "xv6",
     "folder": "Offlines / XV6 Resources",
     "file": "xv6 class.docx",
     "link": "https://docs.google.com/document/d/13sOrduQ-n4Xh5PxrITuYfKlkBOtLmHqIU7brLfO5T-s/edit"
@@ -1046,8 +1267,10 @@
   {
     "course": "CSE314",
     "type": "Slides",
+    "section": "Slides",
     "title": "POSIX threads (pthread)",
     "note": "Threads",
+    "detail": "Threads",
     "folder": "Offlines / Threads / pthread materials",
     "file": "PThread.pptx",
     "link": "https://drive.google.com/file/d/16NI5eFfp1TzMKsUnLK8AzrieVPkUCA8y/view"
@@ -1055,8 +1278,10 @@
   {
     "course": "CSE314",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 1: version control system in Bash",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / Bash",
     "file": "Bash_Offline.pdf",
     "link": "https://drive.google.com/file/d/1toqdPzsQx_umJNOPiHaekg6-xygmPdzP/view"
@@ -1064,8 +1289,10 @@
   {
     "course": "CSE314",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 1 guide with examples",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / Bash",
     "file": "Bash_Offline_Tutorial.pdf",
     "link": "https://drive.google.com/file/d/1aNfMsP1AnKFNXn6kklHv0db1_mnqCqLC/view"
@@ -1073,8 +1300,10 @@
   {
     "course": "CSE314",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 2: xv6 system calls",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines",
     "file": "Jan26_CSE314_Syscall_Offline.pdf",
     "link": "https://drive.google.com/file/d/1W8gcbLI64R8w7e7n6_vOJFfatufmIAPi/view"
@@ -1082,8 +1311,10 @@
   {
     "course": "CSE314",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 3: threads and IPC",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / Threads",
     "file": "CSE314_Jan_26_IPC_Offline.pdf",
     "link": "https://drive.google.com/file/d/1biyOIpfxhFhKILrGTDCnAQnqnl7t9BbD/view"
@@ -1091,8 +1322,10 @@
   {
     "course": "CSE314",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 4: xv6 scheduling (MLFQ and lottery)",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines",
     "file": "Jan26_CSE314_Scheduling_Offline.pdf",
     "link": "https://drive.google.com/file/d/1RRODF22vN6L9gOck31voUhSxLx460ddF/view"
@@ -1100,8 +1333,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 1, Bash",
     "title": "Fix scrambled file extensions",
     "note": "Online 1, Bash, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Bash / B1",
     "file": "problem.pdf",
     "link": "https://drive.google.com/file/d/1OeG_tVIY-OkEEnyOjGE0aNmDXPmwxS5W/view"
@@ -1109,8 +1344,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 2, xv6 system calls",
     "title": "Reroute a process's system calls",
     "note": "Online 2, xv6 system calls, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / xv6",
     "file": "SYS_CALL_A1_protected_unlocked.pdf",
     "link": "https://drive.google.com/file/d/1AxH3tC9ZkTqbYrj_fYuJt_shOxmYmSDD/view"
@@ -1118,8 +1355,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 2, xv6 system calls",
     "title": "History of the last 3 system calls",
     "note": "Online 2, xv6 system calls, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / xv6",
     "file": "A2.pdf",
     "link": "https://drive.google.com/file/d/1aQaGjTm3mH1ZM7MmWlfZ3Dc3O22ZXCAi/view"
@@ -1127,8 +1366,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 2, xv6 system calls",
     "title": "Rate limit a system call",
     "note": "Online 2, xv6 system calls, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / xv6",
     "file": "SYS_CALL_B1_protected.pdf",
     "link": "https://drive.google.com/file/d/1i8ncA1UM4XnwUBs7lLXueP4KCpum629y/view"
@@ -1136,8 +1377,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 2, xv6 system calls",
     "title": "Per-process stopwatch",
     "note": "Online 2, xv6 system calls, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / xv6",
     "file": "B2.pdf",
     "link": "https://drive.google.com/file/d/1krPmF1ePAVxC88mubTveHc9A8-3DRzKv/view"
@@ -1145,8 +1388,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 2, xv6 system calls",
     "title": "Cap how often a system call is used",
     "note": "Online 2, xv6 system calls, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / xv6",
     "file": "C1.pdf",
     "link": "https://drive.google.com/file/d/13HRSMDImrTMifYZph12S2OwtscF4IltT/view"
@@ -1154,8 +1399,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 2, xv6 system calls",
     "title": "Caesar cipher system calls",
     "note": "Online 2, xv6 system calls, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / xv6",
     "file": "C2.pdf",
     "link": "https://drive.google.com/file/d/1PRS4wO_suyQ4ebZFqHeEe5BLTbCcpYg2/view"
@@ -1163,8 +1410,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 3, IPC",
     "title": "Three threads printing A, B and C",
     "note": "Online 3, IPC, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / IPC",
     "file": "IPC Online A1-batch22.pdf",
     "link": "https://drive.google.com/file/d/1C9-YyD7kNYcDGRX82iCENF5TQI37rB1m/view"
@@ -1172,8 +1421,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 3, IPC",
     "title": "Keep the count of 0s and 1s close",
     "note": "Online 3, IPC, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / IPC",
     "file": "A2.pdf",
     "link": "https://drive.google.com/file/d/1ngPoIVHxSGRqzlrfR0OhSwvD0aviCrMf/view"
@@ -1181,8 +1432,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 3, IPC",
     "title": "Four threads printing H, H, O and space",
     "note": "Online 3, IPC, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / IPC",
     "file": "IPC B1.docx",
     "link": "https://drive.google.com/file/d/1D05MFvfEaBdHV3Z_IaatkVX-42IjkJKk/view"
@@ -1190,8 +1443,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 3, IPC",
     "title": "Print P, Q and R one letter at a time",
     "note": "Online 3, IPC, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / IPC",
     "file": "IPC Online B2-batch22.pdf",
     "link": "https://drive.google.com/file/d/1hyBvApoYmVTKXo6-OVvI_pyoblGqwFyG/view"
@@ -1199,8 +1454,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 3, IPC",
     "title": "Letters and newlines with four threads",
     "note": "Online 3, IPC, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / IPC",
     "file": "IPC Online C1-batch22.pdf",
     "link": "https://drive.google.com/file/d/17A_jCWh5VcPkaVuTZH4zXi0em4ESDZnj/view"
@@ -1208,8 +1465,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 3, IPC",
     "title": "Fixed-length lines from three threads",
     "note": "Online 3, IPC, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / IPC",
     "file": "IPC Online C2.pdf",
     "link": "https://drive.google.com/file/d/1C4L-rjAsEPPE0kjp9RtiVqps3Le1jVnH/view"
@@ -1217,8 +1476,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 4, scheduling",
     "title": "Priority-scaled round robin",
     "note": "Online 4, scheduling, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Scheduling / A1",
     "file": "A1_priority_scaled_rr.pdf",
     "link": "https://drive.google.com/file/d/1sNimyFOJCcmgpiGVemxxaj1P7mIWHYV2/view"
@@ -1226,8 +1487,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 4, scheduling",
     "title": "Least-usage fair scheduling",
     "note": "Online 4, scheduling, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Scheduling / A2",
     "file": "A2.pdf",
     "link": "https://drive.google.com/file/d/15WEQk-2NXfRX5ZB5wEYHI-o-IuZcpmUA/view"
@@ -1235,8 +1498,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 4, scheduling",
     "title": "Foreground-first round robin",
     "note": "Online 4, scheduling, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Scheduling / B1",
     "file": "B1_Scheduling_Online.pdf",
     "link": "https://drive.google.com/file/d/1ffMdOKO52d-OLF-7RTkQ8pT0BCLyS9ef/view"
@@ -1244,8 +1509,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 4, scheduling",
     "title": "Budget epochs",
     "note": "Online 4, scheduling, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / Scheduling / B2",
     "file": "B2_Scheduling_Online.pdf",
     "link": "https://drive.google.com/file/d/1Us5K4rKz8sMhZ9zP3Aojvi2JsbN4Mu7I/view"
@@ -1253,8 +1520,10 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 4, scheduling",
     "title": "Strict priority with starvation rescue",
     "note": "Online 4, scheduling, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Scheduling / C1",
     "file": "C1_Scheduling_Online.pdf",
     "link": "https://drive.google.com/file/d/1wzwQVi1qMI5rXaRHl0C_iU1P2n0sO9JH/view"
@@ -1262,17 +1531,32 @@
   {
     "course": "CSE314",
     "type": "Onlines",
+    "section": "Online 4, scheduling",
     "title": "Longest weighted wait",
     "note": "Online 4, scheduling, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / Scheduling / C2",
     "file": "C2_Scheduling_Online.pdf",
     "link": "https://drive.google.com/file/d/1ZXzKOjZgZMtfEl1Jx-i7NJ2TkQCD7xim/view"
   },
   {
+    "course": "CSE314",
+    "type": "Outline",
+    "section": "Course outline",
+    "title": "Course outline",
+    "note": "January 2026",
+    "detail": "January 2026",
+    "folder": "",
+    "file": "CSE 314 Course Outline - January 2026.docx",
+    "link": "https://drive.google.com/file/d/1Q9zThDU2tPjVS5Ngw_Xnp8IcY7ql-_C6/view"
+  },
+  {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Course introduction",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "CSE 315 Course Introduction(1).pdf",
     "link": "https://drive.google.com/file/d/1qb2JhrF0o92CA1P9U1eVt-3VXM9wLNNA/view"
@@ -1280,8 +1564,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Introduction to microprocessors",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "Intro.pdf",
     "link": "https://drive.google.com/file/d/1hCKc21iuiLKE7XxHLy3Tff98wxMWNjZF/view"
@@ -1289,8 +1575,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Introduction to microprocessors",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "Intro.ppt",
     "link": "https://drive.google.com/file/d/1aJ-wTMgFVSQ_84DlRcCK5EjGBI7CefJI/view"
@@ -1298,8 +1586,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Introduction to 8086 assembly",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "02. Intro to 8086 assembly.pdf",
     "link": "https://drive.google.com/file/d/1gyFcUs7N0Q5NJMxksW1DjnsT0XYxKeoa/view"
@@ -1307,8 +1597,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Assembly: arithmetic and logic",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "Assembly Arithmetic and Logic Instructions.pdf",
     "link": "https://drive.google.com/file/d/1fFawoIaqSQQ5yYSFLFky4NM7IrAQN6iy/view"
@@ -1316,8 +1608,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Assembly: branching and loops",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "Assembly_branching_and_loops.pdf",
     "link": "https://drive.google.com/file/d/1BFLCwp-lOx_XkNiimwcTVVY7hihfOM8h/view"
@@ -1325,8 +1619,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Assembly: arrays and addressing modes",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "Assembly Arrays and Addressing Modes.pdf",
     "link": "https://drive.google.com/file/d/1Qy_W6BrqZU0n4TTNwOXsPWkJKJes0kvj/view"
@@ -1334,8 +1630,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Assembly: stack and procedures",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "Assembly-Stacks-and-Procedures.pptx",
     "link": "https://drive.google.com/file/d/1d-Q4Gyej-A9mYU4S6sGEHowZtBGY97zE/view"
@@ -1343,8 +1641,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 architecture",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "8086-Architecture.pdf",
     "link": "https://drive.google.com/file/d/1MTrDdGgZN4xK_O7HHA92gVDbU9KKEJYb/view"
@@ -1352,8 +1652,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 architecture",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "8086-Architecture.ppt",
     "link": "https://drive.google.com/file/d/1adKi4AmKPxmoPIMurCjJ89ytc241_CWw/view"
@@ -1361,8 +1663,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 memory organization",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "8086-Memory_Organization.pdf",
     "link": "https://drive.google.com/file/d/1dvPy1JIh5BYnRwnvnd20yPERZELlFNSp/view"
@@ -1370,8 +1674,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 memory organization",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "8086-Memory_Organization.ppt",
     "link": "https://drive.google.com/file/d/1tA8yIeKkIyqKDmtkwEywWFKszi4Zty2q/view"
@@ -1379,8 +1685,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 instruction fetch",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "8086 Instruction Fetch.pdf",
     "link": "https://drive.google.com/file/d/1WtECqZxSi6H3ZKCg2I0rm4mVnmR-eLFa/view"
@@ -1388,8 +1696,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 instruction format and addressing modes",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "IF.pptx",
     "link": "https://drive.google.com/file/d/1Ei5--Kyr1zG8Gl2JHbLWoCA-F_xOK6ng/view"
@@ -1397,8 +1707,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 hardware specifications",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "09. 8086 Hardware Specifications.pptx.pdf",
     "link": "https://drive.google.com/file/d/1XbjGmPSQUZNXI8D9s-TmkPiPzWiT0Yhm/view"
@@ -1406,8 +1718,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "8086 hardware specifications",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "8086 Hardware Specifications.pptx",
     "link": "https://drive.google.com/file/d/1HV08lVhAyd8L938pcH5P8lefhK4qfvFE/view"
@@ -1415,8 +1729,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Interrupts in the 8086",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "INTR.pptx",
     "link": "https://drive.google.com/file/d/13m1V6iZZ8E1nYjLuwrrmjWEcJ410x7BE/view"
@@ -1424,8 +1740,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "The 80286 processor",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "80286.pptx",
     "link": "https://drive.google.com/file/d/1RdBRe9Wfz2xzWHEKZOp3iWLCcck68sLq/view"
@@ -1433,8 +1751,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "The 80386 processor",
     "note": "8086, MHE sir",
+    "detail": "",
     "folder": "Slides / MHE sir",
     "file": "80386-updated.pptx",
     "link": "https://drive.google.com/file/d/1e_voxpkigLhck6eZ_SNdRi5s8UoAZ1cV/view"
@@ -1442,8 +1762,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "8086 slides, MHE sir",
     "title": "Microprocessor slides in one file",
     "note": "Annotated, by Suchi",
+    "detail": "Annotated, by Suchi",
     "folder": "Slides / Microprocessor Dagano Slides",
     "file": "Intro-Suchi_merged.pdf",
     "link": "https://drive.google.com/file/d/1RD6ZOPDb_Jhs1tFiwIYKfMh3sjkyR5g_/view"
@@ -1451,8 +1773,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Introduction to microcontrollers",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "1. Intro to micro.pptx",
     "link": "https://drive.google.com/file/d/14rJigHIrZWAA4_jI6Ddcz0nWj0mX4euK/view"
@@ -1460,8 +1784,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Introduction to microcontrollers",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "Intro to micro.pdf",
     "link": "https://drive.google.com/file/d/1LJSN5nT1m0rPEu-lNfimKe5im3TPRBXh/view"
@@ -1469,8 +1795,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "ATmega32 core",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "ATMega32_Core.pptx",
     "link": "https://drive.google.com/file/d/1fGmBBOYo60iRcf3efTon9x_wF6H-zDJg/view"
@@ -1478,8 +1806,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "ATmega32 basic input and output",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "01. ATMega32 Basic IO.pptx",
     "link": "https://drive.google.com/file/d/1HZM1OdqvzGhLLevC28lrvNV_SUVUxHvV/view"
@@ -1487,8 +1817,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "ATmega32 basic input and output",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "ATMega32 Basic IO.pdf",
     "link": "https://drive.google.com/file/d/1Ypr7n418x51zHj5jWBaiECejJ3BfRsmN/view"
@@ -1496,8 +1828,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "ATmega32 interrupts",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "07. ATmega32 Interrupt.pptx",
     "link": "https://drive.google.com/file/d/14WFdbqn9_yC_Lb36JrfYA90VOwWoJXVC/view"
@@ -1505,8 +1839,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "ATmega32 interrupts",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "ATmega32 Interrupt.pdf",
     "link": "https://drive.google.com/file/d/19l8ybRZSeM2CzoPLGKt_hSch4KqliaG7/view"
@@ -1514,8 +1850,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Timers, part 1",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "Timer_Part_1.pdf",
     "link": "https://drive.google.com/file/d/1u4xAyeterrD07rF7Vf7JQZsnYS7RNPaY/view"
@@ -1523,8 +1861,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Timers, part 2",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "Timer_Part_2.pdf",
     "link": "https://drive.google.com/file/d/1AxqzZtjRCCd07bqmrLlbDCrLppiWIsKu/view"
@@ -1532,8 +1872,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Analog to digital conversion (ADC)",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "6. AVR ADC.pptx",
     "link": "https://drive.google.com/file/d/1phvcuplAZT9mpTj8yf8mAxboeSOrg89e/view"
@@ -1541,8 +1883,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Analog to digital conversion (ADC)",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "6. AVR ADC.pdf",
     "link": "https://drive.google.com/file/d/1DHLCabRH7apGnBvuzlpL-vhWAEMZsuZE/view"
@@ -1550,8 +1894,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Serial communication",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "Serial Communication.pdf",
     "link": "https://drive.google.com/file/d/1OwlDOiAC9pApZkpqZLurA4vzF3Pn4jTm/view"
@@ -1559,8 +1905,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "TWI protocol",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "TWI Protocol.pdf",
     "link": "https://drive.google.com/file/d/1_9-McS47jbDwMEwLqprOvZzvgK40idUU/view"
@@ -1568,8 +1916,10 @@
   {
     "course": "CSE315",
     "type": "Slides",
+    "section": "ATmega32 slides, EHP sir",
     "title": "Modern embedded systems: RTOS, IoT and edge AI",
     "note": "ATmega32, EHP sir",
+    "detail": "",
     "folder": "Slides / EHP Sir",
     "file": "Modern Embedded Systems.pdf",
     "link": "https://drive.google.com/file/d/1mnk19PjXFoI2msk-X--fJ7_v23LiI0Wn/view"
@@ -1577,8 +1927,10 @@
   {
     "course": "CSE315",
     "type": "Notes",
+    "section": "Notes",
     "title": "Full course notes",
     "note": "Typed, 117 pages",
+    "detail": "Typed, 117 pages",
     "folder": "Notes",
     "file": "cse315_course_notes.pdf",
     "link": "https://drive.google.com/file/d/1Cq2mzh1XeMCRnTGl6fpnksSnXlCiQNkq/view"
@@ -1586,8 +1938,10 @@
   {
     "course": "CSE315",
     "type": "Notes",
+    "section": "Notes",
     "title": "Microcontroller summary notes",
     "note": "By Muttakin, 122 pages",
+    "detail": "By Muttakin, 122 pages",
     "folder": "Notes",
     "file": "Microcontroller Full Chotha by Muttakin .pdf",
     "link": "https://drive.google.com/file/d/1UNL9kLTsMb5oqxHyts3Rlsgtwo-uWzBK/view"
@@ -1595,8 +1949,10 @@
   {
     "course": "CSE315",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 2: interrupts and ADC",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions",
     "file": "CT_2_Question.pdf",
     "link": "https://drive.google.com/file/d/1wHSOZB3QloKS29p15eeww3l5zAcs-xHh/view"
@@ -1604,8 +1960,10 @@
   {
     "course": "CSE315",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3: timers and waveforms",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "CT Questions",
     "file": "CT_3_Question.pdf",
     "link": "https://drive.google.com/file/d/1DEsVnFvCz_p9tzygHHsQWhOost_sS0Ll/view"
@@ -1613,8 +1971,10 @@
   {
     "course": "CSE315",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Final question, 2024-25",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "315.pdf",
     "link": "https://drive.google.com/file/d/1hhhvQY24mluBr4j49evD5BEXa1_VXCwp/view"
@@ -1622,8 +1982,10 @@
   {
     "course": "CSE315",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Past finals, all years in one file",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "CSE 315 All Previous Year merged.pdf",
     "link": "https://drive.google.com/file/d/19iT3BU6yXGWUS3yUI9170e1E2VHfiNSc/view"
@@ -1631,8 +1993,10 @@
   {
     "course": "CSE315",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, microprocessor part",
     "note": "",
+    "detail": "",
     "folder": "TF Solutions",
     "file": "MicroProcessors TF Analysis.pdf",
     "link": "https://drive.google.com/file/d/1Gkiqf-fGxreYg7OQq46YBjGd2Bl3u_Ab/view"
@@ -1640,26 +2004,21 @@
   {
     "course": "CSE315",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, microcontroller part",
     "note": "",
+    "detail": "",
     "folder": "TF Solutions",
     "file": "Microcontroller TF Analysis.pdf",
     "link": "https://drive.google.com/file/d/1KxDEq2eW9kKt5dYGH0wpLH3UqY-T72gP/view"
   },
   {
     "course": "CSE316",
-    "type": "Outline",
-    "title": "Course outline",
-    "note": "January 2026",
-    "folder": "",
-    "file": "CSE 316 Course Outline January 2026 v1.0.docx",
-    "link": "https://drive.google.com/file/d/1wJENp-8xODsFRoR0OSSuJIHIoECKGVYh/view"
-  },
-  {
-    "course": "CSE316",
     "type": "Onlines",
+    "section": "Onlines",
     "title": "Nth Fibonacci number",
     "note": "Batch 22, 8086 assembly, sections A1 and B1",
+    "detail": "Sections A1 and B1",
     "folder": "Onlines",
     "file": "A1B1.pdf",
     "link": "https://drive.google.com/file/d/1ToU7HC1YeQynahKiZzIyFiXZyQwTaXh_/view"
@@ -1667,8 +2026,10 @@
   {
     "course": "CSE316",
     "type": "Onlines",
+    "section": "Onlines",
     "title": "Bubble sort an array",
     "note": "Batch 22, 8086 assembly, section A2",
+    "detail": "Section A2",
     "folder": "Onlines",
     "file": "A2.pdf",
     "link": "https://drive.google.com/file/d/1W2_NxZ-ROqSY5bKOyVJPrOhjttylQ_68/view"
@@ -1676,8 +2037,10 @@
   {
     "course": "CSE316",
     "type": "Onlines",
+    "section": "Onlines",
     "title": "Print a digit and star pattern",
     "note": "Batch 22, 8086 assembly, section B2",
+    "detail": "Section B2",
     "folder": "Onlines",
     "file": "B2.pdf",
     "link": "https://drive.google.com/file/d/1ZuBHo8kDEzfHdIcwwZY83XNyTWjJX9EC/view"
@@ -1685,8 +2048,10 @@
   {
     "course": "CSE316",
     "type": "Onlines",
+    "section": "Onlines",
     "title": "Sum of digits with recursion",
     "note": "Batch 22, 8086 assembly, section C1",
+    "detail": "Section C1",
     "folder": "Onlines",
     "file": "C1.pdf",
     "link": "https://drive.google.com/file/d/1cVSR9bo6ThfRs6AJhcV5QwN6_rpCj29v/view"
@@ -1694,8 +2059,10 @@
   {
     "course": "CSE316",
     "type": "Onlines",
+    "section": "Onlines",
     "title": "Find and replace in an array",
     "note": "Batch 22, 8086 assembly, section C2",
+    "detail": "Section C2",
     "folder": "Onlines",
     "file": "C2.pdf",
     "link": "https://drive.google.com/file/d/1z4rtBmfkxoAH--OEzNuWFBf_HqLpGzMb/view"
@@ -1703,8 +2070,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Print a number pattern",
     "note": "January 2025 online, section A1",
+    "detail": "January 2025 online, section A1",
     "folder": "Assembly Practice Problems",
     "file": "January_2025_CSE_316_Assembly_Online_A1.pdf",
     "link": "https://drive.google.com/file/d/1IhcnbAgY9qU6WfIYh6wJwvr4xvdllDB5/view"
@@ -1712,8 +2081,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Count a value in an array",
     "note": "January 2025 online, section A2",
+    "detail": "January 2025 online, section A2",
     "folder": "Assembly Practice Problems",
     "file": "January_2025_CSE_316_Assembly_Online_A2.pdf",
     "link": "https://drive.google.com/file/d/1ZsoVqnmzwRGcd3TXnK2Hv-RqqwpVYKOB/view"
@@ -1721,8 +2092,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Second highest element of an array",
     "note": "January 2025 online, section B1",
+    "detail": "January 2025 online, section B1",
     "folder": "Assembly Practice Problems",
     "file": "January_2025_CSE_316_Assembly_Online_B1.pdf",
     "link": "https://drive.google.com/file/d/19YvbLedNKNJOQ8aKUYjpa9FBeAiktVyM/view"
@@ -1730,8 +2103,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Sum of digits with recursion",
     "note": "January 2025 online, section B2",
+    "detail": "January 2025 online, section B2",
     "folder": "Assembly Practice Problems",
     "file": "January_2025_CSE_316_Assembly_Online_B2.pdf",
     "link": "https://drive.google.com/file/d/10F4hTmc6k9Pwojgke3ZNtFdkFTFtxmfT/view"
@@ -1739,8 +2114,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Nth Fibonacci number with recursion",
     "note": "January 2025 online, section C1",
+    "detail": "January 2025 online, section C1",
     "folder": "Assembly Practice Problems",
     "file": "January_2025_CSE_316_Assembly_Online_C1.pdf",
     "link": "https://drive.google.com/file/d/1tvN3qgESstDMaK14bINttV48by8513Wq/view"
@@ -1748,8 +2125,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Reverse an array in place",
     "note": "January 2025 online, section C2",
+    "detail": "January 2025 online, section C2",
     "folder": "Assembly Practice Problems",
     "file": "January_2025_CSE_316_Assembly_Online_C2.pdf",
     "link": "https://drive.google.com/file/d/1hVWiGtrF1dcj82GAG5uUzZJK1qhC5DJZ/view"
@@ -1757,8 +2136,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Check whether an array is sorted",
     "note": "July 2023 online, A1 and A2",
+    "detail": "July 2023 online, A1 and A2",
     "folder": "Assembly Practice Problems",
     "file": "Assembly Online A1 A2.pdf",
     "link": "https://drive.google.com/file/d/1MPbRpuJTZoIBW7ecrw7GONr2XCNCbUJE/view"
@@ -1766,8 +2147,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Count vowels and consonants",
     "note": "July 2023 online, B1 and B2",
+    "detail": "July 2023 online, B1 and B2",
     "folder": "Assembly Practice Problems",
     "file": "July_2023_CSE_316_Assembly_Online_B1+B2.pdf",
     "link": "https://drive.google.com/file/d/1kQHcp1uThgZRu2hLdjLI8WqZljRxzwhR/view"
@@ -1775,8 +2158,10 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Offline 1: conditional statements",
     "note": "July 2023",
+    "detail": "July 2023",
     "folder": "Assembly Practice Problems",
     "file": "July_2023_CSE_316_Assembly_Offline_1.pdf",
     "link": "https://drive.google.com/file/d/1Hmv94NajsbER8h7vR1iEQcG2ropuJJav/view"
@@ -1784,17 +2169,32 @@
   {
     "course": "CSE316",
     "type": "Practice",
+    "section": "Practice problems",
     "title": "Offline 2: chocolate wrappers and digit sum",
     "note": "July 2023",
+    "detail": "July 2023",
     "folder": "Assembly Practice Problems",
     "file": "July_2023_CSE_316_Assembly_Offline_2.pdf",
     "link": "https://drive.google.com/file/d/1uIBk7BN7yqrIXCqTskB3VDwVS1qKZM4H/view"
   },
   {
     "course": "CSE316",
+    "type": "Outline",
+    "section": "Course outline and reference",
+    "title": "Course outline",
+    "note": "January 2026",
+    "detail": "January 2026",
+    "folder": "",
+    "file": "CSE 316 Course Outline January 2026 v1.0.docx",
+    "link": "https://drive.google.com/file/d/1wJENp-8xODsFRoR0OSSuJIHIoECKGVYh/view"
+  },
+  {
+    "course": "CSE316",
     "type": "Reference",
+    "section": "Course outline and reference",
     "title": "Past project videos",
     "note": "Links to earlier batches' projects",
+    "detail": "Links to earlier batches' projects",
     "folder": "",
     "file": "CSE 316 Past Projects.docx",
     "link": "https://drive.google.com/file/d/1ikxZsrB4JK2hC79XovmzwbF30PXBgJhR/view"
@@ -1802,26 +2202,21 @@
   {
     "course": "CSE316",
     "type": "Reference",
+    "section": "Course outline and reference",
     "title": "emu8086 manual",
     "note": "191 pages",
+    "detail": "191 pages",
     "folder": "Assembly Resources",
     "file": "emu8086-docs.pdf",
     "link": "https://drive.google.com/file/d/178BcArKnZgjBzHuB2Ew7QS8RCRVFvr29/view"
   },
   {
     "course": "CSE317",
-    "type": "Outline",
-    "title": "Course outline",
-    "note": "January 2024",
-    "folder": "",
-    "file": "CSE317 - Artificial Intelligence - January 2024.docx",
-    "link": "https://drive.google.com/file/d/1orrWHpwOhqX1JE_pQ3aey83MCRRVTASn/view"
-  },
-  {
-    "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Introduction to AI",
     "note": "MMI sir, chapter 1",
+    "detail": "Chapter 1",
     "folder": "Slides / MMI",
     "file": "8. Chap1-IntroAI.pptx",
     "link": "https://drive.google.com/file/d/1XIK_4zautj5LAskuoks0HqRQk2sn-Gn-/view"
@@ -1829,8 +2224,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "History of AI",
     "note": "MMI sir",
+    "detail": "",
     "folder": "Slides / MMI",
     "file": "9. AIHistory.ppt",
     "link": "https://drive.google.com/file/d/1bLqLFiui8P01eo9l5rG6Kg9AdqZJO7zx/view"
@@ -1838,8 +2235,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Intelligent agents",
     "note": "MMI sir, chapter 2",
+    "detail": "Chapter 2",
     "folder": "Slides / MMI",
     "file": "10. Chap2-IntAgent.pptx",
     "link": "https://drive.google.com/file/d/1_EfRlcHfymFza9dEBGKeMlqLJxPos_Lc/view"
@@ -1847,8 +2246,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Problem solving by search",
     "note": "MMI sir, chapter 3",
+    "detail": "Chapter 3",
     "folder": "Slides / MMI",
     "file": "11. Chap3-ProbSol.ppt",
     "link": "https://drive.google.com/file/d/1l8A5DV0I6vk3P2FQp6QP8WhwdhcEc5oW/view"
@@ -1856,8 +2257,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Uninformed search",
     "note": "MMI sir",
+    "detail": "",
     "folder": "Slides / MMI",
     "file": "12. UnInformedSearch.ppt",
     "link": "https://drive.google.com/file/d/1A7VQzirPiSHPEjbmKEeZ2UAQu7Ul7mPO/view"
@@ -1865,8 +2268,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Informed search",
     "note": "MMI sir, chapter 4",
+    "detail": "Chapter 4",
     "folder": "Slides / MMI",
     "file": "13. Chap4-InformedSearch.pptx",
     "link": "https://drive.google.com/file/d/1yv64tyqpTTciFyCc-ZKI0gdPi4aBDHVj/view"
@@ -1874,8 +2279,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "A* search",
     "note": "MMI sir",
+    "detail": "",
     "folder": "Slides / MMI",
     "file": "14. A-starSearch.ppt",
     "link": "https://drive.google.com/file/d/1L_3pi1ZfWU-27nIfSRqRV_jhk17wTbdH/view"
@@ -1883,8 +2290,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Local search",
     "note": "MMI sir, chapter 4",
+    "detail": "Chapter 4",
     "folder": "Slides / MMI",
     "file": "15. Chap4-LocalSearch.ppt",
     "link": "https://drive.google.com/file/d/1AEv_gPQ4PwxQjXtxq3cvyj5woIDlqvVJ/view"
@@ -1892,8 +2301,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Genetic algorithms",
     "note": "MMI sir",
+    "detail": "",
     "folder": "Slides / MMI",
     "file": "17. Genetic Algorithm.ppt",
     "link": "https://drive.google.com/file/d/1Oy1Jd1r0SPVJk9zkqDn3be2PeV2RLvsG/view"
@@ -1901,8 +2312,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Adversarial search",
     "note": "MMI sir, chapter 5",
+    "detail": "Chapter 5",
     "folder": "Slides / MMI",
     "file": "18. Chap5-AdvSearch.ppt",
     "link": "https://drive.google.com/file/d/1gtymqqgeSlLHZjVyBDcd1B0XJ4R4HurM/view"
@@ -1910,8 +2323,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Constraint satisfaction problems (CSP)",
     "note": "MMI sir",
+    "detail": "",
     "folder": "Slides / MMI",
     "file": "19. CSP.pptx",
     "link": "https://drive.google.com/file/d/1Masaejb3tk2ZG40Dqa-76vB7J117xicz/view"
@@ -1919,8 +2334,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Learning agents",
     "note": "MMI sir",
+    "detail": "",
     "folder": "Slides / MMI",
     "file": "20. learning_agents_elaborate_presentation.pptx",
     "link": "https://drive.google.com/file/d/1euYqx5lpnDiBMNNvDtnED7kXJknpneWC/view"
@@ -1928,8 +2345,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MMI sir",
     "title": "Agentic AI",
     "note": "MMI sir",
+    "detail": "",
     "folder": "Slides / MMI",
     "file": "21. Agentic_AI_Complete_Presentation.pptx",
     "link": "https://drive.google.com/file/d/10usAOEVUn0LMkjEPszU9xVbUcsDBqw8g/view"
@@ -1937,8 +2356,10 @@
   {
     "course": "CSE317",
     "type": "Slides",
+    "section": "Slides, MNM sir",
     "title": "All MNM sir slides in one file",
     "note": "MNM sir, machine learning",
+    "detail": "Machine learning",
     "folder": "Slides",
     "file": "317 MNM Merged.pdf",
     "link": "https://drive.google.com/file/d/1J4rV-MrMFxCjpvZ3BXeV9CSFfgguCtOA/view"
@@ -1946,8 +2367,10 @@
   {
     "course": "CSE317",
     "type": "Notes",
+    "section": "Notes",
     "title": "Full course notes",
     "note": "Typed, 74 pages",
+    "detail": "Typed, 74 pages",
     "folder": "Notes",
     "file": "AI_CSE317.pdf",
     "link": "https://drive.google.com/file/d/1RoXn6Wrc8wph9UBZd_CnvHtkx4y6Ib4z/view"
@@ -1955,8 +2378,10 @@
   {
     "course": "CSE317",
     "type": "Notes",
+    "section": "Notes",
     "title": "Markov decision processes, study guide",
     "note": "Typed, 72 pages",
+    "detail": "Typed, 72 pages",
     "folder": "Notes",
     "file": "Complete MDP Study Guide.pdf",
     "link": "https://drive.google.com/file/d/1LS9oDiXco3HdBAOyrvah7MZbHtHGrSlb/view"
@@ -1964,8 +2389,10 @@
   {
     "course": "CSE317",
     "type": "Notes",
+    "section": "Notes",
     "title": "AI summary notes",
     "note": "By Muttakin, 83 pages",
+    "detail": "By Muttakin, 83 pages",
     "folder": "Notes",
     "file": "AI_Chotha_Muttakin.pdf",
     "link": "https://drive.google.com/file/d/1jCIGpPN23EpOqdjuuMucO8wjKUrTWs8B/view"
@@ -1973,8 +2400,10 @@
   {
     "course": "CSE317",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 1: agents and uninformed search",
     "note": "Written from memory",
+    "detail": "Written from memory",
     "folder": "CT Questions",
     "file": "CT - 1.pdf",
     "link": "https://drive.google.com/file/d/1oKwa6CDCgtdsSSxAcZiR42V1vdGd7hyM/view"
@@ -1982,8 +2411,10 @@
   {
     "course": "CSE317",
     "type": "Class tests",
+    "section": "Class tests",
     "title": "CT 3: A*, greedy and evolutionary search",
     "note": "",
+    "detail": "",
     "folder": "CT Questions",
     "file": "Ct-3.pdf",
     "link": "https://drive.google.com/file/d/1fNsHTIohSFcRhY1_95zKyQWkEH5XwBAZ/view"
@@ -1991,8 +2422,10 @@
   {
     "course": "CSE317",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Final question, 2024-25",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "317.pdf",
     "link": "https://drive.google.com/file/d/1UjdIJBCK_4WQ342PQxTYH0T5S4WHPw2r/view"
@@ -2000,8 +2433,10 @@
   {
     "course": "CSE317",
     "type": "Past finals",
+    "section": "Past finals and solutions",
     "title": "Past finals, earlier years in one file",
     "note": "",
+    "detail": "",
     "folder": "TF Questions",
     "file": "CSE 317 merged.pdf",
     "link": "https://drive.google.com/file/d/1kHWmIsRSt2PGnCUFe9dld9oELDibaNTT/view"
@@ -2009,8 +2444,10 @@
   {
     "course": "CSE317",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, MMI sir's part",
     "note": "",
+    "detail": "",
     "folder": "TF Solutions",
     "file": "MMI TF Analysis.pdf",
     "link": "https://drive.google.com/file/d/1OXnZE8CkpGNgXCe3SAZ4ydG8nw1uewEg/view"
@@ -2018,8 +2455,10 @@
   {
     "course": "CSE317",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past final questions for CT 1, solved",
     "note": "MMI sir's part",
+    "detail": "MMI sir's part",
     "folder": "TF Solutions",
     "file": "MMI_CT1_TF_{recheck}.pdf",
     "link": "https://drive.google.com/file/d/1y563o95mNOwMiLnrwCHgoG651vYGUYV0/view"
@@ -2027,8 +2466,10 @@
   {
     "course": "CSE317",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Past finals analysed, MNM sir's part",
     "note": "",
+    "detail": "",
     "folder": "TF Solutions",
     "file": "MNM TF Analysis.pdf",
     "link": "https://drive.google.com/file/d/1EkPB12urilYazhhZW5qhNAaZbA7k0RtJ/view"
@@ -2036,17 +2477,32 @@
   {
     "course": "CSE317",
     "type": "Final solutions",
+    "section": "Past finals and solutions",
     "title": "Three years of finals solved, MNM sir's part",
     "note": "",
+    "detail": "",
     "folder": "TF Solutions",
     "file": "MNM TF SOLVE_3yrs.pdf",
     "link": "https://drive.google.com/file/d/1KeguSR1n6N35hESUiQG3TdGF63m7x0Ms/view"
   },
   {
+    "course": "CSE317",
+    "type": "Outline",
+    "section": "Course outline",
+    "title": "Course outline",
+    "note": "January 2024",
+    "detail": "January 2024",
+    "folder": "",
+    "file": "CSE317 - Artificial Intelligence - January 2024.docx",
+    "link": "https://drive.google.com/file/d/1orrWHpwOhqX1JE_pQ3aey83MCRRVTASn/view"
+  },
+  {
     "course": "CSE318",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 1: N-puzzle with A* search",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / N-Puzzle",
     "file": "CSE318_Offline01.pdf",
     "link": "https://drive.google.com/file/d/1fpqmRFDmeigx9iKfovqivSm7Pif7mByc/view"
@@ -2054,8 +2510,10 @@
   {
     "course": "CSE318",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 2: max-cut with GRASP",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines / Local Search",
     "file": "Offline_local_search_Jan_26.pdf",
     "link": "https://drive.google.com/file/d/1Klg-3-5Q7-zdlYx56jTU6LEbprKbMt5o/view"
@@ -2063,8 +2521,10 @@
   {
     "course": "CSE318",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 3: Mancala with adversarial search",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines",
     "file": "Adversarial_Search.pdf",
     "link": "https://drive.google.com/file/d/10wQmMk2EkPL1eHZE9D4h0chRv6xybkyh/view"
@@ -2072,8 +2532,10 @@
   {
     "course": "CSE318",
     "type": "Offlines",
+    "section": "Offlines",
     "title": "Offline 4: travelling salesman with simulated annealing",
     "note": "Batch 22",
+    "detail": "Batch 22",
     "folder": "Offlines",
     "file": "Greedy_and_Simulated_Annealing.pdf",
     "link": "https://drive.google.com/file/d/1E7PJcDcboE-KMzmcfvnvUTncJ7BOulss/view"
@@ -2081,8 +2543,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 1, N-puzzle",
     "title": "N-puzzle with an obstacle cell",
     "note": "Online 1, N-puzzle, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Online 1 (A search)",
     "file": "A1_Online01_318.pdf",
     "link": "https://drive.google.com/file/d/1HNV3o2jMWZ5WeX94mcmONGAGozccDl3x/view"
@@ -2090,8 +2554,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 1, N-puzzle",
     "title": "N-puzzle with locked tiles",
     "note": "Online 1, N-puzzle, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Online 1 (A search)",
     "file": "A2_Online01_318.pdf",
     "link": "https://drive.google.com/file/d/1SxckRITDX_Cq8dZumPo-UuaS8BHV9BFk/view"
@@ -2099,8 +2565,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 1, N-puzzle",
     "title": "N-puzzle on a torus board",
     "note": "Online 1, N-puzzle, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Online 1 (A search)",
     "file": "B1_Online01_318.pdf",
     "link": "https://drive.google.com/file/d/1_ZHVMs4Oyo9Di1AlY_klNdexjjMtYyXF/view"
@@ -2108,8 +2576,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 1, N-puzzle",
     "title": "Dual-mode N-puzzle with penalty",
     "note": "Online 1, N-puzzle, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / Online 1 (A search)",
     "file": "B2_Online01_318.pdf",
     "link": "https://drive.google.com/file/d/1e1Yiizc70ulSPeHdFm_nd0j9RBUkMKQo/view"
@@ -2117,8 +2587,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 1, N-puzzle",
     "title": "N-puzzle with non-uniform cost",
     "note": "Online 1, N-puzzle, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Online 1 (A search)",
     "file": "C1_Online01_318.pdf",
     "link": "https://drive.google.com/file/d/1WhRs22507WRFoNZsW-vToJPwQRbg-riT/view"
@@ -2126,8 +2598,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 1, N-puzzle",
     "title": "N-puzzle with two blanks",
     "note": "Online 1, N-puzzle, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / Online 1 (A search)",
     "file": "C2_Online01_318.pdf",
     "link": "https://drive.google.com/file/d/1Y1tWQ3ok-aoKa4XV93YP-h_wPFSsNBeA/view"
@@ -2135,8 +2609,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 2, local search",
     "title": "Smarter coin flip for the randomized heuristic",
     "note": "Online 2, local search, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Online 2 (Local Search)",
     "file": "A1.pdf",
     "link": "https://drive.google.com/file/d/198ard-VwirRdJ8mboO3AasGFBTs0VWCm/view"
@@ -2144,8 +2620,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 2, local search",
     "title": "Dynamic vertex order for the greedy heuristic",
     "note": "Online 2, local search, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Online 2 (Local Search)",
     "file": "A2.pdf",
     "link": "https://drive.google.com/file/d/1jR-ku2X9A4alUAnqaYA9B-xDrTLY60sH/view"
@@ -2153,8 +2631,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 2, local search",
     "title": "Perturbation after local search",
     "note": "Online 2, local search, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Online 2 (Local Search)",
     "file": "B1.pdf",
     "link": "https://drive.google.com/file/d/1sx7ZrK7dVAUoRwVdVVc-URbHZwVFGW2E/view"
@@ -2162,8 +2642,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 2, local search",
     "title": "Greedy with several starting edges",
     "note": "Online 2, local search, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / Online 2 (Local Search)",
     "file": "B2.pdf",
     "link": "https://drive.google.com/file/d/1kGERyHg5GJmBJmGKYq-EpsXhvSMmE-AQ/view"
@@ -2171,8 +2653,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 2, local search",
     "title": "First-improvement local search",
     "note": "Online 2, local search, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Online 2 (Local Search)",
     "file": "C1.pdf",
     "link": "https://drive.google.com/file/d/1egodk1dB7xuzASIpKINWQXJmWMSk0dw0/view"
@@ -2180,8 +2664,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 2, local search",
     "title": "Weighted choice from the candidate list",
     "note": "Online 2, local search, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / Online 2 (Local Search)",
     "file": "C2_Online02_318.pdf",
     "link": "https://drive.google.com/file/d/1j2t5-OdkYMnv1h0sDAg0r7coy1U7RDZT/view"
@@ -2189,8 +2675,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 3, Mancala",
     "title": "Near-winning heuristic",
     "note": "Online 3, Mancala, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Online 3",
     "file": "CSE_318_A1-online-3.pdf",
     "link": "https://drive.google.com/file/d/1uw7wriKxNdpOOaZ-f3OyobaxkN8f5pGH/view"
@@ -2198,8 +2686,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 3, Mancala",
     "title": "Depth-based heuristic weights",
     "note": "Online 3, Mancala, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Online 3",
     "file": "Online_3_A2.pdf",
     "link": "https://drive.google.com/file/d/14DKCAz34mdToiURefj8Jyr7gGsBfGJPy/view"
@@ -2207,8 +2697,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 3, Mancala",
     "title": "Reward for extra moves",
     "note": "Online 3, Mancala, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Online 3",
     "file": "CSE_318_B1-online-3.pdf",
     "link": "https://drive.google.com/file/d/1LAaYUil0c_ChhcXtDBRzKuKLbu72_Y5B/view"
@@ -2216,8 +2708,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 3, Mancala",
     "title": "Move ordering for alpha-beta",
     "note": "Online 3, Mancala, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Online 3",
     "file": "Online-C1.pdf",
     "link": "https://drive.google.com/file/d/17BfMFx9ebo2wAaLOGPAS6-wWO138aPmR/view"
@@ -2225,8 +2719,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 3, Mancala",
     "title": "Penalty when the opponent is near a win",
     "note": "Online 3, Mancala, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / Online 3",
     "file": "C2_CSE318.pdf",
     "link": "https://drive.google.com/file/d/1S1Eof_RGyc5RB9FfxpmAWynKjHfm0fnU/view"
@@ -2234,8 +2730,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 4, travelling salesman",
     "title": "Adaptive cooling rate",
     "note": "Online 4, travelling salesman, section A1",
+    "detail": "Section A1",
     "folder": "Onlines / Online 4",
     "file": "A1.pdf",
     "link": "https://drive.google.com/file/d/1fchx1_r1ePJhjDMI69vEpEEc15AsXOSv/view"
@@ -2243,8 +2741,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 4, travelling salesman",
     "title": "Or-opt neighbour moves",
     "note": "Online 4, travelling salesman, section A2",
+    "detail": "Section A2",
     "folder": "Onlines / Online 4",
     "file": "A2.pdf",
     "link": "https://drive.google.com/file/d/1KgdDlxFI-cPRyA6-dR8iOEielpypNg6m/view"
@@ -2252,8 +2752,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 4, travelling salesman",
     "title": "Three-segment reconnection (3-opt)",
     "note": "Online 4, travelling salesman, section B1",
+    "detail": "Section B1",
     "folder": "Onlines / Online 4",
     "file": "B1.pdf",
     "link": "https://drive.google.com/file/d/1BNd-wxCq9h-XX0NM-o9x4zrlJxzMArCA/view"
@@ -2261,8 +2763,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 4, travelling salesman",
     "title": "Nearest neighbour with lookahead",
     "note": "Online 4, travelling salesman, section B2",
+    "detail": "Section B2",
     "folder": "Onlines / Online 4",
     "file": "B2.pdf",
     "link": "https://drive.google.com/file/d/10myIjxHq8Wxase9fzxHBEFVyEbc0-v0u/view"
@@ -2270,8 +2774,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 4, travelling salesman",
     "title": "Reheating in simulated annealing",
     "note": "Online 4, travelling salesman, section C1",
+    "detail": "Section C1",
     "folder": "Onlines / Online 4",
     "file": "C1.pdf",
     "link": "https://drive.google.com/file/d/14vQ5KENNOz_XgpMf5jdXzeZLTPjO7kBc/view"
@@ -2279,8 +2785,10 @@
   {
     "course": "CSE318",
     "type": "Onlines",
+    "section": "Online 4, travelling salesman",
     "title": "Randomized greedy with restarts",
     "note": "Online 4, travelling salesman, section C2",
+    "detail": "Section C2",
     "folder": "Onlines / Online 4",
     "file": "C2.pdf",
     "link": "https://drive.google.com/file/d/15LISZom1O6wqmmJ4u9av3acZ7Ka1_mGq/view"
@@ -2288,8 +2796,10 @@
   {
     "course": "CSE318",
     "type": "Quiz",
+    "section": "Quiz",
     "title": "Lab quiz questions",
     "note": "Written from memory",
+    "detail": "Written from memory",
     "folder": "Quiz",
     "file": "CSE 318 quiz.pdf",
     "link": "https://drive.google.com/file/d/11W90-YCsKcxQBDqcRcEtHLNdbWzAuv3H/view"
@@ -2297,8 +2807,10 @@
   {
     "course": "",
     "type": "Outline",
+    "section": "Course outline",
     "title": "Full term syllabus",
     "note": "Batch 22, all courses",
+    "detail": "Batch 22, all courses",
     "folder": "All courses",
     "file": "Batch 22 Syllabus 3-1.pdf",
     "link": "https://drive.google.com/file/d/18qQ22x6nqxRIt9VreB-q2sV_RkbxLVjf/view"
