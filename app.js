@@ -1,138 +1,248 @@
 const $ = id => document.getElementById(id);
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const WEEK = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+const WEEK = { Sat: 'Saturday', Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday' };
 const PAGE = 30;
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+  routine: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  updates: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
+  files: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
+  math: '<path d="M17 7V4H6l7 8-7 8h11v-3"/>',
+  code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  graph: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9M13 7l5 9M7 18h10"/>'
+};
+const COURSE_ICON = { CSE301: 'math', CSE309: 'code', CSE310: 'code', CSE313: 'layers', CSE314: 'layers', CSE315: 'chip', CSE316: 'chip', CSE317: 'graph', CSE318: 'graph' };
+const VIEWS = { home: 'Home', routine: 'Routine', updates: 'Updates', files: 'Files' };
 
-// All text goes through textContent, so data files can never inject HTML.
+// Text from the data files only ever goes through append(), never innerHTML.
 function el(tag, cls, ...kids) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
-  n.append(...kids.filter(k => k !== null && k !== undefined && k !== ''));
+  n.append(...kids.flat().filter(k => k !== null && k !== undefined && k !== '' && k !== false));
   return n;
 }
-function link(url, text) {
-  if (!/^https:\/\//.test(url || '')) return null;
-  const a = el('a', '', text);
-  a.href = url; a.target = '_blank'; a.rel = 'noopener';
+function icon(name) {
+  const t = document.createElement('template');
+  t.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+  return t.content.firstChild;
+}
+const go = (href, cls, ...kids) => { const a = el('a', cls, ...kids); a.href = href; return a; };
+const safe = url => /^https:\/\//.test(url || '');
+function out(url, cls, label, ...kids) {
+  const a = go(url, cls, ...kids); a.target = '_blank'; a.rel = 'noopener';
+  if (label) a.setAttribute('aria-label', label);
   return a;
 }
-// Dates are plain YYYY-MM-DD strings; the day always follows Dhaka time.
-const nowParts = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit',
-  hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+const button = (text, pressed, fn) => { const b = el('button', '', text); b.type = 'button'; b.setAttribute('aria-pressed', pressed); b.onclick = fn; return b; };
+
+// Dates are plain YYYY-MM-DD strings, and "today" always follows Dhaka time.
+const clockNow = () => Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
 }).formatToParts(new Date()).map(p => [p.type, p.value]));
 const utc = d => new Date(d + 'T00:00:00Z');
 const addDays = (d, n) => new Date(utc(d).getTime() + n * 864e5).toISOString().slice(0, 10);
 const gap = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
 const dayKey = d => DAYS[utc(d).getUTCDay()];
-const nice = (d, o = {}) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', ...o }).format(utc(d));
-const clock = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')}`; };
-const span = c => `${clock(c.start)} to ${clock(c.end)}`;
+const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).format(utc(d));
+const short = d => fmt(d, { day: 'numeric', month: 'short' });
+const time = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')}`; };
+const span = c => `${time(c.start)} to ${time(c.end)}`;
 const room = r => /^\d/.test(r) ? 'Room ' + r : r;
+// At BUET, even course numbers are sessionals.
+const labCode = code => Number(code.slice(-1)) % 2 === 0;
+const isLab = c => labCode(c.course);
+const until = n => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days left`;
 
-async function load(name) {
-  const r = await fetch(`data/${name}.json`, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(name);
-  return r.json();
-}
-
-function showDay(routine, term, names, today, time) {
-  const now = term.find(t => t.start <= today && today <= t.end);
-  const next = term.find(t => t.start > today);
-  $('term').textContent = now ? `${now.name}, until ${nice(now.end)}`
-    : next ? `${next.name} from ${nice(next.start, { year: 'numeric' })}` : 'The term is over';
-  const running = d => term.some(t => t.classes && t.start <= d && d <= t.end);
-  let day = null;
+let D, today, clock, names, pickedDay;
+const inClasses = d => D.term.some(t => t.classes && t.start <= d && d <= t.end);
+function nextDay() {
   for (let i = 0; i < 250; i++) {
-    const d = addDays(today, i), list = routine[dayKey(d)];
-    if (list && running(d) && (i > 0 || list.some(c => c.end > time))) { day = d; break; }
+    const d = addDays(today, i), list = D.routine[dayKey(d)];
+    if (list && inClasses(d) && (i || list.some(c => c.end > clock))) return d;
   }
-  if (!day) { $('day-title').textContent = 'No more classes this term'; return; }
-  const away = gap(today, day);
-  $('day-title').textContent = away === 0 ? 'Today’s classes' : away === 1 ? 'Tomorrow’s classes' : `Next classes: ${nice(day, { weekday: 'long', month: 'long' })}`;
-  $('day-classes').append(...routine[dayKey(day)].map(c => el('li', '',
-    el('span', 'time', span(c)), el('strong', '', `${c.course} ${names[c.course] || ''}`),
-    el('span', 'meta', `${room(c.room)}, ${c.teachers}`))));
+  return null;
+}
+const upcoming = () => D.deadlines.filter(d => d.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+const notices = () => [...D.notices].sort((a, b) => b.date.localeCompare(a.date));
+
+function progress() {
+  const phases = D.term.filter(t => t.classes), weeks = phases.map(t => Math.ceil((gap(t.start, t.end) + 1) / 7));
+  const total = weeks.reduce((a, b) => a + b, 0);
+  let done = 0, label = '';
+  phases.forEach((t, i) => {
+    if (today > t.end) done += weeks[i];
+    else if (today >= t.start) { done += Math.floor(gap(t.start, today) / 7) + 1; label = `Week ${done} of ${total}`; }
+  });
+  const n = gap(today, D.term[0].start), on = D.term.find(t => t.start <= today && today <= t.end);
+  if (n > 0) label = n === 1 ? 'Classes start tomorrow' : `Classes start in ${n} days`;
+  else if (!label) label = on ? on.name : 'Term finished';
+  const fill = el('i'); fill.style.width = `${Math.round(done / total * 100)}%`;
+  $('progress').replaceChildren(el('strong', '', label), el('div', 'bar', fill), go('#routine', 'btn', 'Term dates'));
 }
 
-function showWeek(routine, today) {
-  $('week').append(...WEEK.map(d => el('div', d === dayKey(today) ? 'now' : '',
-    el('h3', '', { Sat: 'Saturday', Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday' }[d]),
-    el('ul', '', ...routine[d].map(c => el('li', '', el('span', 'meta time', span(c)),
-      el('strong', '', c.course), el('span', 'meta', room(c.room))))))));
-}
-
-function showDeadlines(items, today) {
-  const rows = items.filter(d => d.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
-  if (!rows.length) return $('deadline-list').append(el('li', 'meta', 'Nothing is due right now.'));
-  $('deadline-list').append(...rows.map(d => {
-    const n = gap(today, d.date);
-    return el('li', '', el('div', '', link(d.link, d.title) || d.title,
-      el('div', 'meta', [d.course, d.type, d.group && d.group !== 'All' ? d.group : '', d.details].filter(Boolean).join(', '))),
-      el('div', 'side', el('div', '', nice(d.date) + (d.time ? ', ' + clock(d.time) : '')),
-        el('div', n <= 3 ? 'soon' : '', n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days left`)));
-  }));
-}
-
-function showNotices(items) {
-  if (!items.length) return $('notice-list').append(el('li', 'meta', 'No notices yet.'));
-  $('notice-list').append(...[...items].sort((a, b) => b.date.localeCompare(a.date)).map(n =>
-    el('li', '', el('div', '', link(n.link, n.title) || n.title, el('div', 'meta', [n.course, n.from, n.details].filter(Boolean).join(', '))),
-      el('div', 'side', nice(n.date)))));
-}
-
-function showResources(items, courses) {
-  $('folders').append(...courses.map(c => link(c.drive, `${c.code} Drive folder`)).filter(Boolean));
-  const option = (sel, v, t = v) => sel.append(new Option(t, v));
-  courses.forEach(c => option($('f-course'), c.code, `${c.code} ${c.name}`));
-  [...new Set(items.map(r => r.type))].sort().forEach(t => option($('f-type'), t));
-  const params = new URLSearchParams(location.search);
-  $('q').value = params.get('q') || '';
-  $('f-course').value = params.get('course') || '';
-  $('f-type').value = params.get('type') || '';
-  if ($('f-course').selectedIndex < 0) $('f-course').value = '';
-  if ($('f-type').selectedIndex < 0) $('f-type').value = '';
-  const has = r => /^https:\/\//.test(r.link || '');
-  let shown = PAGE;
-  function draw() {
-    const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = items.filter(r => (!$('f-course').value || r.course === $('f-course').value)
-      && (!$('f-type').value || r.type === $('f-type').value) && (!$('f-linked').checked || has(r))
-      && words.every(w => `${r.course} ${r.type} ${r.title} ${r.folder}`.toLowerCase().includes(w)))
-      .sort((a, b) => has(b) - has(a));
-    $('count').textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'file' : 'files'}` : 'No files match. Try fewer words or another course.';
-    $('resource-list').replaceChildren(...hits.slice(0, shown).map(r => el('li', '',
-      el('div', '', link(r.link, r.title) || r.title, el('div', 'meta', [r.course, r.type, r.folder].filter(Boolean).join(', '))),
-      el('div', 'side', has(r) ? (r.file.split('.').pop() || '').toUpperCase() : 'No link yet'))));
-    $('more').hidden = hits.length <= shown;
+function heroes() {
+  const d = nextDay(), list = d ? D.routine[dayKey(d)] : [], live = d === today;
+  const cur = live ? list.find(c => c.end > clock) : list[0];
+  let small = 'Classes', big = 'No more classes this term', note = 'Good luck with the finals.';
+  if (d && live) {
+    const on = cur.start <= clock;
+    small = on ? 'Happening now' : 'Up next today';
+    big = `${cur.course} ${on ? 'until ' + time(cur.end) : 'at ' + time(cur.start)}`;
+    note = `${names[cur.course]}, ${room(cur.room)}`;
+  } else if (d) {
+    small = gap(today, d) === 1 ? 'Tomorrow' : 'Next class day';
+    big = fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^(\w+) /, '$1, ');
+    note = `Starts at ${time(cur.start)} with ${names[cur.course]}, ${room(cur.room)}.`;
   }
-  function changed() {
-    shown = PAGE;
-    const p = new URLSearchParams();
-    if ($('q').value) p.set('q', $('q').value);
-    if ($('f-course').value) p.set('course', $('f-course').value);
-    if ($('f-type').value) p.set('type', $('f-type').value);
-    history.replaceState(null, '', location.pathname + (p.size ? '?' + p : '') + location.hash);
-    draw();
-  }
-  ['q', 'f-course', 'f-type', 'f-linked'].forEach(id => $(id).addEventListener('input', changed));
-  $('more').addEventListener('click', () => { shown += PAGE; draw(); });
+  const now = el('section', 'hero now', el('div', 'say', el('p', '', small), el('h1', '', big), el('p', '', note), go('#routine', 'btn white', 'See the week')),
+    list.length ? el('ol', 'day', list.map(c => el('li', live && c === cur ? 'on' : live && c.end <= clock ? 'past' : '', el('span', 'num', time(c.start)), el('span', '', c.course)))) : null);
+  const u = upcoming()[0];
+  const next = el('section', 'hero next', el('div', 'say', el('p', 'soft', 'Next deadline'),
+    el('h2', 'big', u ? [u.course, u.title].filter(Boolean).join(' ') : 'Nothing is due'),
+    el('p', 'soft', u ? [until(gap(today, u.date)), u.time && time(u.time), u.group !== 'All' && u.group].filter(Boolean).join(', ') : 'New CTs and offlines will show up here.'),
+    go('#updates', 'btn yellow', 'All deadlines')),
+    u ? el('div', 'leaf', el('b', '', fmt(u.date, { month: 'long' })), el('strong', '', fmt(u.date, { day: 'numeric' })), el('span', '', fmt(u.date, { weekday: 'long' }))) : null);
+  return el('div', 'heroes', now, next);
+}
+
+function deadlineRow(d, i) {
+  const n = gap(today, d.date);
+  return el('li', 'row' + (i === 0 ? ' soonest' : ''),
+    el('div', 'tile', el('b', '', fmt(d.date, { day: 'numeric' })), fmt(d.date, { month: 'short' })),
+    el('div', '', el('strong', '', [d.course, d.title].filter(Boolean).join(' ')),
+      el('p', 'soft sm', [d.type, d.time && time(d.time), d.group !== 'All' && d.group, d.details].filter(Boolean).join(', '))),
+    el('span', 'left' + (n <= 3 ? ' hot' : ''), until(n)),
+    safe(d.link) ? out(d.link, 'round', `Open details for ${d.title}`, icon('arrow')) : null);
+}
+const noticeRow = n => el('li', 'row',
+  el('div', 'tile', el('b', '', fmt(n.date, { day: 'numeric' })), fmt(n.date, { month: 'short' })),
+  el('div', '', el('strong', '', n.title), el('p', 'soft sm', [n.course, n.from, n.details].filter(Boolean).join(', '))),
+  safe(n.link) ? out(n.link, 'round', `Open ${n.title}`, icon('arrow')) : null);
+const list = (rows, none) => rows.length ? el('ul', '', rows) : el('p', 'empty', none);
+
+function dayCard() {
+  const box = el('section', 'card');
+  const draw = () => {
+    const d = pickedDay;
+    box.replaceChildren(el('div', 'top', el('h2', '', 'Routine'), go('#routine', '', 'Full week')),
+      el('div', 'tabs', Object.keys(WEEK).map(k => button(k, k === d, () => { pickedDay = k; draw(); box.querySelector('[aria-pressed=true]').focus(); }))),
+      el('ol', '', D.routine[d].map(c => el('li', 'slot' + (isLab(c) ? ' lab' : ''), el('span', 'num soft', span(c)),
+        el('div', '', el('strong', '', `${c.course} ${names[c.course]}`), el('p', 'soft sm', `${room(c.room)}, ${c.teachers}`))))));
+  };
   draw();
+  return box;
+}
+
+function courseCards() {
+  const teachers = {};
+  Object.values(D.routine).flat().forEach(c => { teachers[c.course] = c.teachers; });
+  return el('section', '', el('div', 'top', el('h2', '', 'Courses'), go('#files', '', 'All files')),
+    el('div', 'courses', [...D.courses].sort((a, b) => labCode(a.code) - labCode(b.code)).map(c => {
+      const n = D.resources.filter(r => r.course === c.code).length;
+      return go(`#files?course=${c.code}`, 'card course' + (labCode(c.code) ? ' lab' : ''), el('p', 'soft sm', c.code), el('h3', '', c.name),
+        el('div', 'foot', el('span', 'dot', icon(COURSE_ICON[c.code] || 'files')), el('div', 'sm', el('div', '', teachers[c.code] || ''), el('div', 'soft', `${n} files`))));
+    })));
+}
+
+const pages = {
+  home() {
+    const news = notices().slice(0, 3);
+    return [heroes(),
+      news.length ? el('section', 'card', el('div', 'top', el('h2', '', 'Latest notices'), go('#updates', '', 'All notices')), list(news.map(noticeRow))) : null,
+      courseCards(),
+      el('div', 'split', dayCard(), el('section', 'card', el('div', 'top', el('h2', '', 'Deadlines'), go('#updates', '', 'See all')),
+        list(upcoming().slice(0, 4).map(deadlineRow), 'Nothing is due right now.')))];
+  },
+  routine() {
+    return [el('h1', 'title', 'Weekly routine'),
+      el('div', 'week', Object.keys(WEEK).map(k => el('div', k === dayKey(today) ? 'today' : '', el('h3', '', WEEK[k]),
+        el('ol', '', D.routine[k].map(c => el('li', isLab(c) ? 'lab' : '', el('span', 'soft sm num', span(c)), el('strong', '', c.course), el('span', 'soft sm', room(c.room)))))))),
+      el('section', 'card', el('div', 'top', el('h2', '', 'Term dates')), el('ol', '', D.term.map(t => {
+        const on = t.start <= today && today <= t.end;
+        return el('li', 'phase' + (on ? ' on' : ''), el('div', '', el('strong', '', t.name), el('p', 'soft sm', `${short(t.start)} to ${short(t.end)}`)), on ? el('span', 'left', 'Now') : null);
+      })))];
+  },
+  updates() {
+    return [el('h1', 'title', 'Updates'), el('div', 'split',
+      el('section', 'card', el('div', 'top', el('h2', '', 'Deadlines')), list(upcoming().map(deadlineRow), 'Nothing is due right now.')),
+      el('section', 'card', el('div', 'top', el('h2', '', 'Notices')), list(notices().map(noticeRow), 'No notices yet. Announcements will be posted here.')))];
+  },
+  files(p) {
+    const course = p.get('course') || '', type = p.get('type') || '', words = (p.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const set = (k, v) => { const n = new URLSearchParams(p); v ? n.set(k, v) : n.delete(k); location.hash = 'files' + (n.toString() ? '?' + n : ''); };
+    const pick = el('select'); pick.setAttribute('aria-label', 'File type');
+    pick.append(new Option('All types', ''), ...[...new Set(D.resources.map(r => r.type))].sort().map(t => new Option(t, t)));
+    pick.value = type; pick.onchange = () => set('type', pick.value);
+    const hits = D.resources.filter(r => (!course || r.course === course) && (!type || r.type === type)
+      && words.every(w => `${r.course} ${names[r.course] || ''} ${r.type} ${r.title} ${r.folder}`.toLowerCase().includes(w)))
+      .sort((a, b) => safe(b.link) - safe(a.link));
+    const drive = D.courses.find(c => c.code === course)?.drive, any = D.resources.some(r => safe(r.link));
+    const ul = el('ul'), more = el('button', 'btn more', 'Show more'); more.type = 'button';
+    let shown = 0;
+    const add = () => {
+      ul.append(...hits.slice(shown, shown + PAGE).map(r => el('li', 'row', el('span', 'kind', (r.file.split('.').pop() || 'file').toUpperCase()),
+        el('div', '', el('strong', '', r.title), el('p', 'soft sm', [r.course, r.type, r.folder !== r.type && r.folder].filter(Boolean).join(', '))),
+        safe(r.link) ? out(r.link, 'round', `Open ${r.title}`, icon('arrow')) : any ? el('span', 'soft sm', 'No link yet') : null)));
+      shown += PAGE; more.hidden = shown >= hits.length;
+      more.style.display = more.hidden ? 'none' : '';
+    };
+    more.onclick = () => { const at = shown; add(); ul.children[at]?.querySelector('a')?.focus(); };
+    add();
+    return [el('h1', 'title', course ? names[course] || 'Files' : 'Files'),
+      el('div', 'filters', el('div', 'chips', button('All', !course, () => set('course', '')), D.courses.map(c => button(c.code, c.code === course, () => set('course', c.code)))),
+        el('div', 'line', pick, safe(drive) ? out(drive, 'btn', '', 'Open Drive folder') : null, el('p', 'soft sm', any ? `${hits.length} files` : `${hits.length} files. Drive links are being added.`))),
+      el('section', 'card', hits.length ? [ul, more] : el('p', 'empty', 'No files match. Try fewer words or another course.'))];
+  }
+};
+
+let lastView;
+function render() {
+  const [name, query] = location.hash.slice(1).split('?');
+  if (name === 'main') { $('main').focus(); return; }
+  const view = pages[name] ? name : 'home', p = new URLSearchParams(query);
+  document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = `${VIEWS[view]}, CSE 23 B`;
+  if (document.activeElement !== $('q')) $('q').value = view === 'files' ? p.get('q') || '' : '';
+  const chips = document.querySelector('.chips')?.scrollLeft;
+  $('main').replaceChildren(...pages[view](p).filter(Boolean));
+  if (view === lastView && chips) document.querySelector('.chips').scrollLeft = chips;
+  if (view !== lastView) scrollTo(0, 0);
+  lastView = view;
 }
 
 (async () => {
+  document.querySelectorAll('[data-icon]').forEach(i => i.replaceWith(icon(i.dataset.icon)));
+  $('nav').append(...Object.entries(VIEWS).map(([k, v]) => go('#' + k, '', icon(k), v)));
   try {
-    const [courses, routine, term, deadlines, notices, resources] = await Promise.all(
-      ['courses', 'routine', 'term', 'deadlines', 'notices', 'resources'].map(load));
-    const p = nowParts(), today = `${p.year}-${p.month}-${p.day}`;
-    showDay(routine, term, Object.fromEntries(courses.map(c => [c.code, c.name])), today, `${p.hour}:${p.minute}`);
-    showWeek(routine, today);
-    showDeadlines(deadlines, today);
-    showNotices(notices);
-    showResources(resources, courses);
+    const keys = ['courses', 'routine', 'term', 'deadlines', 'notices', 'resources'];
+    const got = await Promise.all(keys.map(async k => {
+      const r = await fetch(`data/${k}.json`, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(k);
+      return r.json();
+    }));
+    D = Object.fromEntries(keys.map((k, i) => [k, got[i]]));
+    names = Object.fromEntries(D.courses.map(c => [c.code, c.name]));
+    const tick = () => { const p = clockNow(); today = `${p.year}-${p.month}-${p.day}`; clock = `${p.hour}:${p.minute}`; };
+    tick();
+    pickedDay = dayKey(nextDay() || D.term[0].start);
+    if (!WEEK[pickedDay]) pickedDay = 'Sat';
+    $('date').textContent = fmt(today, { weekday: 'long', day: 'numeric', month: 'long' });
+    progress(); render();
+    addEventListener('hashchange', render);
+    // Coming back to an open tab refreshes "happening now" and the days left.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); progress(); if (lastView === 'home') render(); } });
+    $('q').addEventListener('input', () => {
+      const p = new URLSearchParams(location.hash.startsWith('#files') ? location.hash.split('?')[1] : '');
+      $('q').value ? p.set('q', $('q').value) : p.delete('q');
+      history.replaceState(null, '', '#files' + (p.toString() ? '?' + p : ''));
+      render();
+    });
   } catch (e) {
-    $('day-title').textContent = 'The class data did not load';
-    $('term').textContent = 'Reload the page. If it still fails, tell the class representative.';
     console.error(e);
+    $('main').replaceChildren(el('section', 'card', el('h1', 'title', 'The class data did not load'), el('p', 'soft', 'Reload the page. If it still fails, tell the class representative.')));
   }
 })();

@@ -2,61 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>CSE 23 Section B, Level 3 Term 1</title>
+<meta name="theme-color" content="#f3f3f1">
+<title>CSE 23 B, Level 3 Term 1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2311120d'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23f7e033'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
 <body>
-<header>
-  <div class="wrap bar">
-    <a class="name" href="#top">CSE 23, Section B</a>
-    <nav aria-label="Sections">
-      <a href="#deadlines">Deadlines</a>
-      <a href="#routine">Routine</a>
-      <a href="#resources">Resources</a>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside>
+    <a class="logo" href="#home"><span>B</span>CSE 23</a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="progress" id="progress"></div>
+  </aside>
+  <div class="page">
+    <header>
+      <a class="logo small" href="#home" aria-label="CSE 23 B, home"><span>B</span></a>
+      <label class="search"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" placeholder="Search slides, CTs, notes" aria-label="Search files"></label>
+      <p id="date" class="date"></p>
+    </header>
+    <main id="main" tabindex="-1"></main>
   </div>
-</header>
-<main class="wrap" id="top">
-  <section class="today">
-    <p class="term" id="term"></p>
-    <h1 id="day-title">Classes</h1>
-    <ol id="day-classes" class="classes"></ol>
-  </section>
-
-  <div class="pair">
-    <section id="deadlines">
-      <h2>Deadlines</h2>
-      <ul id="deadline-list" class="rows"></ul>
-    </section>
-    <section id="notices">
-      <h2>Notices</h2>
-      <ul id="notice-list" class="rows"></ul>
-    </section>
-  </div>
-
-  <section id="routine">
-    <h2>Weekly routine</h2>
-    <div id="week" class="week"></div>
-  </section>
-
-  <section id="resources">
-    <h2>Resources</h2>
-    <p class="hint">Files are kept in Google Drive. Most are from earlier batches.</p>
-    <div id="folders" class="folders"></div>
-    <form class="filters" role="search" onsubmit="return false">
-      <label class="grow">Search<input id="q" type="search" autocomplete="off" placeholder="scheduling, CT 3, MMI"></label>
-      <label>Course<select id="f-course"><option value="">All courses</option></select></label>
-      <label>Type<select id="f-type"><option value="">All types</option></select></label>
-      <label class="check"><input id="f-linked" type="checkbox"> Only files with a link</label>
-    </form>
-    <p id="count" class="hint" role="status"></p>
-    <ul id="resource-list" class="rows"></ul>
-    <button id="more" type="button" hidden>Show more</button>
-  </section>
-</main>
-<footer class="wrap"><p>Kept by the class representative. If something here differs from an official notice, follow the notice.</p></footer>
+</div>
 </body>
 </html>
