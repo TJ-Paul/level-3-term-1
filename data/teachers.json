@@ -1,0 +1,163 @@
+[
+  {
+    "initials": "AW",
+    "name": "Abu Wasif",
+    "role": "Associate Professor",
+    "room": "",
+    "email": "wasif at cse.buet.ac.bd",
+    "interests": "Artificial intelligence, machine learning",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/wasif",
+    "lastYear": []
+  },
+  {
+    "initials": "HT",
+    "name": "Tahmid Hasan",
+    "role": "Assistant Professor",
+    "room": "",
+    "email": "tahmidhasan at cse.buet.ac.bd",
+    "interests": "Programming languages, natural language processing",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/tahmid",
+    "lastYear": [
+      "CSE301"
+    ]
+  },
+  {
+    "initials": "KMS",
+    "name": "Khaled Mahmud Shahriar",
+    "role": "Assistant Professor",
+    "room": "",
+    "email": "khaledshahriar at cse.buet.ac.bd",
+    "interests": "Graph drawing, networks, computer security",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/khaledshahriar",
+    "lastYear": [
+      "CSE309"
+    ]
+  },
+  {
+    "initials": "AMR",
+    "name": "Ahmed Mahir Sultan Rumi",
+    "role": "Lecturer",
+    "room": "",
+    "email": "amsrumi at cse.buet.ac.bd",
+    "interests": "",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/rumi",
+    "lastYear": [
+      "CSE309"
+    ]
+  },
+  {
+    "initials": "RRR",
+    "name": "Dr. Rezwana Reaz",
+    "role": "Associate Professor",
+    "room": "522",
+    "email": "rimpi at cse.buet.ac.bd",
+    "interests": "",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/rezwana",
+    "lastYear": [
+      "CSE313",
+      "CSE314"
+    ]
+  },
+  {
+    "initials": "KRV",
+    "name": "Kowshic Roy",
+    "role": "Lecturer",
+    "room": "",
+    "email": "kowshic at cse.buet.ac.bd",
+    "interests": "Systems, AI infrastructure, deep learning",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/kowshic",
+    "lastYear": [
+      "CSE313",
+      "CSE314"
+    ]
+  },
+  {
+    "initials": "AMA",
+    "name": "Abdullah Muhammed Amimul Ehsan",
+    "role": "Lecturer",
+    "room": "214",
+    "email": "amimul at cse.buet.ac.bd",
+    "interests": "Computational biology, computer vision, natural language processing",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/amimul",
+    "lastYear": [
+      "CSE314"
+    ]
+  },
+  {
+    "initials": "IRK",
+    "name": "Md. Irtiaz Kabir",
+    "role": "Lecturer",
+    "room": "",
+    "email": "irtiaz at cse.buet.ac.bd",
+    "interests": "Computer architecture, computer security, compilers",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/irtiaz",
+    "lastYear": [
+      "CSE301",
+      "CSE310"
+    ]
+  },
+  {
+    "initials": "MMI",
+    "name": "Dr. Md. Monirul Islam",
+    "role": "Professor",
+    "room": "",
+    "email": "mdmonirulislam at cse.buet.ac.bd",
+    "interests": "Neural networks, evolutionary algorithms, data mining, robotics",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/mdmonirulislam",
+    "lastYear": [
+      "CSE317"
+    ]
+  },
+  {
+    "initials": "ABS",
+    "name": "Anwarul Bashir Shuaib",
+    "role": "Lecturer",
+    "room": "510",
+    "email": "shuaib at cse.buet.ac.bd",
+    "interests": "Computer security, computational biology",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/shuaib",
+    "lastYear": []
+  },
+  {
+    "initials": "ARK",
+    "name": "Md. Ashrafur Rahman Khan",
+    "role": "Lecturer",
+    "room": "",
+    "email": "ashrafur at cse.buet.ac.bd",
+    "interests": "Computational phylogeny, agentic AI",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/ashrafur",
+    "lastYear": []
+  },
+  {
+    "initials": "MLD",
+    "name": "Mahir Labib Dihan",
+    "role": "Lecturer",
+    "room": "516",
+    "email": "dihan at cse.buet.ac.bd",
+    "interests": "Large language models, agentic AI",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/dihan",
+    "lastYear": [
+      "CSE314"
+    ]
+  },
+  {
+    "initials": "AHJ",
+    "name": "Anup Halder Joy",
+    "role": "Lecturer",
+    "room": "111",
+    "email": "anup at cse.buet.ac.bd",
+    "interests": "",
+    "link": "https://cse.buet.ac.bd/faculty/faculty_detail/anup",
+    "lastYear": []
+  },
+  {
+    "initials": "FMS",
+    "name": "",
+    "role": "",
+    "room": "",
+    "email": "",
+    "interests": "",
+    "link": "",
+    "lastYear": []
+  }
+]

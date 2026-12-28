@@ -1,0 +1,509 @@
+{
+  "source": "From course reviews by Muttakin Ahmed and Tanzeem Mahmud, advice from other Batch 22 seniors, and the Batch 22 syllabus. It is their opinion, and the syllabus may change for us.",
+  "general": [
+    {
+      "title": "Before classes start",
+      "text": [
+        "Learn Git and basic Bash scripting. Both come up early in the OS lab.",
+        "If you want to study one course ahead, choose CSE301, because most of it is self-study.",
+        "Starting CSE315 theory early is not worth it. Looking at the microcontroller for project ideas is."
+      ]
+    },
+    {
+      "title": "Handling the workload",
+      "text": [
+        "Each topic is manageable. What makes this term hard is how much comes at once.",
+        "Be regular. Many weeks have several class tests, onlines and submissions, and one senior had seven in a single week.",
+        "Finish offlines early, because the deadlines fall on weekends and overlap with class tests."
+      ]
+    },
+    {
+      "title": "Offlines and onlines",
+      "text": [
+        "Prepare for the online while you do the offline.",
+        "Write the offline yourself. Learning AI-written code just before the online takes longer than writing it.",
+        "Solve last year's onlines. They show what kind of change you will be asked to make."
+      ]
+    },
+    {
+      "title": "Class tests and finals",
+      "text": [
+        "Solve past class tests and finals for every course.",
+        "Teachers often reuse the examples from their slides, so go through each one."
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "code": "CSE301",
+      "parts": [
+        {
+          "title": "Probability",
+          "teacher": "HT",
+          "name": "",
+          "advice": [
+            "This part is problem solving: counting, expected values, variance and inequalities.",
+            "The subject is huge, so use the lectures to decide which topics you need.",
+            "Solve all of the practice problems. Seniors call them a must for class tests and the final.",
+            "The teacher's own notes are summaries, so they only help if you attended the class.",
+            "Try every question in the exam and write the relevant steps you know."
+          ],
+          "topics": [
+            "Counting, sampling and story proofs",
+            "Birthday problem and properties of probability",
+            "Matching problem and independence",
+            "Conditional probability and Bayes' rule",
+            "Monty Hall and Simpson's paradox",
+            "Gambler's ruin and random variables",
+            "Binomial and hypergeometric distributions",
+            "Expectation",
+            "Geometric and negative binomial distributions",
+            "Poisson distribution",
+            "Continuous distributions: PDF, CDF, uniform",
+            "Normal and exponential distributions",
+            "Moment generating functions",
+            "Joint, marginal and conditional distributions",
+            "2D LOTUS, multinomial and covariance",
+            "Correlation and transformations",
+            "Inequalities and conditional expectation",
+            "Law of large numbers and central limit theorem"
+          ]
+        },
+        {
+          "title": "Statistics",
+          "teacher": "IRK",
+          "name": "",
+          "advice": [
+            "Study the slides and class notes well. A book is not needed for this part.",
+            "Queueing theory is the most important topic.",
+            "Work through the practice problems, because they show how to solve this part's questions."
+          ],
+          "topics": [
+            "Point estimation",
+            "Maximum likelihood estimation",
+            "Markov chains",
+            "Hypothesis testing",
+            "Bayesian inference",
+            "Queueing theory"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "title": "IRK sir's practice problems",
+          "link": "https://drive.google.com/file/d/1HO-GnQ_y2KFkc12VhGDLfbpVDPEGWJqs/view"
+        },
+        {
+          "title": "Aurpi's notes, HT part",
+          "link": "https://drive.google.com/file/d/1E4bwF6sMiv-89DvWZCzlwpk3aHRWDKiu/view"
+        },
+        {
+          "title": "Aurpi's notes, IRK part",
+          "link": "https://drive.google.com/file/d/1gGguJVQ_39Qg8FntG2AWt777cvXPQMii/view"
+        },
+        {
+          "title": "Sami's notes, all topics",
+          "link": "https://drive.google.com/file/d/1ICvmeg5-p9eTZls15gTdKF_zxOrZdA8M/view"
+        }
+      ]
+    },
+    {
+      "code": "CSE309",
+      "parts": [
+        {
+          "title": "Front end",
+          "teacher": "AMR",
+          "name": "",
+          "advice": [
+            "This is the easier half, and it reuses regular expressions and context-free grammars from Theory of Computation.",
+            "Do well in the first two class tests, because the second half is harder to score in.",
+            "The slides are selected from Masroor sir's, so mark what is actually taught in class.",
+            "Past finals are close to enough for both the class tests and the final."
+          ],
+          "topics": [
+            "Introduction to compilers",
+            "Lexical analysis",
+            "Basics of parsing",
+            "Syntax analysis, up to slide 387"
+          ]
+        },
+        {
+          "title": "Back end",
+          "teacher": "KMS",
+          "name": "",
+          "advice": [
+            "The syllabus is long and moves fast, so follow the classes closely.",
+            "Cover every slide, because questions can come from small details.",
+            "Class test questions tend to be new. The final follows more familiar patterns.",
+            "Practise from the Dragon Book. The slides are enough for the theory."
+          ],
+          "topics": [
+            "Syntax-directed translation",
+            "Intermediate code generation",
+            "Run-time environments",
+            "Code generation",
+            "Global register allocation",
+            "Machine-independent optimization"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "title": "Past finals solved, part 1",
+          "link": "https://drive.google.com/file/d/1ZTKXC1Wf3yiXA0vb6hNlkBNA3ndUqIP1/view"
+        },
+        {
+          "title": "Past finals solved, part 2",
+          "link": "https://drive.google.com/file/d/1-FHvTOpk-msW6ObsBH_yD2tbbES6qo2C/view"
+        },
+        {
+          "title": "Masroor sir's recorded classes",
+          "link": "https://www.youtube.com/playlist?list=PLKHzTdSrXB-8cJJdMZnEAipxbBvYy_GjI"
+        },
+        {
+          "title": "KMS sir's recorded classes",
+          "link": "https://www.youtube.com/playlist?list=PLKHzTdSrXB-8OsEE6Apgf_WYFQ5ZBXDdM"
+        }
+      ]
+    },
+    {
+      "code": "CSE310",
+      "parts": [
+        {
+          "title": "What to expect",
+          "teacher": "",
+          "name": "",
+          "advice": [
+            "Each offline needs the matching theory topic, so stay up to date with CSE309 or read ahead.",
+            "The symbol table comes first and is used in every later offline and online. Make sure it has no bugs.",
+            "Learn the Flex and ANTLR4 formats properly during the offlines, because the online tests them.",
+            "Onlines are fairly predictable. Solve last year's.",
+            "The quiz was hard for Batch 22, so prepare for it separately."
+          ],
+          "topics": [
+            "Symbol table",
+            "Lexical analysis with Flex",
+            "Syntax and semantic analysis with ANTLR4",
+            "Intermediate code generation"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "title": "Quiz questions from memory",
+          "link": "https://drive.google.com/file/d/1DMXagolxvKSLVnTxOXBdYeqGczlId57b/view"
+        }
+      ]
+    },
+    {
+      "code": "CSE313",
+      "parts": [
+        {
+          "title": "Processes and concurrency",
+          "teacher": "RRR",
+          "name": "",
+          "advice": [
+            "The classes and slides are enough for both the class tests and the final.",
+            "Expect scheduling simulations, and questions on where a deadlock can happen and how to fix it.",
+            "There was little code writing in the exams.",
+            "Solve past finals for practice."
+          ],
+          "topics": [
+            "Introduction",
+            "Processes and threads",
+            "Scheduling",
+            "Inter-process communication",
+            "Deadlocks"
+          ]
+        },
+        {
+          "title": "Memory and storage",
+          "teacher": "KRV",
+          "name": "",
+          "advice": [
+            "Slides alone are not enough for the final. Read the OSTEP book for real understanding.",
+            "Class test questions do come from the slides.",
+            "Question formats change from year to year, and most questions are theoretical.",
+            "One senior read everything once and then solved past finals, which helped a lot.",
+            "Revise Computer Architecture first, because caches, the TLB and paging come back."
+          ],
+          "topics": [
+            "Address spaces and the memory API",
+            "Base and bound, segmentation",
+            "Free space management",
+            "Paging, TLB and advanced page tables",
+            "Swapping mechanisms and policies",
+            "I/O devices, hard disks and RAID",
+            "Files, directories and file system implementation",
+            "Locality and the Fast File System",
+            "Crash consistency: FSCK and journaling",
+            "Log-structured file systems"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "title": "OSTEP book, free online",
+          "link": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        },
+        {
+          "title": "Past finals solved, part 1",
+          "link": "https://drive.google.com/file/d/1uOe2DtWC7EgeFyv0a1AMcpuSW_7cQUFy/view"
+        },
+        {
+          "title": "Past finals solved, part 2",
+          "link": "https://drive.google.com/file/d/1Hkt-Vyc5-iYnmFCw1Rw744rfcY3kwat-/view"
+        }
+      ]
+    },
+    {
+      "code": "CSE314",
+      "parts": [
+        {
+          "title": "What to expect",
+          "teacher": "",
+          "name": "",
+          "advice": [
+            "Learn Bash during the term break. The Batch 22 offline was a small version of Git, so learn Git too.",
+            "Understand how xv6 works: the flow, which function calls which, and what each file does.",
+            "The intro lecture is enough to start. The later parts and the quiz need more reading.",
+            "The quiz covers everything from Bash to the xv6 files, mostly in short questions.",
+            "Last year's marks: onlines 45%, offlines 30%, quiz 25%."
+          ],
+          "topics": [
+            "Bash scripting",
+            "xv6 system calls",
+            "Threads and IPC",
+            "xv6 scheduling"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "title": "Learn Bash quickly",
+          "link": "https://learnxinyminutes.com/bash/"
+        },
+        {
+          "title": "xv6 intro lecture",
+          "link": "https://drive.google.com/file/d/1ZoID4cc9TnXjnsSOQcuBZG8AUcFbCNsU/view"
+        },
+        {
+          "title": "xv6 video class",
+          "link": "https://docs.google.com/document/d/13sOrduQ-n4Xh5PxrITuYfKlkBOtLmHqIU7brLfO5T-s/edit"
+        }
+      ]
+    },
+    {
+      "code": "CSE315",
+      "parts": [
+        {
+          "title": "Microcontroller",
+          "teacher": "EHP",
+          "name": "EHP sir",
+          "advice": [
+            "There is a lot of maths, and you set register values to get a given output.",
+            "Class tests are long for the time given, so practise for speed.",
+            "The slides are good for this part."
+          ],
+          "topics": [
+            "Introduction to microcontrollers",
+            "Basic input and output",
+            "Interrupts",
+            "ADC",
+            "Timers",
+            "Serial communication",
+            "ATmega32 CPU core",
+            "TWI protocol",
+            "Modern embedded systems"
+          ]
+        },
+        {
+          "title": "Microprocessor",
+          "teacher": "MHE",
+          "name": "MHE sir",
+          "advice": [
+            "8086 assembly is close to MIPS, so it is not hard to pick up.",
+            "It overlaps with the memory half of CSE313.",
+            "Rafiquzzaman's book, chapters 3 and 4, was suggested along with the slides."
+          ],
+          "topics": [
+            "8086 assembly",
+            "8086 architecture",
+            "8086 hardware specifications",
+            "8086 memory organization",
+            "Instruction format and addressing modes",
+            "Interrupts",
+            "80286: architecture and memory management",
+            "80386"
+          ]
+        },
+        {
+          "title": "About IRK sir's teaching",
+          "teacher": "IRK",
+          "name": "",
+          "advice": [
+            "This advice is from CSE301, which IRK sir taught Batch 22, so it may not fully carry over.",
+            "Attend every class, because he says there what is important.",
+            "Questions come from the slides, but many answers need the intuition built in class."
+          ],
+          "topics": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Muttakin's microcontroller notes",
+          "link": "https://drive.google.com/file/d/1UNL9kLTsMb5oqxHyts3Rlsgtwo-uWzBK/view"
+        },
+        {
+          "title": "Past finals solved, microcontroller",
+          "link": "https://drive.google.com/file/d/1KxDEq2eW9kKt5dYGH0wpLH3UqY-T72gP/view"
+        },
+        {
+          "title": "Past finals solved, microprocessor",
+          "link": "https://drive.google.com/file/d/1Gkiqf-fGxreYg7OQq46YBjGd2Bl3u_Ab/view"
+        }
+      ]
+    },
+    {
+      "code": "CSE316",
+      "parts": [
+        {
+          "title": "Lab work",
+          "teacher": "",
+          "name": "",
+          "advice": [
+            "The assembly online comes first.",
+            "One experiment shows characters on an LED matrix using an ATmega32. Buy the parts early and practise at home.",
+            "Batch 22 could use their own laptops to load code onto the ATmega32.",
+            "Last year's marks: attendance 10%, assignments 20%, experiments 30%, project 40%."
+          ],
+          "topics": [
+            "8086 assembly online",
+            "LED matrix experiment",
+            "Second experiment",
+            "Term project"
+          ]
+        },
+        {
+          "title": "The project",
+          "teacher": "",
+          "name": "",
+          "advice": [
+            "Teams usually have three people, and the project should make full use of the ATmega32.",
+            "Choose something unique that looks good in a demo. The whole department comes to see it.",
+            "Avoid designs that depend on things you cannot control on the day.",
+            "List every part before you shop. Green Electronics in Patuatuli is the cheap wholesale option.",
+            "Two people can shop for three or four teams at once. Wear a mask, because the area is dusty."
+          ],
+          "topics": []
+        }
+      ],
+      "links": [
+        {
+          "title": "Videos of past projects",
+          "link": "https://drive.google.com/file/d/1ikxZsrB4JK2hC79XovmzwbF30PXBgJhR/view"
+        }
+      ]
+    },
+    {
+      "code": "CSE317",
+      "parts": [
+        {
+          "title": "Agents and search",
+          "teacher": "MMI",
+          "name": "",
+          "advice": [
+            "The slides are the place to start. Then do the exercises in Russell and Norvig, because exam questions come from them.",
+            "Most questions ask for long written explanations rather than simulations.",
+            "Presentation matters. Write neatly and use a blue pen in the final.",
+            "Past finals are a must."
+          ],
+          "topics": [
+            "Introduction and history of AI (chapter 1)",
+            "Intelligent agents (chapter 2)",
+            "Problem solving, uninformed, informed and A* search (chapter 3)",
+            "Local search, simulated annealing and genetic algorithms (chapter 4: 4.1, part of 4.2)",
+            "Adversarial search (chapter 5: 5.1 to 5.3, 5.4.1 to 5.4.2, 5.7 to 5.8)",
+            "Constraint satisfaction (chapter 6: 6.1, 6.2.1 to 6.2.2, 6.3.1 to 6.3.2, 6.4)",
+            "Learning agents",
+            "Agentic AI"
+          ]
+        },
+        {
+          "title": "Learning and uncertainty",
+          "teacher": "MNM",
+          "name": "Nurul Muttakin sir",
+          "advice": [
+            "There is a lot of maths, often in the same style as past finals.",
+            "Decision trees, Bayesian inference and Markov decision processes come up the most."
+          ],
+          "topics": [
+            "Empirical risk minimization",
+            "Decision trees",
+            "PAC learning",
+            "Uncertainty and Bayesian networks",
+            "Hidden Markov models",
+            "Markov decision processes",
+            "Learning theory"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "title": "Muttakin's notes, MNM part",
+          "link": "https://drive.google.com/file/d/1jCIGpPN23EpOqdjuuMucO8wjKUrTWs8B/view"
+        },
+        {
+          "title": "Markov decision processes guide",
+          "link": "https://drive.google.com/file/d/1LS9oDiXco3HdBAOyrvah7MZbHtHGrSlb/view"
+        },
+        {
+          "title": "Past finals solved, MMI part",
+          "link": "https://drive.google.com/file/d/1OXnZE8CkpGNgXCe3SAZ4ydG8nw1uewEg/view"
+        },
+        {
+          "title": "Past finals solved, MNM part",
+          "link": "https://drive.google.com/file/d/1EkPB12urilYazhhZW5qhNAaZbA7k0RtJ/view"
+        }
+      ]
+    },
+    {
+      "code": "CSE318",
+      "parts": [
+        {
+          "title": "What to expect",
+          "teacher": "",
+          "name": "",
+          "advice": [
+            "The offline specifications explain what to build, so you hardly need the theory first.",
+            "Use a language you are comfortable with.",
+            "Onlines are small changes to your offline.",
+            "The quiz mixes theory questions with simulations."
+          ],
+          "topics": [
+            "N-puzzle with A* search",
+            "Max-cut with local search",
+            "Mancala with alpha-beta pruning",
+            "Travelling salesman with simulated annealing"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "title": "Quiz questions from memory",
+          "link": "https://drive.google.com/file/d/11W90-YCsKcxQBDqcRcEtHLNdbWzAuv3H/view"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "title": "Full Batch 22 syllabus",
+      "link": "https://drive.google.com/file/d/18qQ22x6nqxRIt9VreB-q2sV_RkbxLVjf/view"
+    },
+    {
+      "title": "Past finals by topic, with solutions",
+      "link": "https://ummehabiba16.github.io/tfsolve/index.html"
+    }
+  ]
+}

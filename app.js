@@ -7,6 +7,10 @@ const ICONS = {
   routine: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   updates: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
   files: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  teachers: '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.3a4 4 0 0 1 0 7.4M18.5 14.5A7 7 0 0 1 22 21"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  guide: '<path d="M12 6.5C10 5 7 4.5 3 4.5V19c4 0 7 .5 9 2 2-1.5 5-2 9-2V4.5c-4 0-7 .5-9 2zM12 6.5V21"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
@@ -19,7 +23,7 @@ const ICONS = {
   graph: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9M13 7l5 9M7 18h10"/>'
 };
 const COURSE_ICON = { CSE301: 'math', CSE309: 'code', CSE310: 'code', CSE313: 'layers', CSE314: 'layers', CSE315: 'chip', CSE316: 'chip', CSE317: 'graph', CSE318: 'graph' };
-const VIEWS = { home: 'Home', routine: 'Routine', updates: 'Updates', files: 'Files' };
+const VIEWS = { home: 'Home', routine: 'Routine', updates: 'Updates', files: 'Files', guide: 'Guide', teachers: 'Teachers' };
 
 // Text from the data files only ever goes through append(), never innerHTML.
 function el(tag, cls, ...kids) {
@@ -44,10 +48,11 @@ const OURS = '2027', SENIORS = 'Salami 3-1', OURS_DRIVE = 'https://drive.google.
 // The chosen layout is remembered; storage can be blocked, so fall back to the list.
 let layout = 'list';
 try { if (localStorage.getItem('layout') === 'grid') layout = 'grid'; } catch {}
+const gift = label => { const g = el('span', 'gift', icon('gift'), el('span', 'sr', label)); g.title = label; return g; };
 // Senior-provided files carry a gift symbol on the file type.
 const kind = r => {
   const k = el('span', 'kind', (r.file.split('.').pop() || 'file').toUpperCase());
-  if (r.set !== OURS) { const g = el('span', 'gift', icon('gift'), el('span', 'sr', SENIORS)); g.title = SENIORS; k.append(g); }
+  if (r.set !== OURS) k.append(gift(SENIORS));
   return k;
 };
 function thumb(r, about) {
@@ -197,6 +202,61 @@ const pages = {
       el('section', 'card', el('div', 'top', el('h2', '', 'Deadlines')), list(upcoming().map(deadlineRow), 'Nothing is due right now.')),
       el('section', 'card', el('div', 'top', el('h2', '', 'Notices')), list(notices().map(noticeRow), 'No notices yet. Announcements will be posted here.')))];
   },
+  guide(p) {
+    const course = p.get('course') || '', info = D.guide.courses.find(c => c.code === course), lab = labCode(course);
+    const open = c => { location.hash = 'guide' + (c ? `?course=${c}` : ''); };
+    const chips = el('div', 'chips', button('General', !info, () => open('')), D.guide.courses.map(c => button(c.code, c.code === course, () => open(c.code))));
+    const points = items => el('ul', 'points', items.map(t => el('li', '', t)));
+    const links = items => el('section', 'card', el('div', 'top', el('h2', '', 'Useful links')),
+      el('ul', 'linklist', items.map(l => el('li', '', out(l.link, '', '', el('span', '', l.title), icon('arrow'))))));
+    const source = el('p', 'soft sm', D.guide.source);
+    if (!info) return [el('h1', 'title', 'Guide'), chips,
+      el('div', 'parts', D.guide.general.map(g => el('section', 'card', el('h2', '', g.title), points(g.text)))), links(D.guide.links), source];
+    const now = new Set(Object.values(D.routine).flat().filter(c => c.course === course).flatMap(c => c.teachers.split(/[,/]/).map(t => t.trim())));
+    const part = x => {
+      const who = D.teachers.find(t => t.initials === x.teacher), again = now.has(x.teacher);
+      return el('section', 'card part',
+        x.teacher ? el('div', 'who', el('span', 'initials', x.teacher, again ? gift('Also teaching us') : null),
+          el('div', '', el('h2', '', x.title), el('p', 'soft sm', [who?.name || x.name, again ? 'also teaching us' : 'taught Batch 22, not on our routine for this course'].join(', ')))) : el('h2', '', x.title),
+        points(x.advice),
+        x.topics.length ? el('div', 'syllabus', el('h3', '', lab ? 'What Batch 22 did' : 'Syllabus'), el('ol', '', x.topics.map(t => el('li', '', t)))) : null);
+    };
+    return [el('h1', 'title', names[course]), chips,
+      el('div', 'parts', info.parts.map(part)), links(info.links), source];
+  },
+  teachers() {
+    const taught = {};
+    Object.values(D.routine).flat().forEach(c => c.teachers.split(/[,/]/).forEach(t => (taught[t.trim()] ??= new Set()).add(c.course)));
+    const card = t => {
+      // Stored as "name at host" so that address collectors do not pick it up from the data file.
+      const last = t.lastYear || [], email = (t.email || '').replace(' at ', '@');
+      return el('li', 'card person',
+        el('div', 'who', el('span', 'initials', t.initials, last.length ? gift(`Taught Batch 22: ${last.join(', ')}`) : null), el('div', '', el('h3', '', t.name || t.initials), el('p', 'soft sm', t.role || 'Full name not confirmed yet')), advice(t)),
+        el('div', 'teaches', [...(taught[t.initials] || [])].sort().map(c => { const a = go(`#files?course=${c}`, labCode(c) ? 'lab' : '', c); a.title = names[c] || ''; return a; })),
+        t.room || t.interests ? el('div', 'sm facts', t.room && el('p', '', `Room ${t.room}`), t.interests && el('p', 'soft', t.interests)) : null,
+        email || safe(t.link) ? el('div', 'reach', email && go(`mailto:${email}`, 'mail', email), safe(t.link) && out(t.link, 'round', `BUET profile of ${t.name}`, icon('arrow'))) : null);
+    };
+    const iconButton = (name, label, fn) => { const b = el('button', 'round', icon(name)); b.type = 'button'; b.title = label; b.setAttribute('aria-label', label); b.onclick = fn; return b; };
+    // The i button opens the seniors' advice about this teacher on top of the page.
+    const advice = t => {
+      const found = D.guide.courses.filter(c => taught[t.initials]?.has(c.code)).flatMap(c => c.parts.filter(x => x.teacher === t.initials).map(x => [c, x]));
+      if (!found.length) return null;
+      return iconButton('info', `Seniors' advice about ${t.name}`, () => {
+        const d = el('dialog', 'card sheet'), shut = () => d.close();
+        const h = el('h2', '', t.name); h.id = 'sheet-title'; d.setAttribute('aria-labelledby', h.id);
+        d.append(el('div', 'heading', el('div', '', h, el('p', 'soft sm', "Seniors' advice")), iconButton('close', 'Close', shut)),
+          ...found.map(([c, x]) => { const a = go(`#guide?course=${c.code}`, 'btn', `Open the ${c.code} guide`); a.onclick = shut;
+            return el('div', '', el('ul', 'points', x.advice.map(p => el('li', '', p))), a); }));
+        d.onclick = e => { if (e.target === d) shut(); };
+        d.onclose = () => { removeEventListener('hashchange', shut); d.remove(); };
+        addEventListener('hashchange', shut);
+        document.body.append(d); d.showModal();
+      });
+    };
+    const theory = t => [...(taught[t.initials] || [])].some(c => !labCode(c));
+    const block = (label, people) => people.length ? el('section', '', el('div', 'top', el('h2', '', label)), el('ul', 'people', people.map(card))) : null;
+    return [el('div', 'heading', el('h1', 'title', 'Teachers'), el('p', 'legend sm', el('span', 'gift', icon('gift')), 'Also taught Batch 22, last year')), block('Course teachers', D.teachers.filter(theory)), block('Lab teachers', D.teachers.filter(t => !theory(t)))];
+  },
   files(p) {
     const ours = p.get('set') === OURS, course = p.get('course') || '', type = p.get('type') || '', words = (p.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean);
     const set = (k, v) => { const n = new URLSearchParams(p); v ? n.set(k, v) : n.delete(k); location.hash = 'files' + (n.toString() ? '?' + n : ''); };
@@ -270,12 +330,20 @@ function render() {
   document.querySelectorAll('[data-icon]').forEach(i => i.replaceWith(icon(i.dataset.icon)));
   $('nav').append(...Object.entries(VIEWS).map(([k, v]) => go('#' + k, '', icon(k), v)));
   try {
-    const keys = ['courses', 'routine', 'term', 'deadlines', 'notices', 'resources'];
-    const got = await Promise.all(keys.map(async k => {
-      const r = await fetch(`data/${k}.json`, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(k);
-      return r.json();
-    }));
+    const keys = ['courses', 'routine', 'term', 'deadlines', 'notices', 'resources', 'teachers', 'guide'];
+    // A dropped connection gets two more tries before the page gives up.
+    const load = async (k, tries = 3) => {
+      try {
+        const r = await fetch(`data/${k}.json`, { cache: 'no-cache' });
+        if (!r.ok) throw new Error(k);
+        return await r.json();
+      } catch (e) {
+        if (tries === 1) throw e;
+        await new Promise(done => setTimeout(done, 400));
+        return load(k, tries - 1);
+      }
+    };
+    const got = await Promise.all(keys.map(k => load(k)));
     D = Object.fromEntries(keys.map((k, i) => [k, got[i]]));
     names = Object.fromEntries(D.courses.map(c => [c.code, c.name]));
     const tick = () => { const p = clockNow(); today = `${p.year}-${p.month}-${p.day}`; clock = `${p.hour}:${p.minute}`; };
