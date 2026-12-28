@@ -7,7 +7,7 @@ No course files are stored here. Upload them to Google Drive and paste the `http
 - `deadlines.json`: `date` (YYYY-MM-DD), `time` (24-hour, or empty), `course`, `type`, `group` (All, B1 or B2), `title`, `details`, `link`. Past items hide themselves.
 - `notices.json`: `date`, `title`, `course`, `from`, `details`, `link`.
 - `courses.json`: put each course's Drive folder link in `drive`.
-- `resources.json`: put a file's Drive link in `link`.
+- `resources.json`: put a file's Drive link in `link`. Add `"set": "2027"` for our own materials. Files without it are shown and tagged as Salami 3-1.
 - `routine.json` and `term.json`: the weekly routine and term dates.
 
 To preview: `python3 -m http.server 8317`, then open http://localhost:8317.

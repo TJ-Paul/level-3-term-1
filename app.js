@@ -8,6 +8,9 @@ const ICONS = {
   updates: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
   files: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  gift: '<path d="M4 12v8h16v-8M3 8h18v4H3zM12 8v12M12 8C9 8 7 7 7 5.3a2 2 0 0 1 2-2c2 0 3 2.2 3 4.7 0-2.5 1-4.7 3-4.7a2 2 0 0 1 2 2C17 7 15 8 12 8"/>',
   arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
   math: '<path d="M17 7V4H6l7 8-7 8h11v-3"/>',
   code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>',
@@ -36,6 +39,27 @@ function out(url, cls, label, ...kids) {
   const a = go(url, cls, ...kids); a.target = '_blank'; a.rel = 'noopener';
   if (label) a.setAttribute('aria-label', label);
   return a;
+}
+const OURS = '2027', SENIORS = 'Salami 3-1', OURS_DRIVE = 'https://drive.google.com/drive/folders/1w18CZewtZpFQm5LmyzzK52MC6jbNj-gw';
+// The chosen layout is remembered; storage can be blocked, so fall back to the list.
+let layout = 'list';
+try { if (localStorage.getItem('layout') === 'grid') layout = 'grid'; } catch {}
+// Senior-provided files carry a gift symbol on the file type.
+const kind = r => {
+  const k = el('span', 'kind', (r.file.split('.').pop() || 'file').toUpperCase());
+  if (r.set !== OURS) { const g = el('span', 'gift', icon('gift'), el('span', 'sr', SENIORS)); g.title = SENIORS; k.append(g); }
+  return k;
+};
+const meta = r => el('p', 'soft sm', [r.course, r.type, r.note].filter(Boolean).join(', '));
+function thumb(r) {
+  const box = el('div', 'preview', kind(r)), id = (r.link || '').match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
+  if (id) {
+    const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+    img.onload = () => box.classList.add('loaded'); img.onerror = () => img.remove();
+    img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w480`; box.prepend(img);
+  }
+  const body = [box, el('div', 'about', el('strong', '', r.title), meta(r))];
+  return el('li', r.set === OURS ? 'thumb ours' : 'thumb', safe(r.link) ? out(r.link, '', '', ...body) : el('div', '', ...body));
 }
 const button = (text, pressed, fn) => { const b = el('button', '', text); b.type = 'button'; b.setAttribute('aria-pressed', pressed); b.onclick = fn; return b; };
 
@@ -140,12 +164,15 @@ function dayCard() {
 function courseCards() {
   const teachers = {};
   Object.values(D.routine).flat().forEach(c => { teachers[c.course] = c.teachers; });
-  return el('section', '', el('div', 'top', el('h2', '', 'Courses'), go('#files', '', 'All files')),
-    el('div', 'courses', [...D.courses].sort((a, b) => labCode(a.code) - labCode(b.code)).map(c => {
-      const n = D.resources.filter(r => r.course === c.code).length;
-      return go(`#files?course=${c.code}`, 'card course' + (labCode(c.code) ? ' lab' : ''), el('p', 'soft sm', c.code), el('h3', '', c.name),
-        el('div', 'foot', el('span', 'dot', icon(COURSE_ICON[c.code] || 'files')), el('div', 'sm', el('div', '', teachers[c.code] || ''), el('div', 'soft', `${n} files`))));
-    })));
+  const card = c => go(`#files?course=${c.code}`, 'card course' + (labCode(c.code) ? ' lab' : ''),
+    el('p', 'soft sm', c.code), el('h3', '', c.name),
+    el('div', 'foot', el('span', 'dot', icon(COURSE_ICON[c.code] || 'files')),
+      el('div', 'sm', el('div', '', teachers[c.code] || ''), el('div', 'soft', `${D.resources.filter(r => r.course === c.code).length} files`))));
+  const theory = D.courses.filter(c => !labCode(c.code)), labs = D.courses.filter(c => labCode(c.code));
+  return [
+    el('section', '', el('div', 'top', el('h2', '', 'Courses'), go('#files', '', 'All files')), el('div', 'courses', theory.map(card))),
+    el('section', '', el('div', 'top', el('h2', '', 'Labs')), el('div', 'courses labs', labs.map(card)))
+  ];
 }
 
 const pages = {
@@ -153,7 +180,7 @@ const pages = {
     const news = notices().slice(0, 3);
     return [heroes(),
       news.length ? el('section', 'card', el('div', 'top', el('h2', '', 'Latest notices'), go('#updates', '', 'All notices')), list(news.map(noticeRow))) : null,
-      courseCards(),
+      ...courseCards(),
       el('div', 'split', dayCard(), el('section', 'card', el('div', 'top', el('h2', '', 'Deadlines'), go('#updates', '', 'See all')),
         list(upcoming().slice(0, 4).map(deadlineRow), 'Nothing is due right now.')))];
   },
@@ -172,30 +199,43 @@ const pages = {
       el('section', 'card', el('div', 'top', el('h2', '', 'Notices')), list(notices().map(noticeRow), 'No notices yet. Announcements will be posted here.')))];
   },
   files(p) {
-    const course = p.get('course') || '', type = p.get('type') || '', words = (p.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const ours = p.get('set') === OURS, course = p.get('course') || '', type = p.get('type') || '', words = (p.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean);
     const set = (k, v) => { const n = new URLSearchParams(p); v ? n.set(k, v) : n.delete(k); location.hash = 'files' + (n.toString() ? '?' + n : ''); };
     const pick = el('select'); pick.setAttribute('aria-label', 'File type');
     pick.append(new Option('All types', ''), ...[...new Set(D.resources.map(r => r.type))].sort().map(t => new Option(t, t)));
     pick.value = type; pick.onchange = () => set('type', pick.value);
-    const hits = D.resources.filter(r => (!course || r.course === course) && (!type || r.type === type)
-      && words.every(w => `${r.course} ${names[r.course] || ''} ${r.type} ${r.title} ${r.folder}`.toLowerCase().includes(w)))
+    const match = D.resources.filter(r => (!course || r.course === course) && (!type || r.type === type)
+      && words.every(w => `${r.set || SENIORS} ${r.course} ${names[r.course] || ''} ${r.type} ${r.title} ${r.note} ${r.folder} ${r.file}`.toLowerCase().includes(w)))
       .sort((a, b) => safe(b.link) - safe(a.link));
-    const drive = D.courses.find(c => c.code === course)?.drive, any = D.resources.some(r => safe(r.link));
-    const ul = el('ul'), more = el('button', 'btn more', 'Show more'); more.type = 'button';
+    const mine = match.filter(r => r.set === OURS), seniors = match.filter(r => r.set !== OURS), hits = ours ? mine : seniors;
+    const segment = (name, count, on, value) => { const b = button(name, on, () => set('set', value)); if (!value) b.prepend(icon('gift')); b.append(el('span', 'count', String(count))); return b; };
+    const look = (name, label) => {
+      const b = button('', layout === name, () => {
+        layout = name; try { localStorage.setItem('layout', name); } catch {}
+        render(); document.querySelector('.looks [aria-pressed=true]').focus();
+      });
+      b.append(icon(name)); b.setAttribute('aria-label', label); b.title = label; return b;
+    };
+    const none = !ours || D.resources.some(r => r.set === OURS) ? 'No files match. Try fewer words or another course.'
+      : 'No 2027 files yet. Slides, notes and questions from our own term will be added here.';
+    const drive = ours ? OURS_DRIVE : D.courses.find(c => c.code === course)?.drive, any = D.resources.some(r => safe(r.link));
+    const ul = el('ul', layout === 'grid' ? 'thumbs' : ''), more = el('button', 'btn more', 'Show more'); more.type = 'button';
     let shown = 0;
     const add = () => {
-      ul.append(...hits.slice(shown, shown + PAGE).map(r => el('li', 'row', el('span', 'kind', (r.file.split('.').pop() || 'file').toUpperCase()),
-        el('div', '', el('strong', '', r.title), el('p', 'soft sm', [r.course, r.type, r.folder !== r.type && r.folder].filter(Boolean).join(', '))),
-        safe(r.link) ? out(r.link, 'round', `Open ${r.title}`, icon('arrow')) : any ? el('span', 'soft sm', 'No link yet') : null)));
+      ul.append(...hits.slice(shown, shown + PAGE).map(r => layout === 'grid' ? thumb(r)
+        : el('li', r.set === OURS ? 'row ours' : 'row', kind(r), el('div', '', el('strong', '', r.title), meta(r)),
+          safe(r.link) ? out(r.link, 'round', `Open ${r.title}`, icon('arrow')) : any ? el('span', 'soft sm', 'No link yet') : null)));
       shown += PAGE; more.hidden = shown >= hits.length;
       more.style.display = more.hidden ? 'none' : '';
     };
     more.onclick = () => { const at = shown; add(); ul.children[at]?.querySelector('a')?.focus(); };
     add();
-    return [el('h1', 'title', course ? names[course] || 'Files' : 'Files'),
+    return [el('div', 'heading', el('h1', 'title', course ? names[course] || 'Files' : 'Files'),
+        el('div', 'segments', segment(SENIORS, seniors.length, !ours, ''), segment(OURS, mine.length, ours, OURS))),
       el('div', 'filters', el('div', 'chips', button('All', !course, () => set('course', '')), D.courses.map(c => button(c.code, c.code === course, () => set('course', c.code)))),
-        el('div', 'line', pick, safe(drive) ? out(drive, 'btn', '', 'Open Drive folder') : null, el('p', 'soft sm', any ? `${hits.length} files` : `${hits.length} files. Drive links are being added.`))),
-      el('section', 'card', hits.length ? [ul, more] : el('p', 'empty', 'No files match. Try fewer words or another course.'))];
+        el('div', 'line', pick, safe(drive) ? out(drive, 'btn', '', 'Open Drive folder') : null,
+          el('div', 'looks', look('list', 'List view'), look('grid', 'Thumbnail view')), el('p', 'soft sm', any || ours ? `${hits.length} ${hits.length === 1 ? 'file' : 'files'}` : `${hits.length} files. Drive links are being added.`))),
+      el('section', layout === 'grid' && hits.length ? 'gridwrap' : 'card', hits.length ? [ul, more] : el('p', 'empty', none))];
   }
 };
 
