@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CSE 23 Section B, Level 3 Term 1</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="#top">CSE 23, Section B</a>
+    <nav aria-label="Sections">
+      <a href="#deadlines">Deadlines</a>
+      <a href="#routine">Routine</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <section class="today">
+    <p class="term" id="term"></p>
+    <h1 id="day-title">Classes</h1>
+    <ol id="day-classes" class="classes"></ol>
+  </section>
+
+  <div class="pair">
+    <section id="deadlines">
+      <h2>Deadlines</h2>
+      <ul id="deadline-list" class="rows"></ul>
+    </section>
+    <section id="notices">
+      <h2>Notices</h2>
+      <ul id="notice-list" class="rows"></ul>
+    </section>
+  </div>
+
+  <section id="routine">
+    <h2>Weekly routine</h2>
+    <div id="week" class="week"></div>
+  </section>
+
+  <section id="resources">
+    <h2>Resources</h2>
+    <p class="hint">Files are kept in Google Drive. Most are from earlier batches.</p>
+    <div id="folders" class="folders"></div>
+    <form class="filters" role="search" onsubmit="return false">
+      <label class="grow">Search<input id="q" type="search" autocomplete="off" placeholder="scheduling, CT 3, MMI"></label>
+      <label>Course<select id="f-course"><option value="">All courses</option></select></label>
+      <label>Type<select id="f-type"><option value="">All types</option></select></label>
+      <label class="check"><input id="f-linked" type="checkbox"> Only files with a link</label>
+    </form>
+    <p id="count" class="hint" role="status"></p>
+    <ul id="resource-list" class="rows"></ul>
+    <button id="more" type="button" hidden>Show more</button>
+  </section>
+</main>
+<footer class="wrap"><p>Kept by the class representative. If something here differs from an official notice, follow the notice.</p></footer>
+</body>
+</html>

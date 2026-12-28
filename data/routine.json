@@ -1,0 +1,145 @@
+{
+  "Sat": [
+    {
+      "start": "09:00",
+      "end": "10:00",
+      "course": "CSE309",
+      "room": "903",
+      "teachers": "KMS, AMR"
+    },
+    {
+      "start": "10:00",
+      "end": "11:00",
+      "course": "CSE313",
+      "room": "903",
+      "teachers": "RRR, KRV"
+    },
+    {
+      "start": "12:00",
+      "end": "13:00",
+      "course": "CSE317",
+      "room": "903",
+      "teachers": "MMI, ABS"
+    },
+    {
+      "start": "14:00",
+      "end": "17:00",
+      "course": "CSE314",
+      "room": "DBL",
+      "teachers": "MLD, AHJ, FMS"
+    }
+  ],
+  "Sun": [
+    {
+      "start": "10:00",
+      "end": "11:00",
+      "course": "CSE315",
+      "room": "903",
+      "teachers": "AMA, IRK"
+    },
+    {
+      "start": "11:00",
+      "end": "12:00",
+      "course": "CSE317",
+      "room": "903",
+      "teachers": "MMI, ABS"
+    },
+    {
+      "start": "12:00",
+      "end": "13:00",
+      "course": "CSE301",
+      "room": "903",
+      "teachers": "AW, HT"
+    }
+  ],
+  "Mon": [
+    {
+      "start": "09:00",
+      "end": "10:00",
+      "course": "CSE315",
+      "room": "903",
+      "teachers": "AMA, IRK"
+    },
+    {
+      "start": "10:00",
+      "end": "11:00",
+      "course": "CSE313",
+      "room": "903",
+      "teachers": "RRR, KRV"
+    },
+    {
+      "start": "11:00",
+      "end": "12:00",
+      "course": "CSE309",
+      "room": "903",
+      "teachers": "KMS, AMR"
+    },
+    {
+      "start": "14:00",
+      "end": "17:00",
+      "course": "CSE310",
+      "room": "CL",
+      "teachers": "KMS, AMR, ARK"
+    }
+  ],
+  "Tue": [
+    {
+      "start": "08:00",
+      "end": "09:00",
+      "course": "CSE309",
+      "room": "903",
+      "teachers": "KMS, AMR"
+    },
+    {
+      "start": "09:00",
+      "end": "10:00",
+      "course": "CSE301",
+      "room": "903",
+      "teachers": "AW, HT"
+    },
+    {
+      "start": "10:00",
+      "end": "11:00",
+      "course": "CSE313",
+      "room": "903",
+      "teachers": "RRR, KRV"
+    },
+    {
+      "start": "11:00",
+      "end": "14:00",
+      "course": "CSE316",
+      "room": "IL",
+      "teachers": "AMA, IRK"
+    }
+  ],
+  "Wed": [
+    {
+      "start": "09:00",
+      "end": "10:00",
+      "course": "CSE301",
+      "room": "903",
+      "teachers": "AW, HT"
+    },
+    {
+      "start": "10:00",
+      "end": "11:00",
+      "course": "CSE317",
+      "room": "903",
+      "teachers": "MMI, ABS"
+    },
+    {
+      "start": "11:00",
+      "end": "12:00",
+      "course": "CSE315",
+      "room": "903",
+      "teachers": "AMA, IRK"
+    },
+    {
+      "start": "14:00",
+      "end": "17:00",
+      "course": "CSE318",
+      "room": "CCL",
+      "teachers": "AW/HT, ABS, ARK"
+    }
+  ]
+}

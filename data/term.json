@@ -1,0 +1,32 @@
+[
+  {
+    "start": "2027-01-02",
+    "end": "2027-02-26",
+    "name": "Classes, weeks 1 to 8",
+    "classes": true
+  },
+  {
+    "start": "2027-02-27",
+    "end": "2027-03-19",
+    "name": "Ramadan and Eid-ul-Fitr break",
+    "classes": false
+  },
+  {
+    "start": "2027-03-20",
+    "end": "2027-04-30",
+    "name": "Classes, weeks 9 to 14",
+    "classes": true
+  },
+  {
+    "start": "2027-05-01",
+    "end": "2027-05-28",
+    "name": "Exam preparation and Eid-ul-Adha break",
+    "classes": false
+  },
+  {
+    "start": "2027-05-29",
+    "end": "2027-06-23",
+    "name": "Term final exams",
+    "classes": false
+  }
+]

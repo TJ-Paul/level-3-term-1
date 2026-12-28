@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2027-01-15",
+    "time": "",
+    "course": "",
+    "type": "Registration",
+    "group": "All",
+    "title": "Course registration closes (no late fee)",
+    "details": "",
+    "link": ""
+  },
+  {
+    "date": "2027-01-22",
+    "time": "",
+    "course": "",
+    "type": "Registration",
+    "group": "All",
+    "title": "Course registration closes (with late fee)",
+    "details": "",
+    "link": ""
+  },
+  {
+    "date": "2027-01-24",
+    "time": "",
+    "course": "",
+    "type": "Registration",
+    "group": "All",
+    "title": "Last day to add or drop a course",
+    "details": "",
+    "link": ""
+  }
+]

@@ -1,0 +1,9 @@
+# Course files belong in Google Drive, never in this repo
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.zip
+*.exe
+.DS_Store

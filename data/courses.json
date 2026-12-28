@@ -1,0 +1,47 @@
+[
+  {
+    "code": "CSE301",
+    "name": "Mathematics for Computing and Data Science",
+    "drive": ""
+  },
+  {
+    "code": "CSE309",
+    "name": "Compilers",
+    "drive": ""
+  },
+  {
+    "code": "CSE310",
+    "name": "Compiler Lab",
+    "drive": ""
+  },
+  {
+    "code": "CSE313",
+    "name": "Operating Systems",
+    "drive": ""
+  },
+  {
+    "code": "CSE314",
+    "name": "Operating Systems Lab",
+    "drive": ""
+  },
+  {
+    "code": "CSE315",
+    "name": "Microprocessors, Microcontrollers and Embedded Systems",
+    "drive": ""
+  },
+  {
+    "code": "CSE316",
+    "name": "Microprocessors Lab",
+    "drive": ""
+  },
+  {
+    "code": "CSE317",
+    "name": "Artificial Intelligence",
+    "drive": ""
+  },
+  {
+    "code": "CSE318",
+    "name": "Artificial Intelligence Lab",
+    "drive": ""
+  }
+]
