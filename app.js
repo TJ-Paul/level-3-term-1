@@ -15,9 +15,12 @@ const ICONS = {
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   gift: '<path d="M4 12v8h16v-8M3 8h18v4H3zM12 8v12M12 8C9 8 7 7 7 5.3a2 2 0 0 1 2-2c2 0 3 2.2 3 4.7 0-2.5 1-4.7 3-4.7a2 2 0 0 1 2 2C17 7 15 8 12 8"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
 };
 const VIEWS = { home: 'Home', routine: 'Routine', updates: 'Updates', files: 'Files', guide: 'Guide', teachers: 'Teachers' };
+// On phones these sit beside the search box, so the bottom bar keeps four tabs.
+const TOP = ['guide', 'teachers'];
 
 // Text from the data files only ever goes through append(), never innerHTML.
 function el(tag, cls, ...kids) {
@@ -39,25 +42,50 @@ function out(url, cls, label, ...kids) {
   return a;
 }
 const OURS = '2027', SENIORS = 'Salami 3-1', OURS_DRIVE = 'https://drive.google.com/drive/folders/1w18CZewtZpFQm5LmyzzK52MC6jbNj-gw';
+const SENIORS_DRIVE = 'https://drive.google.com/drive/folders/1k_kRaVNLjONd19IUvOEzzOeE4pdW3QX6';
 // The chosen layout is remembered; storage can be blocked, so fall back to the list.
 let layout = 'list';
+let lastCourse = '';
+try { lastCourse = localStorage.getItem('course') || ''; } catch {}
+const partOf = new Map(); // The teacher or topic picked inside a section.
+const folds = new Map(); // Which file sections this visitor opened or closed.
 try { if (localStorage.getItem('layout') === 'grid') layout = 'grid'; } catch {}
 const gift = label => { const g = el('span', 'gift', icon('gift'), el('span', 'sr', label)); g.title = label; return g; };
+const DRIVE_LOGO = '<svg viewBox="0 0 87.3 78" aria-hidden="true"><path fill="#0066da" d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z"/><path fill="#00ac47" d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z"/><path fill="#ea4335" d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.5l5.85 11.5z"/><path fill="#00832d" d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z"/><path fill="#2684fc" d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z"/><path fill="#ffba00" d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z"/></svg>';
+const driveLink = url => { const a = out(url, 'drive', 'Open the Google Drive folder'); a.title = 'Open the Google Drive folder'; a.innerHTML = DRIVE_LOGO; return a; };
 // Senior-provided files carry a gift symbol on the file type.
 const kind = r => {
   const k = el('span', 'kind', (r.file.split('.').pop() || 'file').toUpperCase());
   if (r.set !== OURS) k.append(gift(SENIORS));
   return k;
 };
+// Each preview picture is kept, so going back to a page shows it at once.
+const pictures = new Map();
+function picture(id) {
+  let img = pictures.get(id);
+  if (img) return img;
+  img = el('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.crossOrigin = 'anonymous'; img.referrerPolicy = 'no-referrer';
+  img.onload = () => img.parentNode?.classList.add('loaded');
+  img.onerror = () => { img.remove(); pictures.delete(id); };
+  img.src = `https://lh3.googleusercontent.com/d/${id}=w480`;
+  pictures.set(id, img); return img;
+}
+const driveId = r => (r.link || '').match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
 function thumb(r, about) {
-  const box = el('div', 'preview', kind(r)), id = (r.link || '').match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1];
-  if (id) {
-    const img = el('img'); img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
-    img.onload = () => box.classList.add('loaded'); img.onerror = () => img.remove();
-    img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w480`; box.prepend(img);
-  }
+  const box = el('div', 'preview', kind(r)), id = driveId(r);
+  if (id) { const img = picture(id); box.prepend(img); if (img.complete && img.naturalWidth) box.classList.add('loaded'); }
   const body = [box, el('div', 'about', el('strong', '', r.title), about)];
   return el('li', r.set === OURS ? 'thumb ours' : 'thumb', safe(r.link) ? out(r.link, '', '', ...body) : el('div', '', ...body));
+}
+// Loads the open course's pictures while the page is idle, so folded sections open complete. Data saver turns it off.
+let warming, warmTurn = 0;
+function warm(files) {
+  clearTimeout(warming);
+  const turn = ++warmTurn; // Opening another course stops the earlier one's queue.
+  if (navigator.connection?.saveData) return;
+  const ids = files.map(driveId).filter(id => id && !pictures.get(id)?.naturalWidth);
+  const next = () => { const id = ids.shift(); if (!id || turn !== warmTurn) return; const img = picture(id); img.loading = 'eager'; img.decode().catch(() => {}).then(next); };
+  warming = setTimeout(() => { for (let i = 0; i < 4; i++) next(); }, 300);
 }
 const button = (text, pressed, fn) => { const b = el('button', '', text); b.type = 'button'; b.setAttribute('aria-pressed', pressed); b.onclick = fn; return b; };
 
@@ -139,8 +167,14 @@ const noticeRow = n => el('li', 'row',
   safe(n.link) ? out(n.link, 'round', `Open ${n.title}`, icon('arrow')) : null);
 const list = (rows, none) => rows.length ? el('ul', '', rows) : el('p', 'empty', none);
 
-// One small link per course, for reaching its files quickly.
-const courseLinks = () => el('div', 'picks', D.courses.map(c => { const a = go(`#files?course=${c.code}`, labCode(c.code) ? 'lab' : '', c.code); a.title = c.name; return a; }));
+// One small link per course: theory on the left, labs on the right, each lab beside its theory course.
+const courseLinks = () => {
+  const link = c => { const a = go(`#files?course=${c.code}`, labCode(c.code) ? 'lab' : '', c.code); a.title = c.name; return a; };
+  const labs = D.courses.filter(c => labCode(c.code)), hasLab = c => labs.some(l => +l.code.slice(3) === +c.code.slice(3) + 1);
+  const theory = D.courses.filter(c => !labCode(c.code)).sort((a, b) => hasLab(b) - hasLab(a));
+  const side = (label, items) => el('div', '', el('h3', 'soft sm', label), items.map(link));
+  return el('div', 'picks', side('Theory', theory), side('Labs', labs));
+};
 
 const pages = {
   home() {
@@ -149,7 +183,7 @@ const pages = {
       news.length ? el('section', 'card', el('div', 'top', el('h2', '', 'Latest notices'), go('#updates', '', 'All notices')), list(news.map(noticeRow))) : null,
       el('div', 'split', el('section', 'card', el('div', 'top', el('h2', '', 'Deadlines'), go('#updates', '', 'See all')),
         list(upcoming().slice(0, 3).map(deadlineRow), 'Nothing is due right now.')),
-      el('section', 'card', el('div', 'top', el('h2', '', 'Course files'), go('#files', '', 'All files')), courseLinks()))];
+      el('section', 'card', el('div', 'top', el('h2', '', 'Course files'), go('#files', '', 'Open files')), courseLinks()))];
   },
   routine() {
     return [el('h1', 'title', 'Weekly routine'),
@@ -214,6 +248,7 @@ const pages = {
         d.onclose = () => { removeEventListener('hashchange', shut); d.remove(); };
         addEventListener('hashchange', shut);
         document.body.append(d); d.showModal();
+        if (!still.matches) d.animate({ opacity: [0, 1], scale: [.86, 1], translate: ['0 24px', '0 0'] }, SPRING);
       });
     };
     const theory = t => [...(taught[t.initials] || [])].some(c => !labCode(c));
@@ -221,27 +256,35 @@ const pages = {
     return [el('div', 'heading', el('h1', 'title', 'Teachers'), el('p', 'legend sm', el('span', 'gift', icon('gift')), 'Also taught Batch 22, last year')), block('Course teachers', D.teachers.filter(theory)), block('Lab teachers', D.teachers.filter(t => !theory(t)))];
   },
   files(p) {
-    const ours = p.get('set') === OURS, course = p.get('course') || '', type = p.get('type') || '', words = (p.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean);
+    const words = (p.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean), type = p.get('type') || '';
+    // One course shows at a time, starting with the one seen last. A search covers every course.
+    if (names[p.get('course')]) { lastCourse = p.get('course'); try { localStorage.setItem('course', lastCourse); } catch {} }
+    const course = words.length ? '' : names[lastCourse] ? lastCourse : D.courses[0].code;
+    const openCourse = code => { $('q').value = ''; p.delete('q'); set('course', code); };
     const set = (k, v) => { const n = new URLSearchParams(p); v ? n.set(k, v) : n.delete(k); location.hash = 'files' + (n.toString() ? '?' + n : ''); };
     const pick = el('select'); pick.setAttribute('aria-label', 'File type');
     pick.append(new Option('All types', ''), ...[...new Set(D.resources.map(r => r.type))].sort().map(t => new Option(t, t)));
-    pick.value = type; pick.onchange = () => set('type', pick.value);
+    pick.value = type; pick.title = type || 'File type'; if (type) pick.className = 'on'; pick.onchange = () => set('type', pick.value);
     const match = D.resources.filter(r => (!course || r.course === course) && (!type || r.type === type)
       && words.every(w => `${r.set || SENIORS} ${r.course} ${names[r.course] || ''} ${r.type} ${r.title} ${r.note} ${r.folder} ${r.file}`.toLowerCase().includes(w)))
       .sort((a, b) => safe(b.link) - safe(a.link));
-    const mine = match.filter(r => r.set === OURS), seniors = match.filter(r => r.set !== OURS), hits = ours ? mine : seniors;
-    const segment = (name, count, on, value) => { const b = button(name, on, () => set('set', value)); if (!value) b.prepend(icon('gift')); b.append(el('span', 'count', String(count))); return b; };
+    const mine = match.filter(r => r.set === OURS), seniors = match.filter(r => r.set !== OURS);
+    // Our own files open first. A search that only finds seniors' files goes straight to those.
+    const chosen = p.get('set'), ours = chosen ? chosen === OURS : mine.length > 0 || !words.length || !seniors.length, hits = ours ? mine : seniors;
+    const segment = (name, count, on, value) => { const b = button(name, on, () => set('set', value)); if (value !== OURS) b.prepend(icon('gift')); b.append(el('span', 'count', String(count))); return b; };
     const look = (name, label) => {
-      const b = button('', layout === name, () => {
+      const b = button('', layout === name, e => {
+        const fold = e.currentTarget.closest('.fold')?.id;
         layout = name; try { localStorage.setItem('layout', name); } catch {}
-        render(); document.querySelector('.looks [aria-pressed=true]').focus();
+        render(); (fold ? document.getElementById(fold)?.querySelector('.swap') : document.querySelector('.looks [aria-pressed=true]'))?.focus({ preventScroll: true });
       });
       b.append(icon(name)); b.setAttribute('aria-label', label); b.title = label; return b;
     };
-    const none = !ours || D.resources.some(r => r.set === OURS) ? 'No files match. Try fewer words or another course.'
-      : 'No 2027 files yet. Slides, notes and questions from our own term will be added here.';
-    const drive = ours ? OURS_DRIVE : D.courses.find(c => c.code === course)?.drive, any = D.resources.some(r => safe(r.link));
-    // One course is split into its sections; everything together is split by course.
+    const none = words.length ? 'No files match. Try fewer words.'
+      : ours && !D.resources.some(r => r.set === OURS) ? 'No 2027 files yet. Slides, notes and questions from our own term will be added here.'
+      : 'No files here. Try another type or course.';
+    const drive = ours ? OURS_DRIVE : D.courses.find(c => c.code === course)?.drive || SENIORS_DRIVE, any = D.resources.some(r => safe(r.link));
+    // A course is split into its sections, and search results are split by course.
     const groups = new Map();
     for (const r of hits) {
       const key = course ? r.section || r.type : r.course;
@@ -254,44 +297,187 @@ const pages = {
     const item = r => layout === 'grid' ? thumb(r, about(r))
       : el('li', r.set === OURS ? 'row ours' : 'row', kind(r), el('div', '', el('strong', '', r.title), about(r)),
         safe(r.link) ? out(r.link, 'round', `Open ${r.title}`, icon('arrow')) : any ? el('span', 'soft sm', 'No link yet') : null);
-    const sections = [...groups].map(([key, files]) => {
-      const label = course ? key : key ? `${key} ${names[key] || ''}` : 'All courses';
-      const ul = el('ul', layout === 'grid' ? 'thumbs' : ''), head = el('div', 'top', el('h2', '', label), el('span', 'soft sm', `${files.length} ${files.length === 1 ? 'file' : 'files'}`));
-      ul.append(...files.slice(0, course ? files.length : PREVIEW).map(item));
-      if (!course && files.length > PREVIEW) {
-        const more = el('button', 'btn more', `Show all ${files.length}`); more.type = 'button';
-        more.onclick = () => { ul.append(...files.slice(PREVIEW).map(item)); more.remove(); ul.children[PREVIEW].querySelector('a')?.focus(); };
-        return el('section', layout === 'grid' ? 'group' : 'card group', head, ul, more);
+    // Sections start folded so every heading is in reach. A search, a file type or a single section opens them.
+    const openAll = words.length > 0 || Boolean(type) || groups.size === 1;
+    const sections = [...groups].map(([key, files], i) => {
+      const label = course ? key : key ? `${key} ${names[key] || ''}` : 'Every course';
+      const id = [ours ? OURS : SENIORS, course, key, openAll].join('|');
+      const toggle = el('button', 'toggle', icon('down'), el('span', 'name', label), el('span', 'soft sm', `${files.length} ${files.length === 1 ? 'file' : 'files'}`));
+      toggle.type = 'button';
+      // On phones the open section holds the button that switches between list and thumbnails.
+      const swap = layout === 'grid' ? look('list', 'List view') : look('grid', 'Thumbnail view');
+      swap.className = 'swap'; swap.removeAttribute('aria-pressed');
+      const ul = el('ul', layout === 'grid' ? 'thumbs' : ''), body = el('div', 'body', ul);
+      // A section with several teachers or topics shows one of them at a time.
+      const parts = course ? [...new Set(files.map(r => r.part).filter(Boolean))] : [], split = parts.length > 1;
+      const pickId = [ours ? OURS : SENIORS, course, key].join('|');
+      if (split) {
+        const now = parts.includes(partOf.get(pickId)) ? partOf.get(pickId) : parts[0], row = el('div', 'subtabs');
+        const list = name => ul.replaceChildren(...files.filter(r => (r.part || parts[0]) === name).map(item));
+        row.setAttribute('role', 'group'); row.setAttribute('aria-label', label);
+        row.append(...parts.map(name => {
+          const b = button(name, name === now, () => {
+            if (b.getAttribute('aria-pressed') === 'true') return;
+            const from = body.offsetHeight;
+            holdDrops(); partOf.set(pickId, name);
+            row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+            list(name); flow(true); rise([...ul.children]); glide(from, body.offsetHeight);
+          });
+          b.append(el('span', 'count', String(files.filter(r => (r.part || parts[0]) === name).length))); return b;
+        }));
+        body.prepend(row); list(now);
+        DROPS[`parts${i}`] = `#fold-${i} > .body > .subtabs`; delete spots[`parts${i}`];
       }
-      return el('section', layout === 'grid' ? 'group' : 'card group', head, ul);
+      const glide = (from, to, done) => {
+        body.getAnimations().forEach(a => a.cancel());
+        if (still.matches) { done?.(); return; }
+        body.classList.add('moving');
+        body.animate({ height: [from + 'px', to + 'px'] }, { duration: Math.min(420, 260 + Math.abs(to - from) / 8), easing: 'cubic-bezier(.25,.9,.3,1)' })
+          .onfinish = () => { body.classList.remove('moving'); done?.(); };
+      };
+      const fill = () => {
+        ul.append(...files.slice(0, course ? files.length : PREVIEW).map(item));
+        if (course || files.length <= PREVIEW) return;
+        const more = el('button', 'btn more', `Show all ${files.length}`); more.type = 'button';
+        more.onclick = () => { ul.append(...files.slice(PREVIEW).map(item)); more.remove(); ul.children[PREVIEW].querySelector('a')?.focus({ preventScroll: true }); };
+        body.append(more);
+      };
+      const box = el('section', layout === 'grid' ? 'fold grid' : 'fold card', el('div', 'top', el('h2', '', toggle), swap), body);
+      box.id = `fold-${i}`; body.id = `fold-body-${i}`; toggle.setAttribute('aria-controls', body.id);
+      const show = open => {
+        if (open && !ul.children.length) fill();
+        toggle.setAttribute('aria-expanded', open); box.classList.toggle('open', open);
+      };
+      const start = folds.get(id) ?? openAll;
+      show(start); body.hidden = !start;
+      toggle.onclick = () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true', from = body.hidden ? 0 : body.offsetHeight;
+        folds.set(id, open); show(open); body.hidden = false; flow(false);
+        if (!still.matches) ul.animate({ opacity: open ? [.3, 1] : [1, 0] }, { duration: 340 });
+        glide(from, open ? body.offsetHeight : 0, () => { body.hidden = !open; });
+      };
+      return box;
     });
-    return [el('div', 'heading', el('h1', 'title', course ? names[course] || 'Files' : 'Files'),
-        el('div', 'segments', segment(SENIORS, seniors.length, !ours, ''), segment(OURS, mine.length, ours, OURS))),
-      el('div', 'filters', el('div', 'chips', button('All', !course, () => set('course', '')), D.courses.map(c => button(c.code, c.code === course, () => set('course', c.code)))),
-        el('div', 'line', pick, safe(drive) ? out(drive, 'btn', '', 'Open Drive folder') : null,
-          el('div', 'looks', look('list', 'List view'), look('grid', 'Thumbnail view')), el('p', 'soft sm', any || ours ? `${hits.length} ${hits.length === 1 ? 'file' : 'files'}` : `${hits.length} files. Drive links are being added.`))),
-      ...(hits.length ? sections : [el('section', 'card', el('p', 'empty', none))])];
+    if (course && layout === 'grid') warm(hits);
+    return [el('div', 'finder', el('h1', 'title', course ? names[course] : 'Search results'),
+        el('div', 'segments', segment(OURS, mine.length, ours, OURS), segment(SENIORS, seniors.length, !ours, 'salami')),
+        el('div', 'chips', [...D.courses].sort((a, b) => Boolean(labCode(a.code)) - Boolean(labCode(b.code))).map(c => {
+          const b = button(c.code, c.code === course, () => openCourse(c.code)); b.title = c.name; if (labCode(c.code)) b.className = 'lab'; return b;
+        })),
+        el('div', 'line', pick, safe(drive) ? driveLink(drive) : null,
+          el('div', 'looks', look('list', 'List view'), look('grid', 'Thumbnail view')))),
+      ...(hits.length ? [el('div', 'folds', sections)] : [el('section', 'card none', el('p', 'empty', none))])];
   }
 };
+
+// Water motion. Every group with one selected item gets a drop behind it. The drop's front edge moves faster than
+// its back edge, so it stretches on the way and settles with a small wobble.
+const DROPS = { side: '#nav', top: '#extra', sets: '.segments', looks: '.looks', chips: '.chips' };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const FAST = { duration: 280, easing: 'cubic-bezier(.2,.8,.3,1)' }, SLOW = { duration: 560, easing: 'cubic-bezier(.3,1.3,.5,1)' };
+const SPRING = { duration: 480, easing: 'cubic-bezier(.3,1.35,.5,1)' };
+const spots = {};
+function flow(move) {
+  for (const [key, find] of Object.entries(DROPS)) {
+    const group = document.querySelector(find);
+    if (!group) { delete spots[key]; continue; }
+    let drop = group.querySelector(':scope > .drop');
+    if (!drop) { drop = el('i', 'drop'); drop.setAttribute('aria-hidden', 'true'); group.append(drop); }
+    const on = group.querySelector('[aria-pressed=true], [aria-current]'), from = spots[key], go = move && !still.matches;
+    if (getComputedStyle(drop).display === 'none') { delete spots[key]; continue; }
+    if (!on || !on.offsetWidth) {
+      if (from && go) drop.animate({ scale: [1, 0] }, { duration: 220, easing: 'ease-in' });
+      drop.style.scale = 0; delete spots[key]; continue;
+    }
+    const to = spots[key] = { x: on.offsetLeft, y: on.offsetTop, w: on.offsetWidth, h: on.offsetHeight };
+    const W = group.clientWidth, H = group.clientHeight;
+    const edges = b => ({ left: b.x, right: W - b.x - b.w, top: b.y, bottom: H - b.y - b.h });
+    const end = edges(to);
+    drop.getAnimations().forEach(a => a.cancel());
+    drop.style.scale = 1;
+    for (const k in end) drop.style[k] = end[k] + 'px';
+    if (!go) continue;
+    if (!from) { if (key === 'top') drop.animate({ scale: [0, 1] }, SPRING); continue; }
+    const start = edges(from), slant = Math.abs(to.x - from.x) > 2 && Math.abs(to.y - from.y) > 2;
+    let moved = false;
+    for (const k in end) if (Math.abs(end[k] - start[k]) > 1) {
+      // An edge whose inset shrinks is travelling outwards, so it leads. A slanted move stretches less.
+      drop.animate({ [k]: [start[k] + 'px', end[k] + 'px'] }, end[k] < start[k] ? { ...FAST, duration: slant ? 400 : FAST.duration } : { ...SLOW, duration: slant ? 500 : SLOW.duration });
+      moved = true;
+    }
+    // The newly selected item fades from its resting colours while the drop arrives.
+    const rest = [...group.children].find(c => c !== on && c !== drop && c.offsetWidth);
+    if (moved && rest) { const { color, backgroundColor } = getComputedStyle(rest); on.animate([{ color, backgroundColor }, {}], { duration: 260, easing: 'ease-in' }); }
+  }
+}
+// Remembers where each drop is right now, so a quick second tap continues from there.
+function holdDrops() {
+  for (const [key, find] of Object.entries(DROPS)) {
+    const drop = spots[key] && document.querySelector(`${find} > .drop`);
+    if (drop?.offsetWidth) spots[key] = { x: drop.offsetLeft, y: drop.offsetTop, w: drop.offsetWidth, h: drop.offsetHeight };
+  }
+}
+const rise = nodes => { if (!still.matches) nodes.forEach((n, i) => n.animate({ opacity: [.35, 1], translate: ['0 8px', '0 0'] }, { duration: 260, delay: Math.min(i, 4) * 18, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' })); };
 
 let lastView;
 function render() {
   const [name, query] = location.hash.slice(1).split('?');
   if (name === 'main') { $('main').focus(); return; }
   const view = pages[name] ? name : 'home', p = new URLSearchParams(query);
-  document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  holdDrops();
+  // The phone bar's highlight is one drop (nav::after). It flows between the first three tabs and dries up elsewhere.
+  const bar = $('nav'), spot = Object.keys(VIEWS).indexOf(view), was = Number(bar.style.getPropertyValue('--i'));
+  if (spot > 2) bar.className = 'dry';
+  else {
+    if (bar.className === 'dry') bar.className = '';
+    else if (spot !== was) bar.className = spot > was ? 'fwd' : 'back';
+    bar.style.setProperty('--i', spot);
+  }
+  document.querySelectorAll('#nav a, #extra a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = `${VIEWS[view]}, CSE 23 B`;
   if (document.activeElement !== $('q')) $('q').value = view === 'files' ? p.get('q') || '' : '';
-  const chips = document.querySelector('.chips')?.scrollLeft;
   $('main').replaceChildren(...pages[view](p).filter(Boolean));
-  if (view === lastView && chips) document.querySelector('.chips').scrollLeft = chips;
-  if (view !== lastView) scrollTo(0, 0);
+  if (view !== lastView) {
+    scrollTo(0, 0);
+    // Chips on another page are a different set, so their drop starts fresh there.
+    delete spots.chips;
+    if (lastView) rise([...$('main').children]);
+  }
+  flow(Boolean(lastView));
   lastView = view;
+}
+
+// sw.js serves the site from the device. This asks it to look for updates and shows them: new class data appears in
+// place, and a new design reloads the page, but never while someone is using it.
+function keepFresh(showData) {
+  const sw = navigator.serviceWorker;
+  // Local previews skip the stored copy so edits show at once. Add ?sw to the address to test it there.
+  if (!sw || !(location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) return;
+  let used = false, reload = false, asked = Date.now();
+  ['pointerdown', 'keydown', 'wheel'].forEach(t => addEventListener(t, () => { used = true; }, { once: true, passive: true }));
+  const restart = () => {
+    // At most one automatic reload a minute, in case servers briefly disagree about the newest version.
+    if (Date.now() - Number(sessionStorage.getItem('restarted')) < 60000) return;
+    sessionStorage.setItem('restarted', Date.now()); location.reload();
+  };
+  sw.addEventListener('message', e => {
+    if (e.data.code) { reload = true; if (!used || document.hidden) restart(); }
+    else if (e.data.data && !reload) showData().catch(console.error);
+  });
+  sw.controller?.postMessage('refresh');
+  sw.register('sw.js').catch(console.error);
+  document.addEventListener('visibilitychange', () => {
+    // A short wait makes sure the tab was really left, not closed.
+    if (document.hidden) { if (reload) setTimeout(() => { if (document.hidden) restart(); }, 1500); }
+    else if (Date.now() - asked > 60000) { asked = Date.now(); sw.controller?.postMessage('refresh'); }
+  });
 }
 
 (async () => {
   document.querySelectorAll('[data-icon]').forEach(i => i.replaceWith(icon(i.dataset.icon)));
-  $('nav').append(...Object.entries(VIEWS).map(([k, v]) => go('#' + k, '', icon(k), v)));
+  $('nav').className = 'dry';
+  $('nav').append(...Object.entries(VIEWS).map(([k, v]) => go('#' + k, TOP.includes(k) ? 'wide' : '', icon(k), el('span', '', v))));
+  $('extra').append(...TOP.map(k => { const a = go('#' + k, '', icon(k)); a.title = VIEWS[k]; a.setAttribute('aria-label', VIEWS[k]); return a; }));
   try {
     const keys = ['courses', 'routine', 'term', 'deadlines', 'notices', 'resources', 'teachers', 'guide'];
     // A dropped connection gets two more tries before the page gives up.
@@ -306,15 +492,21 @@ function render() {
         return load(k, tries - 1);
       }
     };
-    const got = await Promise.all(keys.map(k => load(k)));
-    D = Object.fromEntries(keys.map((k, i) => [k, got[i]]));
-    names = Object.fromEntries(D.courses.map(c => [c.code, c.name]));
+    const read = async () => {
+      const got = await Promise.all(keys.map(k => load(k)));
+      D = Object.fromEntries(keys.map((k, i) => [k, got[i]]));
+      names = Object.fromEntries(D.courses.map(c => [c.code, c.name]));
+    };
+    await read();
     const tick = () => { const p = clockNow(); today = `${p.year}-${p.month}-${p.day}`; clock = `${p.hour}:${p.minute}`; };
     tick();
     $('date').textContent = fmt(today, { weekday: 'long', day: 'numeric', month: 'long' });
     progress(); render();
     addEventListener('hashchange', render);
+    addEventListener('resize', () => flow(false));
+    document.fonts?.addEventListener('loadingdone', () => flow(false));
     // Coming back to an open tab refreshes "happening now" and the days left.
+    keepFresh(async () => { await read(); progress(); render(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); progress(); if (lastView === 'home') render(); } });
     $('q').addEventListener('input', () => {
       const p = new URLSearchParams(location.hash.startsWith('#files') ? location.hash.split('?')[1] : '');

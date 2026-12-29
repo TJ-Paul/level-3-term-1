@@ -2,7 +2,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Slides, IRK sir",
+    "section": "Slides",
+    "part": "IRK sir",
     "title": "Point estimation and confidence intervals",
     "note": "IRK sir",
     "detail": "",
@@ -13,7 +14,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Slides, IRK sir",
+    "section": "Slides",
+    "part": "IRK sir",
     "title": "Maximum likelihood estimators (MLE)",
     "note": "IRK sir",
     "detail": "",
@@ -24,7 +26,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Slides, IRK sir",
+    "section": "Slides",
+    "part": "IRK sir",
     "title": "MLE of common distributions",
     "note": "IRK sir",
     "detail": "",
@@ -35,7 +38,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Slides, IRK sir",
+    "section": "Slides",
+    "part": "IRK sir",
     "title": "Hypothesis testing",
     "note": "IRK sir",
     "detail": "",
@@ -46,7 +50,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Slides, IRK sir",
+    "section": "Slides",
+    "part": "IRK sir",
     "title": "Bayesian inference",
     "note": "IRK sir",
     "detail": "",
@@ -57,7 +62,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Slides, IRK sir",
+    "section": "Slides",
+    "part": "IRK sir",
     "title": "Markov chains",
     "note": "IRK sir",
     "detail": "",
@@ -68,7 +74,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Slides, IRK sir",
+    "section": "Slides",
+    "part": "IRK sir",
     "title": "Queueing theory",
     "note": "IRK sir",
     "detail": "",
@@ -79,7 +86,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Annotated slides, IRK sir",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Point estimation and confidence intervals",
     "note": "IRK sir, annotated in class",
     "detail": "",
@@ -90,7 +98,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Annotated slides, IRK sir",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Maximum likelihood estimators (MLE)",
     "note": "IRK sir, annotated in class",
     "detail": "",
@@ -101,7 +110,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Annotated slides, IRK sir",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Hypothesis testing",
     "note": "IRK sir, annotated in class",
     "detail": "",
@@ -112,7 +122,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Annotated slides, IRK sir",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Bayesian inference",
     "note": "IRK sir, annotated in class",
     "detail": "",
@@ -123,7 +134,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Annotated slides, IRK sir",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Markov chains",
     "note": "IRK sir, annotated in class",
     "detail": "",
@@ -134,7 +146,8 @@
   {
     "course": "CSE301",
     "type": "Slides",
-    "section": "Annotated slides, IRK sir",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Queueing theory",
     "note": "IRK sir, annotated in class",
     "detail": "",
@@ -475,7 +488,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, AMR sir",
+    "section": "Slides",
+    "part": "AMR sir",
     "title": "Course information",
     "note": "AMR sir",
     "detail": "",
@@ -486,7 +500,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, AMR sir",
+    "section": "Slides",
+    "part": "AMR sir",
     "title": "Introduction to compilers",
     "note": "AMR sir",
     "detail": "",
@@ -497,7 +512,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, AMR sir",
+    "section": "Slides",
+    "part": "AMR sir",
     "title": "Lexical analysis",
     "note": "AMR sir",
     "detail": "",
@@ -508,7 +524,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, AMR sir",
+    "section": "Slides",
+    "part": "AMR sir",
     "title": "Basic concepts of parsing",
     "note": "AMR sir",
     "detail": "",
@@ -519,7 +536,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, AMR sir",
+    "section": "Slides",
+    "part": "AMR sir",
     "title": "Syntax analysis",
     "note": "AMR sir",
     "detail": "",
@@ -530,7 +548,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, AMR sir",
+    "section": "Slides",
+    "part": "AMR sir",
     "title": "All AMR sir slides in one file",
     "note": "AMR sir",
     "detail": "",
@@ -541,7 +560,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "Syntax-directed translation",
     "note": "KMS sir, chapter 5",
     "detail": "Chapter 5",
@@ -552,7 +572,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "Intermediate code generation",
     "note": "KMS sir, chapter 6",
     "detail": "Chapter 6",
@@ -563,7 +584,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "Run-time environments",
     "note": "KMS sir, chapter 7",
     "detail": "Chapter 7",
@@ -574,7 +596,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "Code generation",
     "note": "KMS sir, chapter 8",
     "detail": "Chapter 8",
@@ -585,7 +608,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "Global register allocation",
     "note": "KMS sir",
     "detail": "",
@@ -596,7 +620,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "Machine-independent optimization",
     "note": "KMS sir, chapter 9",
     "detail": "Chapter 9",
@@ -607,7 +632,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "All KMS sir slides in one file",
     "note": "KMS sir",
     "detail": "",
@@ -618,7 +644,8 @@
   {
     "course": "CSE309",
     "type": "Slides",
-    "section": "Slides, KMS sir",
+    "section": "Slides",
+    "part": "KMS sir",
     "title": "All KMS sir slides, animation version",
     "note": "KMS sir",
     "detail": "",
@@ -794,7 +821,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 1, symbol table",
+    "section": "Onlines",
+    "part": "1. Symbol table",
     "title": "Hierarchical scope tables",
     "note": "Online 1, symbol table, section A1",
     "detail": "Section A1",
@@ -805,7 +833,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 1, symbol table",
+    "section": "Onlines",
+    "part": "1. Symbol table",
     "title": "Assignment command and optimization",
     "note": "Online 1, symbol table, section A2",
     "detail": "Section A2",
@@ -816,7 +845,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 1, symbol table",
+    "section": "Onlines",
+    "part": "1. Symbol table",
     "title": "Symbol table for a small language",
     "note": "Online 1, symbol table, section B1",
     "detail": "Section B1",
@@ -827,7 +857,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 1, symbol table",
+    "section": "Onlines",
+    "part": "1. Symbol table",
     "title": "Delete by type and scope-local symbols",
     "note": "Online 1, symbol table, section C1",
     "detail": "Section C1",
@@ -838,7 +869,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 1, symbol table",
+    "section": "Onlines",
+    "part": "1. Symbol table",
     "title": "Checkpoint and restore",
     "note": "Online 1, symbol table",
     "detail": "",
@@ -849,7 +881,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 1, symbol table",
+    "section": "Onlines",
+    "part": "1. Symbol table",
     "title": "Namespaces and shadowing",
     "note": "Online 1, symbol table",
     "detail": "",
@@ -860,7 +893,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 2, lexical analysis",
+    "section": "Onlines",
+    "part": "2. Lexical analysis",
     "title": "Tag matching",
     "note": "Online 2, lexical analysis, section A1",
     "detail": "Section A1",
@@ -871,7 +905,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 2, lexical analysis",
+    "section": "Onlines",
+    "part": "2. Lexical analysis",
     "title": "String and numeric suffixes",
     "note": "Online 2, lexical analysis, section A2",
     "detail": "Section A2",
@@ -882,7 +917,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 2, lexical analysis",
+    "section": "Onlines",
+    "part": "2. Lexical analysis",
     "title": "Octal, hex and Lua syntax",
     "note": "Online 2, lexical analysis, section B1",
     "detail": "Section B1",
@@ -893,7 +929,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 2, lexical analysis",
+    "section": "Onlines",
+    "part": "2. Lexical analysis",
     "title": "Python-style indentation",
     "note": "Online 2, lexical analysis, section B2",
     "detail": "Section B2",
@@ -904,7 +941,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 2, lexical analysis",
+    "section": "Onlines",
+    "part": "2. Lexical analysis",
     "title": "Python dictionary checker",
     "note": "Online 2, lexical analysis, section C1",
     "detail": "Section C1",
@@ -915,7 +953,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 3, intermediate code",
+    "section": "Onlines",
+    "part": "3. Intermediate code",
     "title": "Initialization during declaration",
     "note": "Online 3, intermediate code, section A1",
     "detail": "Section A1",
@@ -926,7 +965,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 3, intermediate code",
+    "section": "Onlines",
+    "part": "3. Intermediate code",
     "title": "Chained assignment",
     "note": "Online 3, intermediate code, section A2",
     "detail": "Section A2",
@@ -937,7 +977,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 3, intermediate code",
+    "section": "Onlines",
+    "part": "3. Intermediate code",
     "title": "Printing multiple expressions",
     "note": "Online 3, intermediate code, section B1",
     "detail": "Section B1",
@@ -948,7 +989,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 3, intermediate code",
+    "section": "Onlines",
+    "part": "3. Intermediate code",
     "title": "Compound assignment operators",
     "note": "Online 3, intermediate code, section B2",
     "detail": "Section B2",
@@ -959,7 +1001,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 3, intermediate code",
+    "section": "Onlines",
+    "part": "3. Intermediate code",
     "title": "The goto statement",
     "note": "Online 3, intermediate code, section C1",
     "detail": "Section C1",
@@ -970,7 +1013,8 @@
   {
     "course": "CSE310",
     "type": "Onlines",
-    "section": "Online 3, intermediate code",
+    "section": "Onlines",
+    "part": "3. Intermediate code",
     "title": "Bitwise operators",
     "note": "Online 3, intermediate code, section C2",
     "detail": "Section C2",
@@ -992,7 +1036,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Slides, RRR ma'am",
+    "section": "Slides",
+    "part": "RRR ma'am",
     "title": "Introduction to operating systems",
     "note": "RRR ma'am, week 1",
     "detail": "Week 1",
@@ -1003,7 +1048,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Slides, RRR ma'am",
+    "section": "Slides",
+    "part": "RRR ma'am",
     "title": "Processes and threads",
     "note": "RRR ma'am, week 2",
     "detail": "Week 2",
@@ -1014,7 +1060,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Slides, RRR ma'am",
+    "section": "Slides",
+    "part": "RRR ma'am",
     "title": "CPU scheduling",
     "note": "RRR ma'am, week 3",
     "detail": "Week 3",
@@ -1025,7 +1072,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Slides, RRR ma'am",
+    "section": "Slides",
+    "part": "RRR ma'am",
     "title": "Inter-process communication (IPC)",
     "note": "RRR ma'am, weeks 4 and 5",
     "detail": "Weeks 4 and 5",
@@ -1036,7 +1084,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Slides, RRR ma'am",
+    "section": "Slides",
+    "part": "RRR ma'am",
     "title": "Deadlocks",
     "note": "RRR ma'am, weeks 6 and 7",
     "detail": "Weeks 6 and 7",
@@ -1047,7 +1096,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Slides, RRR ma'am",
+    "section": "Slides",
+    "part": "RRR ma'am",
     "title": "Notes on simulating the algorithms",
     "note": "RRR ma'am",
     "detail": "",
@@ -1058,7 +1108,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Slides, KRV sir",
+    "section": "Slides",
+    "part": "KRV sir",
     "title": "All KRV sir slides in one file",
     "note": "KRV sir",
     "detail": "",
@@ -1069,7 +1120,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Annotated slides",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Introduction to operating systems",
     "note": "Annotated, RRR ma'am's part",
     "detail": "RRR ma'am's part",
@@ -1080,7 +1132,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Annotated slides",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Processes and threads",
     "note": "Annotated, RRR ma'am's part",
     "detail": "RRR ma'am's part",
@@ -1091,7 +1144,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Annotated slides",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "CPU scheduling",
     "note": "Annotated, RRR ma'am's part",
     "detail": "RRR ma'am's part",
@@ -1102,7 +1156,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Annotated slides",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Inter-process communication (IPC)",
     "note": "Annotated, RRR ma'am's part",
     "detail": "RRR ma'am's part",
@@ -1113,7 +1168,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Annotated slides",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "Deadlocks",
     "note": "Annotated, RRR ma'am's part",
     "detail": "RRR ma'am's part",
@@ -1124,7 +1180,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Annotated slides",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "All KRV sir slides in one file",
     "note": "Annotated, 462 pages",
     "detail": "462 pages",
@@ -1135,7 +1192,8 @@
   {
     "course": "CSE313",
     "type": "Slides",
-    "section": "Annotated slides",
+    "section": "Slides",
+    "part": "Annotated",
     "title": "I/O devices, slides for CT 4",
     "note": "Annotated",
     "detail": "Annotated",
@@ -1333,7 +1391,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 1, Bash",
+    "section": "Onlines",
+    "part": "1. Bash",
     "title": "Fix scrambled file extensions",
     "note": "Online 1, Bash, section B1",
     "detail": "Section B1",
@@ -1344,7 +1403,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 2, xv6 system calls",
+    "section": "Onlines",
+    "part": "2. xv6 system calls",
     "title": "Reroute a process's system calls",
     "note": "Online 2, xv6 system calls, section A1",
     "detail": "Section A1",
@@ -1355,7 +1415,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 2, xv6 system calls",
+    "section": "Onlines",
+    "part": "2. xv6 system calls",
     "title": "History of the last 3 system calls",
     "note": "Online 2, xv6 system calls, section A2",
     "detail": "Section A2",
@@ -1366,7 +1427,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 2, xv6 system calls",
+    "section": "Onlines",
+    "part": "2. xv6 system calls",
     "title": "Rate limit a system call",
     "note": "Online 2, xv6 system calls, section B1",
     "detail": "Section B1",
@@ -1377,7 +1439,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 2, xv6 system calls",
+    "section": "Onlines",
+    "part": "2. xv6 system calls",
     "title": "Per-process stopwatch",
     "note": "Online 2, xv6 system calls, section B2",
     "detail": "Section B2",
@@ -1388,7 +1451,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 2, xv6 system calls",
+    "section": "Onlines",
+    "part": "2. xv6 system calls",
     "title": "Cap how often a system call is used",
     "note": "Online 2, xv6 system calls, section C1",
     "detail": "Section C1",
@@ -1399,7 +1463,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 2, xv6 system calls",
+    "section": "Onlines",
+    "part": "2. xv6 system calls",
     "title": "Caesar cipher system calls",
     "note": "Online 2, xv6 system calls, section C2",
     "detail": "Section C2",
@@ -1410,7 +1475,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 3, IPC",
+    "section": "Onlines",
+    "part": "3. IPC",
     "title": "Three threads printing A, B and C",
     "note": "Online 3, IPC, section A1",
     "detail": "Section A1",
@@ -1421,7 +1487,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 3, IPC",
+    "section": "Onlines",
+    "part": "3. IPC",
     "title": "Keep the count of 0s and 1s close",
     "note": "Online 3, IPC, section A2",
     "detail": "Section A2",
@@ -1432,7 +1499,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 3, IPC",
+    "section": "Onlines",
+    "part": "3. IPC",
     "title": "Four threads printing H, H, O and space",
     "note": "Online 3, IPC, section B1",
     "detail": "Section B1",
@@ -1443,7 +1511,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 3, IPC",
+    "section": "Onlines",
+    "part": "3. IPC",
     "title": "Print P, Q and R one letter at a time",
     "note": "Online 3, IPC, section B2",
     "detail": "Section B2",
@@ -1454,7 +1523,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 3, IPC",
+    "section": "Onlines",
+    "part": "3. IPC",
     "title": "Letters and newlines with four threads",
     "note": "Online 3, IPC, section C1",
     "detail": "Section C1",
@@ -1465,7 +1535,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 3, IPC",
+    "section": "Onlines",
+    "part": "3. IPC",
     "title": "Fixed-length lines from three threads",
     "note": "Online 3, IPC, section C2",
     "detail": "Section C2",
@@ -1476,7 +1547,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 4, scheduling",
+    "section": "Onlines",
+    "part": "4. Scheduling",
     "title": "Priority-scaled round robin",
     "note": "Online 4, scheduling, section A1",
     "detail": "Section A1",
@@ -1487,7 +1559,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 4, scheduling",
+    "section": "Onlines",
+    "part": "4. Scheduling",
     "title": "Least-usage fair scheduling",
     "note": "Online 4, scheduling, section A2",
     "detail": "Section A2",
@@ -1498,7 +1571,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 4, scheduling",
+    "section": "Onlines",
+    "part": "4. Scheduling",
     "title": "Foreground-first round robin",
     "note": "Online 4, scheduling, section B1",
     "detail": "Section B1",
@@ -1509,7 +1583,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 4, scheduling",
+    "section": "Onlines",
+    "part": "4. Scheduling",
     "title": "Budget epochs",
     "note": "Online 4, scheduling, section B2",
     "detail": "Section B2",
@@ -1520,7 +1595,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 4, scheduling",
+    "section": "Onlines",
+    "part": "4. Scheduling",
     "title": "Strict priority with starvation rescue",
     "note": "Online 4, scheduling, section C1",
     "detail": "Section C1",
@@ -1531,7 +1607,8 @@
   {
     "course": "CSE314",
     "type": "Onlines",
-    "section": "Online 4, scheduling",
+    "section": "Onlines",
+    "part": "4. Scheduling",
     "title": "Longest weighted wait",
     "note": "Online 4, scheduling, section C2",
     "detail": "Section C2",
@@ -1553,7 +1630,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Course introduction",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1564,7 +1642,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Introduction to microprocessors",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1575,7 +1654,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Introduction to microprocessors",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1586,7 +1666,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Introduction to 8086 assembly",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1597,7 +1678,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Assembly: arithmetic and logic",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1608,7 +1690,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Assembly: branching and loops",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1619,7 +1702,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Assembly: arrays and addressing modes",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1630,7 +1714,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Assembly: stack and procedures",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1641,7 +1726,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 architecture",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1652,7 +1738,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 architecture",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1663,7 +1750,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 memory organization",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1674,7 +1762,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 memory organization",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1685,7 +1774,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 instruction fetch",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1696,7 +1786,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 instruction format and addressing modes",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1707,7 +1798,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 hardware specifications",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1718,7 +1810,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "8086 hardware specifications",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1729,7 +1822,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Interrupts in the 8086",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1740,7 +1834,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "The 80286 processor",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1751,7 +1846,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "The 80386 processor",
     "note": "8086, MHE sir",
     "detail": "",
@@ -1762,7 +1858,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "8086 slides, MHE sir",
+    "section": "Slides",
+    "part": "8086, MHE sir",
     "title": "Microprocessor slides in one file",
     "note": "Annotated, by Suchi",
     "detail": "Annotated, by Suchi",
@@ -1773,7 +1870,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Introduction to microcontrollers",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1784,7 +1882,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Introduction to microcontrollers",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1795,7 +1894,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "ATmega32 core",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1806,7 +1906,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "ATmega32 basic input and output",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1817,7 +1918,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "ATmega32 basic input and output",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1828,7 +1930,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "ATmega32 interrupts",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1839,7 +1942,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "ATmega32 interrupts",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1850,7 +1954,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Timers, part 1",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1861,7 +1966,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Timers, part 2",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1872,7 +1978,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Analog to digital conversion (ADC)",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1883,7 +1990,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Analog to digital conversion (ADC)",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1894,7 +2002,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Serial communication",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1905,7 +2014,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "TWI protocol",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -1916,7 +2026,8 @@
   {
     "course": "CSE315",
     "type": "Slides",
-    "section": "ATmega32 slides, EHP sir",
+    "section": "Slides",
+    "part": "ATmega32, EHP sir",
     "title": "Modern embedded systems: RTOS, IoT and edge AI",
     "note": "ATmega32, EHP sir",
     "detail": "",
@@ -2213,7 +2324,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Introduction to AI",
     "note": "MMI sir, chapter 1",
     "detail": "Chapter 1",
@@ -2224,7 +2336,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "History of AI",
     "note": "MMI sir",
     "detail": "",
@@ -2235,7 +2348,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Intelligent agents",
     "note": "MMI sir, chapter 2",
     "detail": "Chapter 2",
@@ -2246,7 +2360,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Problem solving by search",
     "note": "MMI sir, chapter 3",
     "detail": "Chapter 3",
@@ -2257,7 +2372,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Uninformed search",
     "note": "MMI sir",
     "detail": "",
@@ -2268,7 +2384,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Informed search",
     "note": "MMI sir, chapter 4",
     "detail": "Chapter 4",
@@ -2279,7 +2396,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "A* search",
     "note": "MMI sir",
     "detail": "",
@@ -2290,7 +2408,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Local search",
     "note": "MMI sir, chapter 4",
     "detail": "Chapter 4",
@@ -2301,7 +2420,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Genetic algorithms",
     "note": "MMI sir",
     "detail": "",
@@ -2312,7 +2432,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Adversarial search",
     "note": "MMI sir, chapter 5",
     "detail": "Chapter 5",
@@ -2323,7 +2444,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Constraint satisfaction problems (CSP)",
     "note": "MMI sir",
     "detail": "",
@@ -2334,7 +2456,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Learning agents",
     "note": "MMI sir",
     "detail": "",
@@ -2345,7 +2468,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MMI sir",
+    "section": "Slides",
+    "part": "MMI sir",
     "title": "Agentic AI",
     "note": "MMI sir",
     "detail": "",
@@ -2356,7 +2480,8 @@
   {
     "course": "CSE317",
     "type": "Slides",
-    "section": "Slides, MNM sir",
+    "section": "Slides",
+    "part": "MNM sir",
     "title": "All MNM sir slides in one file",
     "note": "MNM sir, machine learning",
     "detail": "Machine learning",
@@ -2543,7 +2668,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 1, N-puzzle",
+    "section": "Onlines",
+    "part": "1. N-puzzle",
     "title": "N-puzzle with an obstacle cell",
     "note": "Online 1, N-puzzle, section A1",
     "detail": "Section A1",
@@ -2554,7 +2680,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 1, N-puzzle",
+    "section": "Onlines",
+    "part": "1. N-puzzle",
     "title": "N-puzzle with locked tiles",
     "note": "Online 1, N-puzzle, section A2",
     "detail": "Section A2",
@@ -2565,7 +2692,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 1, N-puzzle",
+    "section": "Onlines",
+    "part": "1. N-puzzle",
     "title": "N-puzzle on a torus board",
     "note": "Online 1, N-puzzle, section B1",
     "detail": "Section B1",
@@ -2576,7 +2704,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 1, N-puzzle",
+    "section": "Onlines",
+    "part": "1. N-puzzle",
     "title": "Dual-mode N-puzzle with penalty",
     "note": "Online 1, N-puzzle, section B2",
     "detail": "Section B2",
@@ -2587,7 +2716,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 1, N-puzzle",
+    "section": "Onlines",
+    "part": "1. N-puzzle",
     "title": "N-puzzle with non-uniform cost",
     "note": "Online 1, N-puzzle, section C1",
     "detail": "Section C1",
@@ -2598,7 +2728,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 1, N-puzzle",
+    "section": "Onlines",
+    "part": "1. N-puzzle",
     "title": "N-puzzle with two blanks",
     "note": "Online 1, N-puzzle, section C2",
     "detail": "Section C2",
@@ -2609,7 +2740,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 2, local search",
+    "section": "Onlines",
+    "part": "2. Local search",
     "title": "Smarter coin flip for the randomized heuristic",
     "note": "Online 2, local search, section A1",
     "detail": "Section A1",
@@ -2620,7 +2752,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 2, local search",
+    "section": "Onlines",
+    "part": "2. Local search",
     "title": "Dynamic vertex order for the greedy heuristic",
     "note": "Online 2, local search, section A2",
     "detail": "Section A2",
@@ -2631,7 +2764,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 2, local search",
+    "section": "Onlines",
+    "part": "2. Local search",
     "title": "Perturbation after local search",
     "note": "Online 2, local search, section B1",
     "detail": "Section B1",
@@ -2642,7 +2776,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 2, local search",
+    "section": "Onlines",
+    "part": "2. Local search",
     "title": "Greedy with several starting edges",
     "note": "Online 2, local search, section B2",
     "detail": "Section B2",
@@ -2653,7 +2788,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 2, local search",
+    "section": "Onlines",
+    "part": "2. Local search",
     "title": "First-improvement local search",
     "note": "Online 2, local search, section C1",
     "detail": "Section C1",
@@ -2664,7 +2800,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 2, local search",
+    "section": "Onlines",
+    "part": "2. Local search",
     "title": "Weighted choice from the candidate list",
     "note": "Online 2, local search, section C2",
     "detail": "Section C2",
@@ -2675,7 +2812,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 3, Mancala",
+    "section": "Onlines",
+    "part": "3. Mancala",
     "title": "Near-winning heuristic",
     "note": "Online 3, Mancala, section A1",
     "detail": "Section A1",
@@ -2686,7 +2824,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 3, Mancala",
+    "section": "Onlines",
+    "part": "3. Mancala",
     "title": "Depth-based heuristic weights",
     "note": "Online 3, Mancala, section A2",
     "detail": "Section A2",
@@ -2697,7 +2836,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 3, Mancala",
+    "section": "Onlines",
+    "part": "3. Mancala",
     "title": "Reward for extra moves",
     "note": "Online 3, Mancala, section B1",
     "detail": "Section B1",
@@ -2708,7 +2848,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 3, Mancala",
+    "section": "Onlines",
+    "part": "3. Mancala",
     "title": "Move ordering for alpha-beta",
     "note": "Online 3, Mancala, section C1",
     "detail": "Section C1",
@@ -2719,7 +2860,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 3, Mancala",
+    "section": "Onlines",
+    "part": "3. Mancala",
     "title": "Penalty when the opponent is near a win",
     "note": "Online 3, Mancala, section C2",
     "detail": "Section C2",
@@ -2730,7 +2872,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 4, travelling salesman",
+    "section": "Onlines",
+    "part": "4. Travelling salesman",
     "title": "Adaptive cooling rate",
     "note": "Online 4, travelling salesman, section A1",
     "detail": "Section A1",
@@ -2741,7 +2884,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 4, travelling salesman",
+    "section": "Onlines",
+    "part": "4. Travelling salesman",
     "title": "Or-opt neighbour moves",
     "note": "Online 4, travelling salesman, section A2",
     "detail": "Section A2",
@@ -2752,7 +2896,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 4, travelling salesman",
+    "section": "Onlines",
+    "part": "4. Travelling salesman",
     "title": "Three-segment reconnection (3-opt)",
     "note": "Online 4, travelling salesman, section B1",
     "detail": "Section B1",
@@ -2763,7 +2908,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 4, travelling salesman",
+    "section": "Onlines",
+    "part": "4. Travelling salesman",
     "title": "Nearest neighbour with lookahead",
     "note": "Online 4, travelling salesman, section B2",
     "detail": "Section B2",
@@ -2774,7 +2920,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 4, travelling salesman",
+    "section": "Onlines",
+    "part": "4. Travelling salesman",
     "title": "Reheating in simulated annealing",
     "note": "Online 4, travelling salesman, section C1",
     "detail": "Section C1",
@@ -2785,7 +2932,8 @@
   {
     "course": "CSE318",
     "type": "Onlines",
-    "section": "Online 4, travelling salesman",
+    "section": "Onlines",
+    "part": "4. Travelling salesman",
     "title": "Randomized greedy with restarts",
     "note": "Online 4, travelling salesman, section C2",
     "detail": "Section C2",

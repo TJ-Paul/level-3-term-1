@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2311120d'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='%23a7ebf5'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
@@ -23,9 +23,9 @@
   </aside>
   <div class="page">
     <header>
-      <a class="logo small" href="#home" aria-label="CSE 23 B, home"><span>B</span></a>
       <label class="search"><i data-icon="search"></i><input id="q" type="search" autocomplete="off" placeholder="Search slides, CTs, notes" aria-label="Search files"></label>
       <p id="date" class="date"></p>
+      <div id="extra" class="extra" role="navigation" aria-label="More"></div>
     </header>
     <main id="main" tabindex="-1"></main>
   </div>
