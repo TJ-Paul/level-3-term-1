@@ -16,13 +16,7 @@ const ICONS = {
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   gift: '<path d="M4 12v8h16v-8M3 8h18v4H3zM12 8v12M12 8C9 8 7 7 7 5.3a2 2 0 0 1 2-2c2 0 3 2.2 3 4.7 0-2.5 1-4.7 3-4.7a2 2 0 0 1 2 2C17 7 15 8 12 8"/>',
   arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
-  math: '<path d="M17 7V4H6l7 8-7 8h11v-3"/>',
-  code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>',
-  layers: '<path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/>',
-  chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-  graph: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9M13 7l5 9M7 18h10"/>'
 };
-const COURSE_ICON = { CSE301: 'math', CSE309: 'code', CSE310: 'code', CSE313: 'layers', CSE314: 'layers', CSE315: 'chip', CSE316: 'chip', CSE317: 'graph', CSE318: 'graph' };
 const VIEWS = { home: 'Home', routine: 'Routine', updates: 'Updates', files: 'Files', guide: 'Guide', teachers: 'Teachers' };
 
 // Text from the data files only ever goes through append(), never innerHTML.
@@ -85,7 +79,7 @@ const labCode = code => Number(code.slice(-1)) % 2 === 0;
 const isLab = c => labCode(c.course);
 const until = n => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days left`;
 
-let D, today, clock, names, pickedDay;
+let D, today, clock, names;
 const inClasses = d => D.term.some(t => t.classes && t.start <= d && d <= t.end);
 function nextDay() {
   for (let i = 0; i < 250; i++) {
@@ -112,7 +106,7 @@ function progress() {
   $('progress').replaceChildren(el('strong', '', label), el('div', 'bar', fill), go('#routine', 'btn', 'Term dates'));
 }
 
-function heroes() {
+function nextClasses() {
   const d = nextDay(), list = d ? D.routine[dayKey(d)] : [], live = d === today;
   const cur = live ? list.find(c => c.end > clock) : list[0];
   let small = 'Classes', big = 'No more classes this term', note = 'Good luck with the finals.';
@@ -126,15 +120,8 @@ function heroes() {
     big = fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^(\w+) /, '$1, ');
     note = `Starts at ${time(cur.start)} with ${names[cur.course]}, ${room(cur.room)}.`;
   }
-  const now = el('section', 'hero now', el('div', 'say', el('p', '', small), el('h1', '', big), el('p', '', note), go('#routine', 'btn white', 'See the week')),
-    list.length ? el('ol', 'day', list.map(c => el('li', live && c === cur ? 'on' : live && c.end <= clock ? 'past' : '', el('span', 'num', time(c.start)), el('span', '', c.course)))) : null);
-  const u = upcoming()[0];
-  const next = el('section', 'hero next', el('div', 'say', el('p', 'soft', 'Next deadline'),
-    el('h2', 'big', u ? [u.course, u.title].filter(Boolean).join(' ') : 'Nothing is due'),
-    el('p', 'soft', u ? [until(gap(today, u.date)), u.time && time(u.time), u.group !== 'All' && u.group].filter(Boolean).join(', ') : 'New CTs and offlines will show up here.'),
-    go('#updates', 'btn accent', 'All deadlines')),
-    u ? el('div', 'leaf', el('b', '', fmt(u.date, { month: 'long' })), el('strong', '', fmt(u.date, { day: 'numeric' })), el('span', '', fmt(u.date, { weekday: 'long' }))) : null);
-  return el('div', 'heroes', now, next);
+  return el('section', 'hero now', el('div', 'say', el('p', '', small), el('h1', '', big), el('p', '', note), go('#routine', 'btn white', 'See the week')),
+    list.length ? el('ol', 'day', list.map(c => el('li', live && c === cur ? 'on' : live && c.end <= clock ? 'past' : '', el('span', 'num', time(c.start)), el('strong', '', c.course), el('span', 'soft', c.room)))) : null);
 }
 
 function deadlineRow(d, i) {
@@ -152,41 +139,17 @@ const noticeRow = n => el('li', 'row',
   safe(n.link) ? out(n.link, 'round', `Open ${n.title}`, icon('arrow')) : null);
 const list = (rows, none) => rows.length ? el('ul', '', rows) : el('p', 'empty', none);
 
-function dayCard() {
-  const box = el('section', 'card');
-  const draw = () => {
-    const d = pickedDay;
-    box.replaceChildren(el('div', 'top', el('h2', '', 'Routine'), go('#routine', '', 'Full week')),
-      el('div', 'tabs', Object.keys(WEEK).map(k => button(k, k === d, () => { pickedDay = k; draw(); box.querySelector('[aria-pressed=true]').focus(); }))),
-      el('ol', '', D.routine[d].map(c => el('li', 'slot' + (isLab(c) ? ' lab' : ''), el('span', 'num soft', span(c)),
-        el('div', '', el('strong', '', `${c.course} ${names[c.course]}`), el('p', 'soft sm', `${room(c.room)}, ${c.teachers}`))))));
-  };
-  draw();
-  return box;
-}
-
-function courseCards() {
-  const teachers = {};
-  Object.values(D.routine).flat().forEach(c => { teachers[c.course] = c.teachers; });
-  const card = c => go(`#files?course=${c.code}`, 'card course' + (labCode(c.code) ? ' lab' : ''),
-    el('p', 'soft sm', c.code), el('h3', '', c.name),
-    el('div', 'foot', el('span', 'dot', icon(COURSE_ICON[c.code] || 'files')),
-      el('div', 'sm', el('div', '', teachers[c.code] || ''), el('div', 'soft', `${D.resources.filter(r => r.course === c.code).length} files`))));
-  const theory = D.courses.filter(c => !labCode(c.code)), labs = D.courses.filter(c => labCode(c.code));
-  return [
-    el('section', '', el('div', 'top', el('h2', '', 'Courses'), go('#files', '', 'All files')), el('div', 'courses', theory.map(card))),
-    el('section', '', el('div', 'top', el('h2', '', 'Labs')), el('div', 'courses labs', labs.map(card)))
-  ];
-}
+// One small link per course, for reaching its files quickly.
+const courseLinks = () => el('div', 'picks', D.courses.map(c => { const a = go(`#files?course=${c.code}`, labCode(c.code) ? 'lab' : '', c.code); a.title = c.name; return a; }));
 
 const pages = {
   home() {
-    const news = notices().slice(0, 3);
-    return [heroes(),
+    const news = notices().slice(0, 2);
+    return [nextClasses(),
       news.length ? el('section', 'card', el('div', 'top', el('h2', '', 'Latest notices'), go('#updates', '', 'All notices')), list(news.map(noticeRow))) : null,
-      ...courseCards(),
-      el('div', 'split', dayCard(), el('section', 'card', el('div', 'top', el('h2', '', 'Deadlines'), go('#updates', '', 'See all')),
-        list(upcoming().slice(0, 4).map(deadlineRow), 'Nothing is due right now.')))];
+      el('div', 'split', el('section', 'card', el('div', 'top', el('h2', '', 'Deadlines'), go('#updates', '', 'See all')),
+        list(upcoming().slice(0, 3).map(deadlineRow), 'Nothing is due right now.')),
+      el('section', 'card', el('div', 'top', el('h2', '', 'Course files'), go('#files', '', 'All files')), courseLinks()))];
   },
   routine() {
     return [el('h1', 'title', 'Weekly routine'),
@@ -348,8 +311,6 @@ function render() {
     names = Object.fromEntries(D.courses.map(c => [c.code, c.name]));
     const tick = () => { const p = clockNow(); today = `${p.year}-${p.month}-${p.day}`; clock = `${p.hour}:${p.minute}`; };
     tick();
-    pickedDay = dayKey(nextDay() || D.term[0].start);
-    if (!WEEK[pickedDay]) pickedDay = 'Sat';
     $('date').textContent = fmt(today, { weekday: 'long', day: 'numeric', month: 'long' });
     progress(); render();
     addEventListener('hashchange', render);
