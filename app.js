@@ -144,10 +144,20 @@ function fromDrive(files, written) {
 }
 // An entry in resources.json with the same Drive file replaces what the folder says, for example with a clearer title.
 function addUploads() {
+  finder = null;
   const fileId = r => (r.link || '').match(/(?:\/d\/|[?&]id=)([\w-]+)/)?.[1] || '';
   const auto = uploads ? fromDrive(uploads.files, D.written) : [], written = new Map(D.written.filter(r => r.set === OURS && fileId(r)).map(r => [fileId(r), r]));
   const listed = new Set(auto.map(fileId));
   D.resources = [...D.written.filter(r => !(r.set === OURS && listed.has(fileId(r)))), ...auto.map(r => ({ ...r, ...written.get(fileId(r)) }))];
+}
+// What search knows: the files' labels, and the words inside them once data/topics.json has arrived.
+let finder = null, topics = null, asking = null;
+const find = (text, allow) => (finder ||= Search.make(D.resources, names, topics, D.teachers))(text, allow);
+function needTopics() {
+  asking ||= fetch('data/topics.json').then(r => { if (!r.ok) throw new Error('topics'); return r.json(); }).then(got => {
+    topics = got; finder = null;
+    if (lastView === 'files' && $('q').value.trim()) render();
+  }).catch(e => { console.warn(e); asking = null; }); // Offline: titles still work, and the next search tries again.
 }
 async function checkUploads() {
   if (!DRIVE_LIST || listing) return;
@@ -321,12 +331,13 @@ const pages = {
     const pick = el('select'); pick.setAttribute('aria-label', 'File type');
     pick.append(new Option('All types', ''), ...[...new Set(D.resources.map(r => r.type))].sort().map(t => new Option(t, t)));
     pick.value = type; pick.title = type || 'File type'; if (type) pick.className = 'on'; pick.onchange = () => set('type', pick.value);
-    const match = D.resources.filter(r => (!course || (r.course || OTHERS) === course) && (!type || r.type === type)
-      && words.every(w => `${r.set || SENIORS} ${r.course} ${names[r.course] || ''} ${r.type} ${r.title} ${r.note} ${r.folder} ${r.file}`.toLowerCase().includes(w)))
-      .sort((a, b) => safe(b.link) - safe(a.link));
+    if (words.length) needTopics();
+    const found = words.length ? find($('q').value.trim() ? $('q').value : p.get('q'), r => !type || r.type === type) : null;
+    const places = new Map(found?.hits.map(h => [h.r, h.pages]));
+    const match = found ? found.hits.map(h => h.r) : D.resources.filter(r => (r.course || OTHERS) === course && (!type || r.type === type)).sort((a, b) => safe(b.link) - safe(a.link));
     const mine = match.filter(r => r.set === OURS), seniors = match.filter(r => r.set !== OURS);
-    // Our own files open first. A search that only finds seniors' files goes straight to those.
-    const chosen = p.get('set'), ours = chosen ? chosen === OURS : mine.length > 0 || !words.length || !seniors.length, hits = ours ? mine : seniors;
+    // Our own files open first. A search goes to the set that holds the best match.
+    const chosen = p.get('set'), ours = chosen ? chosen === OURS : words.length ? match[0]?.set === OURS : true, hits = ours ? mine : seniors;
     const segment = (name, count, on, value) => { const b = button(name, on, () => set('set', value)); if (value !== OURS) b.prepend(icon('gift')); b.append(el('span', 'count', String(count))); return b; };
     const look = (name, label) => {
       const b = button('', layout === name, e => {
@@ -336,20 +347,21 @@ const pages = {
       });
       b.append(icon(name)); b.setAttribute('aria-label', label); b.title = label; return b;
     };
-    const none = words.length ? 'No files match. Try fewer words.'
+    const none = words.length ? ours !== (match[0]?.set === OURS) && match.length ? `Nothing here. The matches are under ${ours ? SENIORS : OURS}.` : 'Nothing found. Try a topic, like deadlock, or a course and type, like compiler ct 2.'
       : ours && listing && !uploads ? 'Getting the 2027 files…'
       : ours && !D.resources.some(r => r.set === OURS) ? 'No 2027 files yet. Slides, notes and questions from our own term will be added here.'
       : 'No files here. Try another type or course.';
     const drive = ours ? OURS_DRIVE : D.courses.find(c => c.code === course)?.drive || SENIORS_DRIVE, any = D.resources.some(r => safe(r.link));
-    // A course is split into its sections, and search results are split by course.
+    // A course is split into its sections. Search results stay in one list, best match first.
     const groups = new Map();
     for (const r of hits) {
-      const key = course ? r.section || r.type : r.course;
+      const key = course ? r.section || r.type : found.close ? 'Closest matches' : 'Best matches';
       groups.has(key) ? groups.get(key).push(r) : groups.set(key, [r]);
     }
     const about = r => {
-      const text = course ? r.detail ?? r.note : [r.type, r.note].filter(Boolean).join(', ');
-      return text ? el('p', 'soft sm', text) : null;
+      const text = course ? r.detail ?? r.note : [r.course || OTHERS, r.type !== 'Other' && r.type, r.note].filter(Boolean).join(', '), at = places.get(r) || [];
+      const where = at.length ? `${/pptx?$/i.test(r.file) ? 'Slide' : 'Page'}${at.length > 1 ? 's' : ''} ${at.join(', ').replace(/, (\d+)$/, ' and $1')}` : '';
+      return text || where ? el('p', 'soft sm', text, where ? el('span', 'where', where) : null) : null;
     };
     const item = r => layout === 'grid' ? thumb(r, about(r))
       : el('li', r.set === OURS ? 'row ours' : 'row', kind(r), el('div', '', el('strong', '', r.title), about(r)),
@@ -361,7 +373,7 @@ const pages = {
     foldAll.type = 'button'; foldAll.title = 'Collapse all'; foldAll.setAttribute('aria-label', 'Collapse all sections');
     foldAll.onclick = () => { [...opened].forEach(t => t.click()); document.querySelector('.toggle')?.focus({ preventScroll: true }); };
     const sections = [...groups].map(([key, files], i) => {
-      const label = course ? key : key ? `${key} ${names[key] || ''}` : OTHERS;
+      const label = key;
       const id = [ours ? OURS : SENIORS, course, key, openAll].join('|');
       const toggle = el('button', 'toggle', icon('down'), el('span', 'name', label), el('span', 'soft sm', `${files.length} ${files.length === 1 ? 'file' : 'files'}`));
       toggle.type = 'button';
@@ -428,6 +440,7 @@ const pages = {
         }), (() => { const b = button(OTHERS, course === OTHERS, () => openCourse(OTHERS)); b.title = 'Files outside the course folders'; b.className = 'lab others'; return b; })()),
         el('div', 'line', pick, safe(drive) ? driveLink(drive) : null, foldAll,
           el('div', 'looks', look('list', 'List view'), look('grid', 'Thumbnail view')))),
+      found && hits.length && (found.close || found.guess) ? el('p', 'soft sm hint', found.guess ? 'No file uses that exact spelling, so these are for the closest words.' : 'No file has all of those words, so these are the closest.') : null,
       ...(hits.length ? [el('div', 'folds', sections)] : [el('section', 'card none', el('p', 'empty', none))])];
   }
 };
@@ -570,13 +583,19 @@ function keepFresh(showData) {
     addEventListener('resize', () => flow(false));
     document.fonts?.addEventListener('loadingdone', () => flow(false));
     // Coming back to an open tab refreshes "happening now" and the days left.
-    keepFresh(async () => { await read(); progress(); render(); });
+    keepFresh(async () => { if (topics) { asking = null; needTopics(); } await read(); progress(); render(); });
     let listed = Date.now();
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - listed > 60000) { listed = Date.now(); checkUploads(); } });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); progress(); if (lastView === 'home') render(); } });
+    $('q').addEventListener('focus', needTopics);
+    let setBefore = null;
     $('q').addEventListener('input', () => {
       const p = new URLSearchParams(location.hash.startsWith('#files') ? location.hash.split('?')[1] : '');
-      $('q').value ? p.set('q', $('q').value) : p.delete('q');
+      // A search looks in both sets and opens the one with the best match. Clearing it returns to the earlier set.
+      if (!p.get('q')) setBefore = p.get('set');
+      p.delete('set');
+      if ($('q').value) p.set('q', $('q').value);
+      else { p.delete('q'); if (setBefore) p.set('set', setBefore); }
       history.replaceState(null, '', '#files' + (p.toString() ? '?' + p : ''));
       render();
     });

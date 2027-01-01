@@ -1,7 +1,7 @@
 // Keeps the whole site on the visitor's device. Pages open from that copy at once, then the page asks for a
 // refresh, which compares every file with the server and tells open tabs if something changed.
 const SITE = 'site-1', EXTRAS = 'extras-1';
-const FILES = ['./', 'style.css', 'app.js', ...['courses', 'routine', 'term', 'deadlines', 'notices', 'resources', 'teachers', 'guide'].map(k => `data/${k}.json`)];
+const FILES = ['./', 'style.css', 'app.js', 'search.js', ...['courses', 'routine', 'term', 'deadlines', 'notices', 'resources', 'teachers', 'guide', 'topics'].map(k => `data/${k}.json`)];
 const ROOT = new URL('./', self.location).href, URLS = FILES.map(f => new URL(f, ROOT).href);
 const HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'lh3.googleusercontent.com']; // Fonts and Drive thumbnails.
 

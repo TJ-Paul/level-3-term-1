@@ -13,6 +13,10 @@ No course files are stored here. Upload them to Google Drive and paste the `http
 - `guide.json`: seniors' advice and the syllabus for each course, split by part and teacher.
 - `routine.json` and `term.json`: the weekly routine and term dates.
 
+## Search
+
+`search.js` finds files by title, type, course, teacher and the words inside them. It knows short forms such as `ct`, `tlb` and `tac` (the list is at the top of the file), forgives spelling mistakes, and shows the pages where a topic appears. The words come from `data/topics.json`, which holds only words and page numbers. To rebuild it after adding files, extract each file's text and run `tools/topics.cjs`; the format is described there. Files missing from it are still found by name, folder, type and course.
+
 To preview: `python3 -m http.server 8317`, then open http://localhost:8317.
 
 `sw.js` keeps the site on each visitor's device, so it opens at once and works offline. It checks for changes on every visit and when a tab is reopened. New data appears in place, and a new design loads on its own. If you add a data file, list it in `sw.js` too. Local previews skip this; add `?sw` to the address to test it.
