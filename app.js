@@ -15,6 +15,7 @@ const ICONS = {
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
   gift: '<path d="M4 12v8h16v-8M3 8h18v4H3zM12 8v12M12 8C9 8 7 7 7 5.3a2 2 0 0 1 2-2c2 0 3 2.2 3 4.7 0-2.5 1-4.7 3-4.7a2 2 0 0 1 2 2C17 7 15 8 12 8"/>',
+  fold: '<path d="m7 4 5 5 5-5M7 20l5-5 5 5"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
 };
@@ -355,6 +356,10 @@ const pages = {
         safe(r.link) ? out(r.link, 'round', `Open ${r.title}`, icon('arrow')) : any ? el('span', 'soft sm', 'No link yet') : null);
     // Sections start folded so every heading is in reach. A search, a file type or a single section opens them.
     const openAll = words.length > 0 || Boolean(type) || groups.size === 1;
+    // Closes every open section at once. It keeps its place while hidden, so nothing moves when it appears.
+    const opened = new Set(), foldAll = el('button', 'fold-all', icon('fold'), el('span', '', 'Collapse all'));
+    foldAll.type = 'button'; foldAll.title = 'Collapse all'; foldAll.setAttribute('aria-label', 'Collapse all sections');
+    foldAll.onclick = () => { [...opened].forEach(t => t.click()); document.querySelector('.toggle')?.focus({ preventScroll: true }); };
     const sections = [...groups].map(([key, files], i) => {
       const label = course ? key : key ? `${key} ${names[key] || ''}` : OTHERS;
       const id = [ours ? OURS : SENIORS, course, key, openAll].join('|');
@@ -403,6 +408,7 @@ const pages = {
       const show = open => {
         if (open && !ul.children.length) fill();
         toggle.setAttribute('aria-expanded', open); box.classList.toggle('open', open);
+        opened[open ? 'add' : 'delete'](toggle); foldAll.classList.toggle('on', opened.size > 1);
       };
       const start = folds.get(id) ?? openAll;
       show(start); body.hidden = !start;
@@ -420,7 +426,7 @@ const pages = {
         el('div', 'chips', [...D.courses].sort((a, b) => Boolean(labCode(a.code)) - Boolean(labCode(b.code))).map(c => {
           const b = button(c.code, c.code === course, () => openCourse(c.code)); b.title = c.name; if (labCode(c.code)) b.className = 'lab'; return b;
         }), (() => { const b = button(OTHERS, course === OTHERS, () => openCourse(OTHERS)); b.title = 'Files outside the course folders'; b.className = 'lab others'; return b; })()),
-        el('div', 'line', pick, safe(drive) ? driveLink(drive) : null,
+        el('div', 'line', pick, safe(drive) ? driveLink(drive) : null, foldAll,
           el('div', 'looks', look('list', 'List view'), look('grid', 'Thumbnail view')))),
       ...(hits.length ? [el('div', 'folds', sections)] : [el('section', 'card none', el('p', 'empty', none))])];
   }
