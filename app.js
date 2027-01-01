@@ -42,9 +42,12 @@ function out(url, cls, label, ...kids) {
   return a;
 }
 const OURS = '2027', SENIORS = 'Salami 3-1', OURS_DRIVE = 'https://drive.google.com/drive/folders/1w18CZewtZpFQm5LmyzzK52MC6jbNj-gw';
+// The address of drive-list.gs, which lists the files in our Drive folder. Empty turns automatic files off.
+const DRIVE_LIST = 'https://script.google.com/macros/s/AKfycbw9EQ11XQbENGU3HwP97Wpc0Ew9gTJ53cTZlGvd0Dl7Se6bKBw67WG_Cj-J5ReVVBAQoA/exec';
 const SENIORS_DRIVE = 'https://drive.google.com/drive/folders/1k_kRaVNLjONd19IUvOEzzOeE4pdW3QX6';
 // The chosen layout is remembered; storage can be blocked, so fall back to the list.
 let layout = 'list';
+const OTHERS = 'Others'; // Files that belong to no course.
 let lastCourse = '';
 try { lastCourse = localStorage.getItem('course') || ''; } catch {}
 const partOf = new Map(); // The teacher or topic picked inside a section.
@@ -108,6 +111,58 @@ const isLab = c => labCode(c.course);
 const until = n => n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days left`;
 
 let D, today, clock, names;
+
+// Files uploaded to our Drive folder. The folders say where each one goes: course / section / teacher or topic.
+let uploads = null, listing = false; // The last list this device received, and whether a first one is on its way.
+const usable = list => Array.isArray(list?.files) && list.files.every(f => /^[\w-]+$/.test(f.id) && typeof f.name === 'string' && Array.isArray(f.path));
+try { const kept = JSON.parse(localStorage.getItem('uploads')); if (DRIVE_LIST && usable(kept)) uploads = kept; } catch {}
+const GOOGLE = { document: 'doc', spreadsheet: 'sheet', presentation: 'slides', form: 'form' };
+const natural = (a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' });
+function fromDrive(files, written) {
+  const codeIn = text => { const n = text.match(/(?:^|[^\d])(\d{3})(?!\d)/)?.[1]; return n && names['CSE' + n] ? 'CSE' + n : ''; };
+  const plain = text => text.toLowerCase().replace(/s\b/g, '').replace(/[^a-z]/g, '');
+  const types = new Map(written.map(r => [plain(r.type), r.type]));
+  types.set('ct', 'Class tests'); types.set('lecture', 'Slides'); types.set('lectureslide', 'Slides');
+  const made = [...files].sort((a, b) => natural(a.path.join('/') + '/' + a.name, b.path.join('/') + '/' + b.name)).map(f => {
+    const at = f.path.findIndex(codeIn), course = at < 0 ? codeIn(f.name) : codeIn(f.path[at]);
+    const [place, ...deeper] = f.path.filter((_, i) => i !== at).map(x => x.replace(/^\[\d+\]\s*/, ''));
+    const google = (f.mime || '').match(/^application\/vnd\.google-apps\.(\w+)/)?.[1], ext = google ? GOOGLE[google] || 'file' : f.name.match(/\.(\w{1,5})$/)?.[1] || 'file';
+    const known = place && types.get(plain(place)), section = place ? types.get(plain(place)) || place : /^(pptx?|slides)$/i.test(ext) ? 'Slides' : 'Other files';
+    const title = (google ? f.name : f.name.replace(/\.\w{1,5}$/, '')).replace(/_+/g, ' ').replace(/\s+/g, ' ').trim() || f.name;
+    const added = /^\d{4}-\d\d-\d\d$/.test(f.added) ? `Added ${short(f.added)}` : '', part = deeper.join(', ');
+    return { course, type: known || (section === 'Slides' ? section : 'Other'), section, part, title, note: (known ? deeper : [place, ...deeper]).filter(Boolean).join(', '), detail: added, folder: f.path.join(' / '), file: google || ext === 'file' ? `${f.name}.${ext}` : f.name, set: OURS,
+      link: google ? `https://drive.google.com/open?id=${f.id}` : `https://drive.google.com/file/d/${f.id}/view` };
+  });
+  // Files beside teacher or topic folders get a button of their own. A single such folder is named on each file instead.
+  for (const r of made) {
+    const parts = new Set(made.filter(x => x.course === r.course && x.section === r.section).map(x => x.part));
+    if (parts.size === 1 && r.part) r.detail = [r.part, r.detail.replace('A', 'a')].filter(Boolean).join(', ');
+    r.button = r.part || (parts.size > 1 ? 'General' : '');
+  }
+  return made.map(({ button, ...r }) => ({ ...r, part: button }));
+}
+// An entry in resources.json with the same Drive file replaces what the folder says, for example with a clearer title.
+function addUploads() {
+  const fileId = r => (r.link || '').match(/(?:\/d\/|[?&]id=)([\w-]+)/)?.[1] || '';
+  const auto = uploads ? fromDrive(uploads.files, D.written) : [], written = new Map(D.written.filter(r => r.set === OURS && fileId(r)).map(r => [fileId(r), r]));
+  const listed = new Set(auto.map(fileId));
+  D.resources = [...D.written.filter(r => !(r.set === OURS && listed.has(fileId(r)))), ...auto.map(r => ({ ...r, ...written.get(fileId(r)) }))];
+}
+async function checkUploads() {
+  if (!DRIVE_LIST || listing) return;
+  listing = true;
+  let changed = !uploads;
+  try {
+    const res = await fetch(DRIVE_LIST, { cache: 'no-store' }), list = await res.json();
+    if (!res.ok || !usable(list)) throw new Error('The Drive list was not readable');
+    if (JSON.stringify(list) !== JSON.stringify(uploads)) {
+      uploads = list; changed = true; addUploads();
+      try { localStorage.setItem('uploads', JSON.stringify(list)); } catch {}
+    }
+  } catch (e) { console.warn(e); } // Offline or Google is down: the last list stays.
+  listing = false;
+  if (changed && lastView === 'files') render();
+}
 const inClasses = d => D.term.some(t => t.classes && t.start <= d && d <= t.end);
 function nextDay() {
   for (let i = 0; i < 250; i++) {
@@ -258,14 +313,14 @@ const pages = {
   files(p) {
     const words = (p.get('q') || '').toLowerCase().split(/\s+/).filter(Boolean), type = p.get('type') || '';
     // One course shows at a time, starting with the one seen last. A search covers every course.
-    if (names[p.get('course')]) { lastCourse = p.get('course'); try { localStorage.setItem('course', lastCourse); } catch {} }
-    const course = words.length ? '' : names[lastCourse] ? lastCourse : D.courses[0].code;
+    if (names[p.get('course')] || p.get('course') === OTHERS) { lastCourse = p.get('course'); try { localStorage.setItem('course', lastCourse); } catch {} }
+    const course = words.length ? '' : names[lastCourse] || lastCourse === OTHERS ? lastCourse : D.courses[0].code;
     const openCourse = code => { $('q').value = ''; p.delete('q'); set('course', code); };
     const set = (k, v) => { const n = new URLSearchParams(p); v ? n.set(k, v) : n.delete(k); location.hash = 'files' + (n.toString() ? '?' + n : ''); };
     const pick = el('select'); pick.setAttribute('aria-label', 'File type');
     pick.append(new Option('All types', ''), ...[...new Set(D.resources.map(r => r.type))].sort().map(t => new Option(t, t)));
     pick.value = type; pick.title = type || 'File type'; if (type) pick.className = 'on'; pick.onchange = () => set('type', pick.value);
-    const match = D.resources.filter(r => (!course || r.course === course) && (!type || r.type === type)
+    const match = D.resources.filter(r => (!course || (r.course || OTHERS) === course) && (!type || r.type === type)
       && words.every(w => `${r.set || SENIORS} ${r.course} ${names[r.course] || ''} ${r.type} ${r.title} ${r.note} ${r.folder} ${r.file}`.toLowerCase().includes(w)))
       .sort((a, b) => safe(b.link) - safe(a.link));
     const mine = match.filter(r => r.set === OURS), seniors = match.filter(r => r.set !== OURS);
@@ -281,6 +336,7 @@ const pages = {
       b.append(icon(name)); b.setAttribute('aria-label', label); b.title = label; return b;
     };
     const none = words.length ? 'No files match. Try fewer words.'
+      : ours && listing && !uploads ? 'Getting the 2027 files…'
       : ours && !D.resources.some(r => r.set === OURS) ? 'No 2027 files yet. Slides, notes and questions from our own term will be added here.'
       : 'No files here. Try another type or course.';
     const drive = ours ? OURS_DRIVE : D.courses.find(c => c.code === course)?.drive || SENIORS_DRIVE, any = D.resources.some(r => safe(r.link));
@@ -300,7 +356,7 @@ const pages = {
     // Sections start folded so every heading is in reach. A search, a file type or a single section opens them.
     const openAll = words.length > 0 || Boolean(type) || groups.size === 1;
     const sections = [...groups].map(([key, files], i) => {
-      const label = course ? key : key ? `${key} ${names[key] || ''}` : 'Every course';
+      const label = course ? key : key ? `${key} ${names[key] || ''}` : OTHERS;
       const id = [ours ? OURS : SENIORS, course, key, openAll].join('|');
       const toggle = el('button', 'toggle', icon('down'), el('span', 'name', label), el('span', 'soft sm', `${files.length} ${files.length === 1 ? 'file' : 'files'}`));
       toggle.type = 'button';
@@ -359,11 +415,11 @@ const pages = {
       return box;
     });
     if (course && layout === 'grid') warm(hits);
-    return [el('div', 'finder', el('h1', 'title', course ? names[course] : 'Search results'),
+    return [el('div', 'finder', el('h1', 'title', course ? names[course] || 'Other files' : 'Search results'),
         el('div', 'segments', segment(OURS, mine.length, ours, OURS), segment(SENIORS, seniors.length, !ours, 'salami')),
         el('div', 'chips', [...D.courses].sort((a, b) => Boolean(labCode(a.code)) - Boolean(labCode(b.code))).map(c => {
           const b = button(c.code, c.code === course, () => openCourse(c.code)); b.title = c.name; if (labCode(c.code)) b.className = 'lab'; return b;
-        })),
+        }), (() => { const b = button(OTHERS, course === OTHERS, () => openCourse(OTHERS)); b.title = 'Files outside the course folders'; b.className = 'lab others'; return b; })()),
         el('div', 'line', pick, safe(drive) ? driveLink(drive) : null,
           el('div', 'looks', look('list', 'List view'), look('grid', 'Thumbnail view')))),
       ...(hits.length ? [el('div', 'folds', sections)] : [el('section', 'card none', el('p', 'empty', none))])];
@@ -496,17 +552,21 @@ function keepFresh(showData) {
       const got = await Promise.all(keys.map(k => load(k)));
       D = Object.fromEntries(keys.map((k, i) => [k, got[i]]));
       names = Object.fromEntries(D.courses.map(c => [c.code, c.name]));
+      D.written = D.resources; addUploads();
     };
     await read();
     const tick = () => { const p = clockNow(); today = `${p.year}-${p.month}-${p.day}`; clock = `${p.hour}:${p.minute}`; };
     tick();
     $('date').textContent = fmt(today, { weekday: 'long', day: 'numeric', month: 'long' });
+    checkUploads(); // Runs beside the first paint and never holds it up.
     progress(); render();
     addEventListener('hashchange', render);
     addEventListener('resize', () => flow(false));
     document.fonts?.addEventListener('loadingdone', () => flow(false));
     // Coming back to an open tab refreshes "happening now" and the days left.
     keepFresh(async () => { await read(); progress(); render(); });
+    let listed = Date.now();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - listed > 60000) { listed = Date.now(); checkUploads(); } });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); progress(); if (lastView === 'home') render(); } });
     $('q').addEventListener('input', () => {
       const p = new URLSearchParams(location.hash.startsWith('#files') ? location.hash.split('?')[1] : '');

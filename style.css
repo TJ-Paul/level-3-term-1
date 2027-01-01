@@ -94,7 +94,7 @@ a.round:hover,.row:hover a.round{background:var(--ink);color:#fff}
 .segments button svg{width:17px;height:17px;margin-right:7px}
 .ours .kind{background:var(--ink);color:#fff}
 .finder{display:grid;grid-template:"title sets" "courses courses" "tools tools"/minmax(0,1fr) auto;gap:14px;align-items:center}
-.finder .chips button:not(.lab)+.lab{margin-left:14px}.finder .segments{grid-area:sets}.finder .chips{grid-area:courses}.finder .line{grid-area:tools}
+.finder .chips button:not(.lab)+.lab,.finder .chips .others{margin-left:14px}.finder .segments{grid-area:sets}.finder .chips{grid-area:courses}.finder .line{grid-area:tools}
 select{appearance:none;min-height:44px;border:0;border-radius:14px;padding:0 40px 0 16px;font-weight:500;font-size:14px;box-shadow:var(--shadow);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311120d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/18px}
 .drive{display:grid;place-items:center;flex:none;width:52px;height:44px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);transition:box-shadow .15s}.drive:hover{box-shadow:var(--lift)}.drive svg{width:24px;height:auto;fill:none;stroke:none}
 .line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.looks{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
@@ -137,6 +137,7 @@ nav,.extra,.segments,.looks,.chips{position:relative;isolation:isolate}
 nav a,.segments button,.looks button,.chips [aria-pressed=true],.extra [aria-current]{position:relative;z-index:1}
 .btn,.round,.drive,.picks a,.extra a,.chips button{transition:scale .35s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s,box-shadow .2s}
 .btn:active,.round:active,.drive:active,.picks a:active,.extra a:active,.chips button:active{scale:.94}
+@media(max-width:1279px){.finder .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.finder .chips button:not(.lab)+.lab,.finder .chips .others{margin-left:0}}
 @media(max-width:1180px){.week{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 @media(max-width:1020px){.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
@@ -174,7 +175,7 @@ main{gap:20px}.card{padding:18px}.title{font-size:25px}
 .finder{grid-template:"sets tools" "courses courses"/minmax(0,1fr) auto;gap:10px 6px}.finder .title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .finder .segments{padding:4px;gap:0;border-radius:15px}.finder .segments button{flex:1 1 auto;min-height:36px;padding:0 8px;border-radius:11px;font-size:14px;white-space:nowrap}.finder .segments svg{width:15px;height:15px;margin-right:5px}.finder .count{display:none}
 /* Five theory courses fill the first row and four labs the second. */
-.finder .chips{grid-template-columns:repeat(20,minmax(0,1fr))}.finder .chips button{min-height:38px;grid-column:span 4}.finder .chips button.lab{grid-column:span 5}.finder .chips button:not(.lab)+.lab{margin-left:0}.finder .chips button,.finder .chips .drop{border-radius:12px}.finder .segments .drop{border-radius:11px}
+.finder .chips button{min-height:38px}.finder .chips button:not(.lab)+.lab,.finder .chips .others{margin-left:0}.finder .chips button,.finder .chips .drop{border-radius:12px}.finder .segments .drop{border-radius:11px}
 .line{gap:6px;flex-wrap:nowrap}.drive,.line select{width:44px;height:44px}
 .line select{padding:0;color:transparent;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2311120d' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 7h16M7 12h10M10 17h4'/%3E%3C/svg%3E") no-repeat center/20px}.line select.on{background-color:var(--accent)}.line option{color:var(--ink)}
 .looks{display:none}.toggle{padding:8px 16px 8px 14px;gap:10px}.toggle .name{font-size:16px}.fold.card .body{padding:0 18px 8px}.folds{gap:10px}
